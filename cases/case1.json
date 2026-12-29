@@ -1,0 +1,1039 @@
+{
+  "id": "CASE_01_ORCHID",
+  "number": "01",
+  "title": "The Orchid Vault",
+  "subtitle": "Pendelton Glasshouse \u2014 Private Charity Dinner",
+  "difficulty": "High",
+  "briefing": {
+    "location": "Pendelton Glasshouse",
+    "victim": "Arthur Pendelton (62), eccentric rare-book dealer and owner of the Pendelton Glasshouse.",
+    "discovery": "Found dead at 10:15 PM inside his locked, climate-controlled Orchid Vault during a private charity dinner.",
+    "forensics": "Acute respiratory failure caused by a concentrated oral dose of aconite (monkshood) extract. Estimated Time of Death: 9:30 PM \u2013 10:00 PM.",
+    "atmosphere": "Earlier in the evening, Arthur announced to his guests that he would make a 'major revelation' at 10:30 PM.",
+    "evidence": [
+      {
+        "id": "ev_wine_glass",
+        "title": "Shattered Crystal Wine Glass",
+        "summary": "Found beside Arthur's body inside the vault. Lab swabs confirm traces of red Bordeaux wine mixed with concentrated aconite extract.",
+        "clueId": "clue_wine_glass"
+      },
+      {
+        "id": "ev_bootprint",
+        "title": "Crisp Size-11 Muddy Bootprint",
+        "summary": "A single, sharp size-11 boot impression found in damp peat moss just inside the unlatched garden service door. No return trail is visible.",
+        "clueId": "clue_bootprint"
+      },
+      {
+        "id": "ev_humidity_spike",
+        "title": "9:42 PM Humidity Spike (95%)",
+        "summary": "Vault climate logs show an abrupt surge to 95% humidity at 9:42 PM, fogging the interior glass walls. Automated misting is scheduled strictly for midnight.",
+        "clueId": "clue_humidity_spike"
+      },
+      {
+        "id": "ev_dry_cleaning",
+        "title": "Crumpled Dry-Cleaning Stub",
+        "summary": "Recovered from the hallway wastebasket. Dated two days ago with an unlabeled local phone number scribbled on the back.",
+        "clueId": "clue_dry_cleaning"
+      },
+      {
+        "id": "ev_cabinet_key",
+        "title": "Missing Brass Cabinet Key",
+        "summary": "The brass key to the greenhouse's locked poison-plant cabinet is missing from Arthur's vest, which he draped over a chair during the 8:50 PM auction.",
+        "clueId": "clue_cabinet_key"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "clara",
+      "name": "Clara Vance",
+      "silhouette": "clara",
+      "dossier": {
+        "vitals": "34, Female \u2022 5'6\" \u2022 128 lbs",
+        "occupation": "Current: Art Restorer \u2022 Prior: Museum Archivist",
+        "record": "Record: None \u2022 Official Debt: $12,000 (Student)"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Nothing else to add, Detective. I answered everything I could.",
+      "stonewallQuestions": [
+        "Let's go over your timeline one more time.",
+        "Are you certain you aren't leaving something out?",
+        "Tell me again where you were at 9:40 PM."
+      ],
+      "openingLine": "A dreadful evening, Detective. Arthur was a difficult man, certainly, but nobody here deserved this. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_cv_dinner",
+              "text": "How did Arthur seem during dinner before he went to the vault?",
+              "next": "dinner_smooth",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_cv_leo",
+              "text": "Your nephew Leo is here tonight\u2014was he with you most of the evening?",
+              "next": "leo_warm",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_cv_manuscript_early",
+              "text": "Let's talk about the 16th-century botanical manuscript you restored for him.",
+              "next": "manuscript_defensive",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_cv_stub",
+              "text": "Do you recognize this crumpled dry-cleaning stub from the hallway?",
+              "next": "stub_waste",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "dinner_smooth": {
+          "reply": "Honestly? Arthur wasn't quite himself at dinner. He barely touched his glass, kept shifting his foot under the table, and seemed impatient to rush off to that vault. If you're looking for odd behavior, I did see Julian slip quietly toward the study corridor around nine-thirty-five.",
+          "clueId": "clue_clara_dinner_slip",
+          "options": [
+            {
+              "id": "q_cv_auction",
+              "text": "You were seated near him during the 8:50 PM auction, weren't you?",
+              "next": "auction_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cv_manuscript_gentle",
+              "text": "Was his 10:30 PM announcement connected to the botanical manuscript you worked on?",
+              "next": "manuscript_composed",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cv_leo_2",
+              "text": "Where was your nephew Leo while everyone was moving to the bar?",
+              "next": "leo_warm",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "leo_warm": {
+          "reply": "He's nine and bored to tears by charity auctions, Detective. I told him to stay near the banquet hall while I spoke with the donors. Knowing Leo, he probably found the dessert table and hid out of sight with a plate of macarons.",
+          "options": [
+            {
+              "id": "q_cv_dinner_after_leo",
+              "text": "How did Arthur seem to you during dinner?",
+              "next": "dinner_smooth",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_cv_whereabouts",
+              "text": "Where were you between 9:30 PM and 9:50 PM?",
+              "next": "whereabouts_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cv_manuscript_gentle_2",
+              "text": "Did Arthur mention anything about the botanical manuscript tonight?",
+              "next": "manuscript_composed",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "manuscript_defensive": {
+          "reply": "That's a rather abrupt leap, Detective. My restoration of the 1584 folio was paid, documented, and delivered last month. If you're fishing for a scandal over ink and parchment, you're wasting valuable time while a killer sits in this house.",
+          "options": [
+            {
+              "id": "q_cv_whereabouts_tense",
+              "text": "Then simply tell me where you were between 9:30 PM and 9:50 PM.",
+              "next": "whereabouts_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cv_press_fraud",
+              "text": "Was Arthur planning to announce that the manuscript is a forgery?",
+              "next": "fraud_shutdown",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "manuscript_composed": {
+          "reply": "I very much doubt it. Arthur was thrilled with the folio when I delivered it. If anything, I assumed his grand speech was about cutting Dr. Shaw's greenhouse research grant\u2014they had a tense exchange near the conservatory before dinner.",
+          "options": [
+            {
+              "id": "q_cv_whereabouts_after_ms",
+              "text": "And where were you between 9:30 PM and 9:50 PM?",
+              "next": "whereabouts_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cv_auction_2",
+              "text": "During the 8:50 PM auction, did you notice Arthur's vest on his chair?",
+              "next": "auction_calm",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "auction_calm": {
+          "reply": "I sat two seats down, yes. Arthur tossed his waistcoat over the chair back because the hall was warm. Dozens of people walked behind that row during the bidding\u2014staff, guests, Julian included.",
+          "options": [
+            {
+              "id": "q_cv_whereabouts_3",
+              "text": "Where were you between 9:30 PM and 9:50 PM?",
+              "next": "whereabouts_calm",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "whereabouts_calm": {
+          "reply": "I stepped into the ladies' lounge around nine-thirty-five to freshen up, checked briefly on Leo in the banquet hall, and returned to the main bar before ten. Calm, ordinary, and entirely unremarkable.",
+          "options": []
+        },
+        "fraud_shutdown": {
+          "reply": "That is an unsubstantiated insult to my reputation. We are finished with this line of questioning.",
+          "options": []
+        },
+        "stub_waste": {
+          "reply": "A dry-cleaning ticket? No. Arthur used a tailor on Mercer Street\u2014perhaps ask his valet, not me.",
+          "options": [
+            {
+              "id": "q_cv_dinner_after_stub",
+              "text": "Fair enough. How did Arthur seem at dinner?",
+              "next": "dinner_smooth",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_cv_whereabouts_after_stub",
+              "text": "Where were you between 9:30 PM and 9:50 PM?",
+              "next": "whereabouts_calm",
+              "patienceCost": 1
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_clara_wine",
+          "requiredClueId": "clue_gout_no_wine",
+          "startNode": "fu_wine_start",
+          "nodes": {
+            "fu_wine_start": {
+              "options": [
+                {
+                  "id": "q_cv_fu_wine1",
+                  "text": "Arthur refused all alcohol tonight due to gout. Why would a Bordeaux glass be beside him in the vault?",
+                  "next": "fu_wine_ans1",
+                  "patienceCost": 0
+                },
+                {
+                  "id": "q_cv_fu_wine2",
+                  "text": "Did you see what Arthur actually took with him into the vault?",
+                  "next": "fu_wine_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_wine_ans1": {
+              "reply": "Men like Arthur break their doctors' rules the moment nobody is watching. Perhaps he poured a glass inside to steady his nerves before his big speech\u2014or perhaps someone assumed he'd drink it. Either way, I never set foot in the vault.",
+              "options": [
+                {
+                  "id": "q_cv_fu_wine1b",
+                  "text": "You noticed him shifting his foot at dinner\u2014so you already knew about his gout.",
+                  "next": "fu_wine_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_wine_ans2": {
+              "reply": "I noticed he looked uncomfortable, Detective, nothing more. I don't monitor what Arthur drinks, and I have nothing else to say about his wine glass.",
+              "options": []
+            }
+          }
+        },
+        {
+          "id": "fu_clara_sleeves",
+          "requiredClueId": "clue_water_swap",
+          "startNode": "fu_sleeves_start",
+          "nodes": {
+            "fu_sleeves_start": {
+              "options": [
+                {
+                  "id": "q_cv_fu_sl1",
+                  "text": "A witness saw someone in dark sleeves tampering with Arthur's tonic water carafe at 9:25 PM.",
+                  "next": "fu_sleeves_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_sleeves_ans1": {
+              "reply": "Half the guests here are wearing dark evening attire, Detective. Yes, I wore my dark-sleeved cardigan, and yes, I stepped by the pantry sink around nine-twenty-five\u2014to rinse a smear of charcoal dust off my cuff before dessert. That hardly makes me a poisoner.",
+              "clueId": "clue_clara_pantry_admit",
+              "options": [
+                {
+                  "id": "q_cv_fu_sl2",
+                  "text": "And Arthur's 10:30 PM speech\u2014was he about to expose your 16th-century manuscript as a forgery?",
+                  "next": "fu_sleeves_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_sleeves_ans2": {
+              "reply": "...Arthur had a private appraiser double-checking the pigment dating, yes. Academics quibble over provenance constantly. That proves nothing, Detective, and I won't say another word without my solicitor.",
+              "clueId": "clue_clara_forgery_slip",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "julian",
+      "name": "Julian Mercer",
+      "silhouette": "julian",
+      "dossier": {
+        "vitals": "48, Male \u2022 6'1\" \u2022 210 lbs",
+        "occupation": "Current: Antique Appraiser \u2022 Prior: Auctioneer",
+        "record": "Record: None \u2022 Official Debt: None"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've been more than cooperative, Detective. Speak to my attorney if you want another round.",
+      "stonewallQuestions": [
+        "Walk me through your evening one more time.",
+        "Are you sure you didn't enter the glasshouse?",
+        "Is there anything else you want to clarify?"
+      ],
+      "openingLine": "Terrible business, Detective. Arthur and I had our professional disagreements, as collectors do, but I'm happy to help clear the air.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_jm_auction",
+              "text": "Tell me about the 8:50 PM auction\u2014who was sitting closest to Arthur?",
+              "next": "auction_seating",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_whereabouts",
+              "text": "Where were you between 9:30 PM and 9:45 PM?",
+              "next": "whereabouts_smooth",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_revelation",
+              "text": "Any idea what Arthur's 10:30 PM 'major revelation' was going to be?",
+              "next": "revelation_hint",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_stub",
+              "text": "Does this dry-cleaning stub from the hallway mean anything to you?",
+              "next": "stub_dismiss",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "auction_seating": {
+          "reply": "Arthur sat front-left by the podium. The hall was stifling, so he draped his waistcoat over the empty chair right beside Clara Vance. I remember noticing it because she rested her shawl on the same chair back during the bidding.",
+          "clueId": "clue_clara_vest",
+          "options": [
+            {
+              "id": "q_jm_whereabouts_2",
+              "text": "And where were you between 9:30 PM and 9:45 PM?",
+              "next": "whereabouts_smooth",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_revelation_2",
+              "text": "What do you think Arthur was going to reveal at 10:30 PM?",
+              "next": "revelation_hint",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "whereabouts_smooth": {
+          "reply": "At the main bar, Detective, nursing a decent single malt. I stepped out briefly to take a private phone call in the corridor, then came straight back to the bar.",
+          "options": [
+            {
+              "id": "q_jm_corridor",
+              "text": "Someone saw you slipping toward Arthur's study corridor at 9:35 PM\u2014not making a phone call.",
+              "next": "corridor_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_auction_2",
+              "text": "Who was sitting near Arthur's draped vest during the 8:50 PM auction?",
+              "next": "auction_seating",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "revelation_hint": {
+          "reply": "Arthur loved theatrics. All I know is he quietly asked me last week to look over a 16th-century botanical manuscript Clara Vance had restored and sold him. The pigments looked suspiciously modern under UV\u2014he told me he'd make a spectacle of it tonight.",
+          "clueId": "clue_manuscript_fraud",
+          "options": [
+            {
+              "id": "q_jm_corridor_2",
+              "text": "Speaking of secrets\u2014you were seen heading down the study corridor at 9:35 PM.",
+              "next": "corridor_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_auction_3",
+              "text": "Who sat near Arthur during the 8:50 PM auction?",
+              "next": "auction_seating",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "corridor_crack": {
+          "reply": "Alright\u2014keep your voice down. I owe $180,000 to private men who don't show up on bank statements. At 9:35 PM I slipped into Arthur's adjacent study and lifted a rare first-edition folio from his shelf. I swear on my life I never entered the vault\u2014I was back at the main bar by 9:40 PM sharp, and the bartender poured my refill right as the clock chimed.",
+          "clueId": "clue_julian_alibi",
+          "options": [
+            {
+              "id": "q_jm_bar_check",
+              "text": "You're certain you never left the main bar again after 9:40 PM?",
+              "next": "bar_confirm",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "bar_confirm": {
+          "reply": "Ask the bartender and the two donors I was standing beside from 9:40 until the scream at 10:15. Arrest me for theft if you must, Detective, but I didn't kill Arthur Pendelton.",
+          "options": []
+        },
+        "stub_dismiss": {
+          "reply": "Hardly my tailor, Detective. Looks like one of Arthur's old dry-cleaning receipts.",
+          "options": [
+            {
+              "id": "q_jm_whereabouts_3",
+              "text": "Where were you between 9:30 PM and 9:45 PM?",
+              "next": "whereabouts_smooth",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_jm_revelation_3",
+              "text": "What was Arthur planning to announce at 10:30 PM?",
+              "next": "revelation_hint",
+              "patienceCost": 1
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "evelyn",
+      "name": "Dr. Evelyn Shaw",
+      "silhouette": "evelyn",
+      "dossier": {
+        "vitals": "55, Female \u2022 5'4\" \u2022 135 lbs",
+        "occupation": "Current: Botanist & Personal Physician \u2022 Prior: Clinical Researcher",
+        "record": "Record: None \u2022 Official Debt: None"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I offered my full cooperation, not an endless loop. We are done.",
+      "stonewallQuestions": [
+        "Can we review Arthur's medical notes again?",
+        "Tell me again where you were at 9:40 PM.",
+        "Just one more detail about the aconite."
+      ],
+      "openingLine": "I'm glad a competent investigator is here, Detective. Ask me whatever you need\u2014just please pay attention so we don't go in circles.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ev_health",
+              "text": "As his physician, how was Arthur's health during dinner tonight?",
+              "next": "health_first",
+              "patienceCost": 0,
+              "topic": "health"
+            },
+            {
+              "id": "q_ev_aconite_early",
+              "text": "You manage the greenhouse aconite\u2014how could someone extract a lethal dose?",
+              "next": "aconite_defensive",
+              "patienceCost": 0,
+              "topic": "aconite"
+            },
+            {
+              "id": "q_ev_whereabouts",
+              "text": "Where were you between 9:30 PM and 9:50 PM?",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            },
+            {
+              "id": "q_ev_stub",
+              "text": "Does this crumpled dry-cleaning stub belong to anyone you know?",
+              "next": "stub_reply",
+              "patienceCost": 0,
+              "topic": "stub"
+            }
+          ]
+        },
+        "health_first": {
+          "reply": "His gout flared up painfully around 9:22 PM\u2014classic podagra in his right foot. Because of it, Arthur refused the Bordeaux wine completely and asked the pantry staff for chilled tonic water instead. He carried his carafe straight toward the vault at 9:28.",
+          "clueId": "clue_gout_no_wine",
+          "options": [
+            {
+              "id": "q_ev_aconite_calm",
+              "text": "How fast does concentrated oral aconite act?",
+              "next": "aconite_clinical",
+              "patienceCost": 0,
+              "topic": "aconite"
+            },
+            {
+              "id": "q_ev_whereabouts_2",
+              "text": "Where were you around 9:40 PM\u2014I noticed fresh peat moss on your shoes.",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            },
+            {
+              "id": "q_ev_funding",
+              "text": "I heard you and Arthur had a disagreement before dinner.",
+              "next": "funding_honest",
+              "patienceCost": 0,
+              "topic": "funding"
+            }
+          ]
+        },
+        "aconite_defensive": {
+          "reply": "Are you implying I poisoned my own patient? The cabinet is kept locked\u2014only Arthur carried the brass key on his vest. Orally, concentrated aconite causes respiratory failure within ten to fifteen minutes. Now, if you have actual investigative questions, ask them.",
+          "options": [
+            {
+              "id": "q_ev_health_guarded",
+              "text": "How was Arthur's general health tonight?",
+              "next": "health_guarded",
+              "patienceCost": 0,
+              "topic": "health"
+            },
+            {
+              "id": "q_ev_whereabouts_3",
+              "text": "There's peat moss on your shoes. Where were you at 9:40 PM?",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            },
+            {
+              "id": "q_ev_funding_2",
+              "text": "Was Arthur planning to cut your botanical research funding?",
+              "next": "funding_honest",
+              "patienceCost": 0,
+              "topic": "funding"
+            }
+          ]
+        },
+        "health_guarded": {
+          "reply": "His blood pressure was elevated from stress, as usual for sixty-two. Nothing that would cause sudden respiratory arrest without aconite.",
+          "options": [
+            {
+              "id": "q_ev_whereabouts_4",
+              "text": "Where were you around 9:40 PM?",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            },
+            {
+              "id": "q_ev_funding_3",
+              "text": "Tell me about your disagreement with Arthur before dinner.",
+              "next": "funding_honest",
+              "patienceCost": 0,
+              "topic": "funding"
+            }
+          ]
+        },
+        "aconite_clinical": {
+          "reply": "An oral dose of concentrated monkshood extract takes roughly ten to fifteen minutes to trigger acute respiratory arrest. If he drank it around 9:28 PM, he would have collapsed near 9:38 PM\u2014right in the middle of the coroner's window.",
+          "options": [
+            {
+              "id": "q_ev_whereabouts_5",
+              "text": "Where were you around 9:40 PM?",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            },
+            {
+              "id": "q_ev_funding_4",
+              "text": "Did Arthur plan to cut your research grant?",
+              "next": "funding_honest",
+              "patienceCost": 0,
+              "topic": "funding"
+            }
+          ]
+        },
+        "whereabouts_open": {
+          "reply": "I'll be blunt, Detective\u2014that's why my shoes have peat moss on them. Arthur told me he was defunding my lab, so at 9:40 PM I slipped into the outer orchid wing to take three rare cuttings before he could lock me out. While I was out there, I clearly heard the vault's misting override chime beep at 9:42 PM.",
+          "clueId": "clue_shaw_beep",
+          "options": [
+            {
+              "id": "q_ev_health_after_w",
+              "text": "Back to Arthur\u2014how was his health during dinner?",
+              "next": "health_first",
+              "patienceCost": 0,
+              "topic": "health"
+            },
+            {
+              "id": "q_ev_aconite_after_w",
+              "text": "How quickly does concentrated oral aconite take effect?",
+              "next": "aconite_clinical",
+              "patienceCost": 0,
+              "topic": "aconite"
+            },
+            {
+              "id": "q_ev_funding_5",
+              "text": "Why did Arthur decide to cut your funding?",
+              "next": "funding_honest",
+              "patienceCost": 0,
+              "topic": "funding"
+            }
+          ]
+        },
+        "funding_honest": {
+          "reply": "He wanted to redirect the trust's endowment into buying rare antiquarian books instead of botanical science. I was furious\u2014furious enough to steal three orchid cuttings, not to murder a man I kept alive for twelve years.",
+          "options": [
+            {
+              "id": "q_ev_health_after_f",
+              "text": "As his physician, did you notice anything specific about his health at dinner?",
+              "next": "health_first",
+              "patienceCost": 0,
+              "topic": "health"
+            },
+            {
+              "id": "q_ev_whereabouts_6",
+              "text": "Where were you around 9:40 PM?",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            }
+          ]
+        },
+        "stub_reply": {
+          "reply": "That's Arthur's tailor on Mercer Street. Completely unrelated to tonight's dinner, Detective.",
+          "options": [
+            {
+              "id": "q_ev_health_after_s",
+              "text": "How was Arthur's health during dinner tonight?",
+              "next": "health_first",
+              "patienceCost": 0,
+              "topic": "health"
+            },
+            {
+              "id": "q_ev_whereabouts_7",
+              "text": "Where were you between 9:30 PM and 9:50 PM?",
+              "next": "whereabouts_open",
+              "patienceCost": 0,
+              "topic": "whereabouts"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Hale",
+      "silhouette": "marcus",
+      "dossier": {
+        "vitals": "29, Male \u2022 6'0\" \u2022 195 lbs",
+        "occupation": "Current: Head Groundskeeper \u2022 Prior: Landscaper",
+        "record": "Record: 1 Prior Arrest (Petty Theft, Age 19) \u2022 Official Debt: $4,000"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Nothing to say, sir. I helped when I could.",
+      "stonewallQuestions": [
+        "Are you sure you didn't go near the garden door?",
+        "Let's talk about those size-11 boots again.",
+        "Is there anything else you remember from tonight?"
+      ],
+      "openingLine": "Look, I just keep the glasshouse running. I didn't ask to be dragged into a murder inquiry, so make it quick.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mh_routine",
+              "text": "Walk me through your normal evening routine around the glasshouse.",
+              "next": "routine_calm",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mh_boots_early",
+              "text": "We found a size-11 muddy bootprint by the garden service door. That's your size, isn't it?",
+              "next": "boots_hostile",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_mh_record",
+              "text": "You have a prior arrest for theft. Were you skimming from Arthur again?",
+              "next": "record_hostile",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_mh_stub",
+              "text": "Did you drop this dry-cleaning stub in the hallway?",
+              "next": "stub_waste",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "routine_calm": {
+          "reply": "Fine\u2014since you're actually asking instead of pointing fingers. I locked the outer sheds at nine, nicked an open bottle of Arthur's brandy from the cellar at 9:20 PM, and passed out cold in the boiler room until the sirens woke me. My spare size-11 work boots were sitting right in the unlocked mudroom all night.",
+          "clueId": "clue_spare_boots",
+          "options": [
+            {
+              "id": "q_mh_mudroom",
+              "text": "Who can reach the mudroom without being seen from the main bar?",
+              "next": "mudroom_access",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_mh_boots_gentle",
+              "text": "If someone borrowed your spare boots, why would there only be one crisp print by the garden door?",
+              "next": "boots_logic",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "mudroom_access": {
+          "reply": "Anyone from the banquet hallway or the ladies' lounge corridor. You slip down six steps, grab a pair of boots off the rack, and step straight onto the garden path. Nobody at the main bar would ever see you.",
+          "options": [
+            {
+              "id": "q_mh_boots_gentle_2",
+              "text": "And that single crisp bootprint with no return trail?",
+              "next": "boots_logic",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "boots_logic": {
+          "reply": "Think about it\u2014if I'd walked out that door in muddy boots, there'd be a trail of prints going both ways. One clean stamp in the peat moss means somebody pressed my spare boot down by hand to make it look like I ran out.",
+          "options": []
+        },
+        "boots_hostile": {
+          "reply": "Here we go\u2014blame the guy with dirt under his nails and a ten-year-old record. Half the estate knows I keep spare boots in the mudroom. You already made up your mind, Detective.",
+          "options": [
+            {
+              "id": "q_mh_where_hostile",
+              "text": "Then give me an alibi for 9:30 PM to 10:00 PM.",
+              "next": "hostile_end",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "record_hostile": {
+          "reply": "I was nineteen and stole a bicycle tire, Detective. Arthur hired me anyway. If you're here to pin a rich man's murder on me over that, we're done talking.",
+          "options": [
+            {
+              "id": "q_mh_where_hostile_2",
+              "text": "Where were you between 9:30 PM and 10:00 PM?",
+              "next": "hostile_end",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "hostile_end": {
+          "reply": "Asleep in the boiler room. No witnesses, believe it or don't. I'm done.",
+          "options": []
+        },
+        "stub_waste": {
+          "reply": "Do I look like I wear dry-clean-only suits? That's Mr. Pendelton's tailor stub.",
+          "options": [
+            {
+              "id": "q_mh_routine_after_stub",
+              "text": "Alright. Tell me about your evening routine around the glasshouse.",
+              "next": "routine_calm",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_marcus_misting",
+          "requiredClueId": "clue_humidity_spike",
+          "startNode": "fu_mist_start",
+          "nodes": {
+            "fu_mist_start": {
+              "options": [
+                {
+                  "id": "q_mh_fu_mist1",
+                  "text": "Technical question\u2014the vault misting surged to 95% at 9:42 PM. Where is the manual override switch?",
+                  "next": "fu_mist_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_mist_ans1": {
+              "reply": "Wait\u20149:42 PM? The timer is locked to midnight. The only manual override switch is bolted strictly INSIDE the Orchid Vault, right beside the south glass pane. You can't trigger it from outside\u2014and at 95% humidity, those glass walls fog completely opaque in seconds.",
+              "clueId": "clue_internal_switch",
+              "options": [
+                {
+                  "id": "q_mh_fu_mist2",
+                  "text": "So whoever hit that switch was physically inside the vault at 9:42 PM?",
+                  "next": "fu_mist_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_mist_ans2": {
+              "reply": "One hundred percent. No remote, no hallway panel. Whoever hit that button was standing right beside Mr. Pendelton at 9:42 PM.",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "leo",
+      "name": "Leo Vance",
+      "silhouette": "leo",
+      "dossier": {
+        "vitals": "9, Male \u2022 4'5\" \u2022 68 lbs",
+        "occupation": "Current: Elementary Student \u2022 Prior: None",
+        "record": "Record: None \u2022 Official Debt: None"
+      },
+      "behavior": "patience",
+      "maxPatience": 6,
+      "stonewallLine": "Aunt Clara said I shouldn't talk anymore. I just want to go home.",
+      "stonewallQuestions": [
+        "Are you sure you didn't see anything else, Leo?",
+        "Think hard\u2014did anyone else walk past?",
+        "Can you tell me that part again?"
+      ],
+      "openingLine": "Are you a real detective? Aunt Clara told me to sit right here and not touch anything.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_lv_gentle",
+              "text": "Pretty boring party for a nine-year-old, huh? Did you find a good hiding spot?",
+              "next": "gentle_open",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_lv_harsh",
+              "text": "Listen carefully, Leo. I need an exact report of everyone you saw near the vault.",
+              "next": "harsh_scared",
+              "patienceCost": 3
+            },
+            {
+              "id": "q_lv_clara",
+              "text": "Did Aunt Clara come check on you during the evening?",
+              "next": "clara_mention",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_lv_stub",
+              "text": "Have you seen this little paper stub on the floor earlier?",
+              "next": "stub_kid",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "gentle_open": {
+          "reply": "Don't tell Aunt Clara, okay? I crawled under the long velvet banquet table with six pistachio macarons! From underneath, you can see right into the pantry doorway. Around twenty-five past nine, someone in dark long sleeves hurried in and messed with Uncle Arthur's drink tray\u2014and later I heard a loud 'beep\u2014pssssh!' from the glass room.",
+          "clueId": "clue_leo_pantry",
+          "options": [
+            {
+              "id": "q_lv_face",
+              "text": "Could you see the face of the person in the dark sleeves?",
+              "next": "dark_sleeves_detail",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_lv_clara_after_g",
+              "text": "What was Aunt Clara wearing tonight?",
+              "next": "clara_mention",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "dark_sleeves_detail": {
+          "reply": "No, the tablecloth hung too low\u2014I only saw their dark sleeves and hands by the pantry counter, and they weren't as tall as Mr. Mercer. Then they walked out really fast before the waiters came back.",
+          "options": []
+        },
+        "clara_mention": {
+          "reply": "She wore her dark charcoal cardigan with the long sleeves\u2014the one she wears when she paints. She waved at me from the doorway after dinner, then went down the hall toward the washroom.",
+          "options": [
+            {
+              "id": "q_lv_gentle_2",
+              "text": "And where were you hanging out during dinner?",
+              "next": "gentle_open",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "harsh_scared": {
+          "reply": "I\u2014I didn't do anything wrong! I only took a few cookies, I swear! I didn't go inside the glass room!",
+          "options": [
+            {
+              "id": "q_lv_soften",
+              "text": "Hey, you're not in trouble at all\u2014I promise. Were you hiding under the banquet table?",
+              "next": "gentle_open",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_lv_harsh_2",
+              "text": "Stop crying and tell me who you saw near the pantry.",
+              "next": "harsh_lock",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "harsh_lock": {
+          "reply": "I want Aunt Clara! I'm not talking to you!",
+          "options": []
+        },
+        "stub_kid": {
+          "reply": "Nope, that just looks like boring grown-up laundry paper.",
+          "options": [
+            {
+              "id": "q_lv_gentle_3",
+              "text": "True. So where did you hide out during the boring dinner?",
+              "next": "gentle_open",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_leo_drink",
+          "requiredClueId": "clue_gout_no_wine",
+          "startNode": "fu_drink_start",
+          "nodes": {
+            "fu_drink_start": {
+              "options": [
+                {
+                  "id": "q_lv_fu_drink1",
+                  "text": "Hey Leo\u2014when you saw those dark sleeves by the pantry tray at 9:25, did they touch a wine bottle?",
+                  "next": "fu_drink_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_drink_ans1": {
+              "reply": "No! They didn't touch the red wine bottle at all! Uncle Arthur's tray had a cold clear glass water carafe with bubbles\u2014tonic water. The person in dark sleeves poured a tiny dark drop straight into his water carafe and swapped it onto his tray at twenty-five past nine!",
+              "clueId": "clue_water_swap",
+              "options": [
+                {
+                  "id": "q_lv_fu_drink2",
+                  "text": "You're a sharp observer, Leo. Did Uncle Arthur take that water carafe into the vault?",
+                  "next": "fu_drink_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_drink_ans2": {
+              "reply": "Yep! A waiter carried the cold water carafe right into the glass room for him a couple minutes later.",
+              "options": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "culpritId": "clara",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up a forged 16th-century botanical manuscript Arthur was about to expose at 10:30 PM"
+      },
+      {
+        "id": "m2",
+        "text": "Desperate need to pay off underground gambling and loan-shark debts"
+      },
+      {
+        "id": "m3",
+        "text": "Retaliation for Arthur cutting botanical research lab funding"
+      },
+      {
+        "id": "m4",
+        "text": "Covering up the theft of a rare first-edition book from Arthur's study"
+      },
+      {
+        "id": "m5",
+        "text": "Revenge for a past wrongful termination or criminal accusation"
+      },
+      {
+        "id": "m6",
+        "text": "Securing a contested family inheritance before a planned will change"
+      },
+      {
+        "id": "m7",
+        "text": "Silencing blackmail over a secret personal affair"
+      },
+      {
+        "id": "m8",
+        "text": "Collecting a high-value life insurance or gallery payout"
+      },
+      {
+        "id": "m9",
+        "text": "Protecting a secret black-market rare orchid smuggling ring"
+      },
+      {
+        "id": "m10",
+        "text": "Accidental overdose during an unauthorized medical experiment"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Lifted the cabinet key, poisoned Arthur's chilled tonic water, then entered at 9:42 PM to stage a spiked Bordeaux glass, trigger the internal misting override, and plant Marcus's spare size-11 bootprint"
+      },
+      {
+        "id": "p2",
+        "text": "Poisoned Arthur's Bordeaux wine directly at dinner and escaped through the unlatched garden service door"
+      },
+      {
+        "id": "p3",
+        "text": "Dispersed aerosolized aconite extract through the 9:42 PM automated misting system"
+      },
+      {
+        "id": "p4",
+        "text": "Laced the banquet pistachio macarons with aconite knowing Arthur would eat them in the vault"
+      },
+      {
+        "id": "p5",
+        "text": "Injected aconite via a concealed syringe while Arthur was distracted during the 8:50 PM auction"
+      },
+      {
+        "id": "p6",
+        "text": "Replaced Arthur's prescription gout medication with concentrated aconite capsules"
+      },
+      {
+        "id": "p7",
+        "text": "Smeared contact-absorbed aconite oil onto the rim of Arthur's crystal wine glass"
+      },
+      {
+        "id": "p8",
+        "text": "Bribed the groundskeeper to unlock the garden door and poison the wine decanter"
+      },
+      {
+        "id": "p9",
+        "text": "Poisoned the stolen brandy bottle hoping Arthur would drink it in the study"
+      },
+      {
+        "id": "p10",
+        "text": "Locked Arthur inside the vault and pumped toxic greenhouse pesticide through the vents"
+      }
+    ],
+    "solutionBreakdown": [
+      "8:50 PM \u2014 Seated beside Arthur's draped vest during the auction, Clara Vance silently lifted the brass key to the poison-plant cabinet.",
+      "9:22 PM \u2014 Suffering a painful gout flare-up (confirmed by Dr. Shaw), Arthur refused all Bordeaux wine and requested chilled tonic water.",
+      "9:25 PM \u2014 Wearing her dark-sleeved cardigan, Clara spiked Arthur's chilled tonic water carafe in the pantry (witnessed from beneath the banquet table by Leo).",
+      "9:35\u20139:40 PM \u2014 Julian Mercer stole a first-edition book from the study to pay his $180k underground debt, but returned to the main bar by 9:40 PM\u2014giving him a solid alibi for 9:42 PM.",
+      "9:38 PM \u2014 Arthur succumbed to the oral aconite in his tonic water inside the Orchid Vault.",
+      "9:42\u20139:48 PM \u2014 Clara entered the vault, staged a shattered Bordeaux glass spiked with leftover aconite, hit the internal misting override switch (fogging the glass at 95% humidity), stamped Marcus's spare mudroom boot once in the peat moss, and unlatched the garden door."
+    ]
+  }
+}

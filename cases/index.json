@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "id": "CASE_01_ORCHID",
+      "number": "01",
+      "title": "The Orchid Vault",
+      "subtitle": "Pendelton Glasshouse \u2014 Private Charity Dinner",
+      "difficulty": "High",
+      "file": "./cases/case1.json"
+    }
+  ]
+}

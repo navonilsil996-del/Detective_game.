@@ -1,0 +1,864 @@
+/* Casefile: Interrogation Noir — JSON-Driven PWA Engine */
+(() => {
+  'use strict';
+
+  // Shadow Fight 2–inspired high-contrast black bust silhouettes (head to chest)
+  const SILHOUETTES = {
+    clara: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Elegant updo bun -->
+        <circle cx="62" cy="24" r="10"/>
+        <path d="M46 42 C46 25, 76 25, 76 42 C77 54, 72 64, 60 66 C48 64, 45 54, 46 42 Z"/>
+        <!-- Loose hair contour -->
+        <path d="M46 39 C42 46, 44 55, 48 59 C47 51, 48 45, 50 41 Z"/>
+        <!-- Slender neck -->
+        <path d="M54 62 L66 62 L68 78 L52 78 Z"/>
+        <!-- Structured turtleneck & tailored cardigan shoulders -->
+        <path d="M22 140 C24 106, 36 86, 51 80 L69 80 C84 86, 96 106, 98 140 Z"/>
+        <path d="M49 77 L71 77 L73 86 L47 86 Z"/>
+      </g>
+    </svg>`,
+
+    julian: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Slicked-back hair & strong jaw -->
+        <path d="M44 36 C44 21, 76 20, 77 35 C79 44, 76 58, 69 64 C65 67, 55 67, 51 64 C44 58, 42 45, 44 36 Z"/>
+        <path d="M43 35 C47 26, 62 21, 78 29 C74 23, 55 19, 44 29 Z"/>
+        <!-- Neck -->
+        <path d="M51 62 L69 62 L72 79 L48 79 Z"/>
+        <!-- Broad tailored suit shoulders & upturned lapels -->
+        <path d="M12 140 C15 102, 29 84, 47 78 L73 78 C91 84, 105 102, 108 140 Z"/>
+        <path d="M44 76 L54 96 L48 78 Z"/>
+        <path d="M76 76 L66 96 L72 78 Z"/>
+      </g>
+    </svg>`,
+
+    evelyn: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Structured chin-length bob -->
+        <path d="M39 46 C39 24, 81 24, 81 46 C82 59, 80 68, 74 71 L68 65 C65 68, 55 68, 52 65 L46 71 C40 68, 38 59, 39 46 Z"/>
+        <!-- Subtle glasses frame edge silhouette -->
+        <rect x="41" y="45" width="38" height="3.2" rx="1.5"/>
+        <!-- Neck -->
+        <path d="M53 64 L67 64 L69 80 L51 80 Z"/>
+        <!-- High-collar physician coat -->
+        <path d="M21 140 C24 106, 35 86, 50 79 L70 79 C85 86, 96 106, 99 140 Z"/>
+        <path d="M46 76 L53 84 L50 88 L43 81 Z"/>
+        <path d="M74 76 L67 84 L70 88 L77 81 Z"/>
+      </g>
+    </svg>`,
+
+    marcus: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Short rugged hair & square jaw -->
+        <path d="M44 37 C44 23, 76 23, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <!-- Thick neck -->
+        <path d="M49 63 L71 63 L75 80 L45 80 Z"/>
+        <!-- Heavy upturned work-jacket collar & broad shoulders -->
+        <path d="M10 140 C13 100, 26 83, 44 77 L76 77 C94 83, 107 100, 110 140 Z"/>
+        <path d="M41 72 L52 84 L44 86 L36 77 Z"/>
+        <path d="M79 72 L68 84 L76 86 L84 77 Z"/>
+      </g>
+    </svg>`,
+
+    leo: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Smaller youthful proportions, messy hair tuft -->
+        <path d="M47 56 C47 41, 73 41, 73 56 C73 67, 68 74, 60 75 C52 74, 47 67, 47 56 Z"/>
+        <path d="M48 47 C51 39, 57 38, 61 42 C64 37, 71 40, 72 47 Z"/>
+        <!-- Neck -->
+        <path d="M55 73 L65 73 L66 86 L54 86 Z"/>
+        <!-- Collared sweater & smaller shoulders -->
+        <path d="M29 140 C31 112, 40 93, 53 86 L67 86 C80 93, 89 112, 91 140 Z"/>
+      </g>
+    </svg>`,
+
+    default: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <circle cx="60" cy="45" r="18"/>
+        <path d="M20 140 C24 102, 38 84, 60 84 C82 84, 96 102, 100 140 Z"/>
+      </g>
+    </svg>`
+  };
+
+  let caseCatalog = [];
+  let currentCase = null;
+  let state = null;
+  let activeTab = 'briefing';
+  let activeNpcId = null;
+  let deferredInstallPrompt = null;
+  let toastTimer = null;
+
+  const mainView = document.getElementById('main-view');
+  const bottomNav = document.getElementById('bottom-nav');
+  const toastEl = document.getElementById('toast');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalCard = document.getElementById('modal-card');
+
+  // Utilities
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function storageKey(caseId) {
+    return `casefile_noir_save_${caseId}`;
+  }
+
+  function createFreshState(caseData) {
+    const npcsState = {};
+    caseData.npcs.forEach((npc) => {
+      npcsState[npc.id] = {
+        currentNode: npc.startNode,
+        patience: npc.maxPatience,
+        stonewalled: false,
+        askedTopics: [],
+        lastReply: npc.openingLine,
+        lastClueId: null,
+        activeFollowUpId: null,
+        activeFollowUpNode: null,
+        completedFollowUps: []
+      };
+    });
+
+    return {
+      caseId: caseData.id,
+      clips: [], // { id, text, source, clueId }
+      scratchpad: '',
+      npcs: npcsState,
+      verdict: {
+        stage: 1, // 1: culprit, 2: motive, 3: procedure
+        status: 'pending', // 'pending' | 'solved' | 'failed'
+        selectedCulprit: null,
+        selectedMotive: null,
+        selectedProcedure: null,
+        failedReason: '',
+        culpritOrder: shuffleArray(caseData.npcs.map((n) => n.id)),
+        motiveOrder: shuffleArray(caseData.verdict.motives.map((m) => m.id)),
+        procedureOrder: shuffleArray(caseData.verdict.procedures.map((p) => p.id))
+      }
+    };
+  }
+
+  function saveState() {
+    if (!state) return;
+    try {
+      localStorage.setItem(storageKey(state.caseId), JSON.stringify(state));
+    } catch (e) {
+      // Ignore quota errors
+    }
+  }
+
+  function loadState(caseData) {
+    try {
+      const raw = localStorage.getItem(storageKey(caseData.id));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.caseId === caseData.id && parsed.npcs && parsed.verdict) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      // Fallback to fresh
+    }
+    return createFreshState(caseData);
+  }
+
+  function getClippedClueIds() {
+    return new Set(state.clips.map((c) => c.clueId).filter(Boolean));
+  }
+
+  function isTextClipped(text, source) {
+    return state.clips.some((c) => c.text === text && c.source === source);
+  }
+
+  function clipToNotebook(text, source, clueId = null) {
+    if (isTextClipped(text, source)) {
+      showToast('Already in Notebook');
+      return false;
+    }
+    state.clips.unshift({
+      id: `clip_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      text,
+      source,
+      clueId: clueId || null
+    });
+    saveState();
+    showToast('Saved to Notebook');
+    return true;
+  }
+
+  function removeClip(clipId) {
+    state.clips = state.clips.filter((c) => c.id !== clipId);
+    saveState();
+    render();
+  }
+
+  // Silently check if an NPC has an available Notebook-triggered follow-up tree
+  function resolveActiveFollowUp(npc, npcState) {
+    const clues = getClippedClueIds();
+    // If currently in an unfinished follow-up tree, stay in it
+    if (npcState.activeFollowUpId) {
+      const existing = (npc.followUpTrees || []).find((f) => f.id === npcState.activeFollowUpId);
+      if (existing && !npcState.completedFollowUps.includes(existing.id)) {
+        return existing;
+      }
+      npcState.activeFollowUpId = null;
+      npcState.activeFollowUpNode = null;
+    }
+
+    // Otherwise silently activate the first eligible uncompleted follow-up tree
+    const eligible = (npc.followUpTrees || []).find(
+      (f) => clues.has(f.requiredClueId) && !npcState.completedFollowUps.includes(f.id)
+    );
+    if (eligible) {
+      npcState.activeFollowUpId = eligible.id;
+      npcState.activeFollowUpNode = eligible.startNode;
+      saveState();
+      return eligible;
+    }
+    return null;
+  }
+
+  // Handle asking a question to an NPC
+  function askQuestion(npc, option) {
+    const npcState = state.npcs[npc.id];
+    const activeFu = resolveActiveFollowUp(npc, npcState);
+
+    // Case A: Inside a silent Follow-Up Tree
+    if (activeFu) {
+      const nextNode = activeFu.nodes[option.next];
+      npcState.lastReply = nextNode.reply || npc.stonewallLine;
+      npcState.lastClueId = nextNode.clueId || null;
+      npcState.activeFollowUpNode = option.next;
+
+      if (!nextNode.options || nextNode.options.length === 0) {
+        npcState.completedFollowUps.push(activeFu.id);
+        npcState.activeFollowUpId = null;
+        npcState.activeFollowUpNode = null;
+      }
+      saveState();
+      render();
+      return;
+    }
+
+    // Case B: Already stonewalled -> loop silently
+    if (npcState.stonewalled) {
+      npcState.lastReply = npc.stonewallLine;
+      npcState.lastClueId = null;
+      saveState();
+      render();
+      return;
+    }
+
+    // Case C: Dr. Shaw's No-Repeat Rule
+    if (npc.behavior === 'no_repeat') {
+      const topic = option.topic || option.id;
+      if (npcState.askedTopics.includes(topic)) {
+        npcState.stonewalled = true;
+        npcState.lastReply = npc.stonewallLine;
+        npcState.lastClueId = null;
+        saveState();
+        render();
+        return;
+      }
+      npcState.askedTopics.push(topic);
+    } else {
+      // Standard finite patience
+      const cost = typeof option.patienceCost === 'number' ? option.patienceCost : 1;
+      npcState.patience = Math.max(0, npcState.patience - cost);
+    }
+
+    const nextNode = npc.nodes[option.next];
+    npcState.currentNode = option.next;
+    npcState.lastReply = nextNode.reply || npc.stonewallLine;
+    npcState.lastClueId = nextNode.clueId || null;
+
+    if (
+      (npc.behavior !== 'no_repeat' && npcState.patience <= 0) ||
+      !nextNode.options ||
+      nextNode.options.length === 0
+    ) {
+      npcState.stonewalled = true;
+    }
+
+    saveState();
+    render();
+  }
+
+  function askStonewallLoop(npc) {
+    const npcState = state.npcs[npc.id];
+    npcState.lastReply = npc.stonewallLine;
+    npcState.lastClueId = null;
+    saveState();
+    render();
+  }
+
+  // Rendering Views
+  function renderBriefing() {
+    const b = currentCase.briefing;
+    const evHtml = b.evidence
+      .map((ev) => {
+        const clipped = isTextClipped(`${ev.title}: ${ev.summary}`, 'Crime Scene Briefing');
+        return `
+          <button class="evidence-item ${clipped ? 'clipped' : ''}" data-ev-id="${ev.id}">
+            <div class="evidence-header">
+              <span class="evidence-title">${escapeHtml(ev.title)}</span>
+              <span class="clip-tag">${clipped ? 'Saved' : 'Tap to Note'}</span>
+            </div>
+            <p class="evidence-summary">${escapeHtml(ev.summary)}</p>
+          </button>
+        `;
+      })
+      .join('');
+
+    mainView.innerHTML = `
+      <div class="section-label">Incident Summary — ${escapeHtml(b.location)}</div>
+      <div class="dossier-card">
+        <div class="briefing-row">
+          <div class="briefing-key">Victim</div>
+          <div class="briefing-val">${escapeHtml(b.victim)}</div>
+        </div>
+        <div class="briefing-row">
+          <div class="briefing-key">Discovery</div>
+          <div class="briefing-val">${escapeHtml(b.discovery)}</div>
+        </div>
+        <div class="briefing-row">
+          <div class="briefing-key">Forensic Report</div>
+          <div class="briefing-val">${escapeHtml(b.forensics)}</div>
+        </div>
+        <div class="briefing-row">
+          <div class="briefing-key">Atmosphere Note</div>
+          <div class="briefing-val">${escapeHtml(b.atmosphere)}</div>
+        </div>
+      </div>
+
+      <div class="section-label">Preliminary Scene Evidence</div>
+      <p class="section-hint">Tap any evidence file to clip it into your Notebook. Not everything recovered at the scene is reliable.</p>
+      <div class="evidence-list">${evHtml}</div>
+    `;
+
+    mainView.querySelectorAll('.evidence-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ev = b.evidence.find((e) => e.id === btn.dataset.evId);
+        if (ev) {
+          clipToNotebook(`${ev.title}: ${ev.summary}`, 'Crime Scene Briefing', ev.clueId);
+          renderBriefing();
+        }
+      });
+    });
+  }
+
+  function renderPeopleList() {
+    const cardsHtml = currentCase.npcs
+      .map((npc) => {
+        const svg = SILHOUETTES[npc.silhouette] || SILHOUETTES.default;
+        return `
+          <button class="npc-card" data-npc-id="${npc.id}">
+            <div class="silhouette-frame">${svg}</div>
+            <div class="npc-info">
+              <div class="npc-name">${escapeHtml(npc.name)}</div>
+              <div class="dossier-meta">
+                <div>${escapeHtml(npc.dossier.vitals)}</div>
+                <div>${escapeHtml(npc.dossier.occupation)}</div>
+                <div>${escapeHtml(npc.dossier.record)}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      })
+      .join('');
+
+    mainView.innerHTML = `
+      <div class="section-label">Persons Connected to the Scene</div>
+      <p class="section-hint">Public records reflect only what authorities know. Official files never tell the whole story.</p>
+      <div class="npc-list">${cardsHtml}</div>
+    `;
+
+    mainView.querySelectorAll('.npc-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        activeNpcId = card.dataset.npcId;
+        render();
+      });
+    });
+  }
+
+  function renderInterrogation(npcId) {
+    const npc = currentCase.npcs.find((n) => n.id === npcId);
+    if (!npc) {
+      activeNpcId = null;
+      renderPeopleList();
+      return;
+    }
+
+    const npcState = state.npcs[npc.id];
+    const activeFu = resolveActiveFollowUp(npc, npcState);
+    const svg = SILHOUETTES[npc.silhouette] || SILHOUETTES.default;
+    const clipped = isTextClipped(npcState.lastReply, npc.name);
+
+    let options = [];
+    let isLoopMode = false;
+
+    if (activeFu) {
+      const node = activeFu.nodes[npcState.activeFollowUpNode];
+      options = node ? node.options || [] : [];
+    } else if (!npcState.stonewalled) {
+      const node = npc.nodes[npcState.currentNode];
+      options = node ? node.options || [] : [];
+      if (options.length === 0) {
+        npcState.stonewalled = true;
+        isLoopMode = true;
+      }
+    } else {
+      isLoopMode = true;
+    }
+
+    const questionsHtml = isLoopMode
+      ? npc.stonewallQuestions
+          .map(
+            (q, idx) =>
+              `<button class="question-btn" data-loop-idx="${idx}">${escapeHtml(q)}</button>`
+          )
+          .join('')
+      : options
+          .map(
+            (opt, idx) =>
+              `<button class="question-btn" data-opt-idx="${idx}">${escapeHtml(opt.text)}</button>`
+          )
+          .join('');
+
+    mainView.innerHTML = `
+      <div class="back-row">
+        <button id="btn-back-people" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          All People
+        </button>
+      </div>
+
+      <div class="interrogation-header">
+        <div class="silhouette-frame large">${svg}</div>
+        <div class="npc-info">
+          <div class="npc-name">${escapeHtml(npc.name)}</div>
+          <div class="dossier-meta">
+            <div>${escapeHtml(npc.dossier.vitals)}</div>
+            <div>${escapeHtml(npc.dossier.occupation)}</div>
+            <div>${escapeHtml(npc.dossier.record)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dialogue-card" class="dialogue-box ${clipped ? 'clipped' : ''}" role="button" tabindex="0">
+        <div class="dialogue-text">“${escapeHtml(npcState.lastReply)}”</div>
+        <div class="dialogue-footer">
+          <span>— ${escapeHtml(npc.name)}</span>
+          <span>${clipped ? 'Saved in Notebook' : 'Tap quote to save'}</span>
+        </div>
+      </div>
+
+      <div class="options-label">Questions</div>
+      <div class="question-list">${questionsHtml}</div>
+    `;
+
+    document.getElementById('btn-back-people').addEventListener('click', () => {
+      activeNpcId = null;
+      render();
+    });
+
+    const dialogueCard = document.getElementById('dialogue-card');
+    dialogueCard.addEventListener('click', () => {
+      clipToNotebook(npcState.lastReply, npc.name, npcState.lastClueId);
+      renderInterrogation(npc.id);
+    });
+
+    if (isLoopMode) {
+      mainView.querySelectorAll('.question-btn').forEach((btn) => {
+        btn.addEventListener('click', () => askStonewallLoop(npc));
+      });
+    } else {
+      mainView.querySelectorAll('.question-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = options[Number(btn.dataset.optIdx)];
+          if (opt) askQuestion(npc, opt);
+        });
+      });
+    }
+  }
+
+  function renderNotebook() {
+    const clipsHtml =
+      state.clips.length === 0
+        ? `<div class="empty-state">No statements or evidence clipped yet.<br/>Tap any evidence card or NPC reply to save it here automatically.</div>`
+        : `<div class="clip-list">
+            ${state.clips
+              .map(
+                (clip) => `
+              <div class="clip-card">
+                <button class="clip-remove" data-clip-id="${clip.id}" aria-label="Remove note">&times;</button>
+                <div class="clip-quote">“${escapeHtml(clip.text)}”</div>
+                <div class="clip-source">— ${escapeHtml(clip.source)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>`;
+
+    mainView.innerHTML = `
+      <div class="section-label">Clipped Statements & Evidence (${state.clips.length})</div>
+      ${clipsHtml}
+
+      <div class="section-label">Detective's Scratchpad</div>
+      <p class="section-hint">Track contradictions, timelines, and theories. Saves automatically on your device.</p>
+      <textarea id="scratchpad-input" class="scratchpad" placeholder="Write your deductions here...">${escapeHtml(state.scratchpad)}</textarea>
+    `;
+
+    mainView.querySelectorAll('.clip-remove').forEach((btn) => {
+      btn.addEventListener('click', () => removeClip(btn.dataset.clipId));
+    });
+
+    const pad = document.getElementById('scratchpad-input');
+    pad.addEventListener('input', () => {
+      state.scratchpad = pad.value;
+      saveState();
+    });
+  }
+
+  function renderVerdict() {
+    const v = state.verdict;
+    const verdictData = currentCase.verdict;
+
+    if (v.status === 'solved') {
+      const culprit = currentCase.npcs.find((n) => n.id === verdictData.culpritId);
+      const timelineHtml = verdictData.solutionBreakdown
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join('');
+      mainView.innerHTML = `
+        <div class="outcome-card solved">
+          <div class="outcome-badge">Case Closed — Conviction Secured</div>
+          <h2 class="outcome-title">${escapeHtml(culprit.name)} Arrested</h2>
+          <p class="section-hint" style="margin-bottom:0;">Every piece of the timeline aligned. Your deduction dismantled the staged evidence and exposed the true sequence of events.</p>
+          <ul class="timeline-list">${timelineHtml}</ul>
+        </div>
+        <button id="btn-replay" class="secondary-btn">Replay Case From Scratch</button>
+      `;
+      document.getElementById('btn-replay').addEventListener('click', confirmResetModal);
+      return;
+    }
+
+    if (v.status === 'failed') {
+      mainView.innerHTML = `
+        <div class="outcome-card failed">
+          <div class="outcome-badge">Case Dismissed — Wrong Submission</div>
+          <h2 class="outcome-title">Investigation Failed</h2>
+          <p class="section-hint" style="margin-bottom:0;">${escapeHtml(v.failedReason)}</p>
+        </div>
+        <p class="section-hint">The case has been closed due to an incorrect charge. To attempt this mystery again, restart the investigation from scratch.</p>
+        <button id="btn-restart-failed" class="primary-btn">Restart Case From Scratch</button>
+      `;
+      document.getElementById('btn-restart-failed').addEventListener('click', () => {
+        resetCurrentCase();
+      });
+      return;
+    }
+
+    const stepperHtml = `
+      <div class="verdict-stepper">
+        <div class="step-pill ${v.stage === 1 ? 'active' : v.stage > 1 ? 'done' : ''}">1. Culprit</div>
+        <div class="step-pill ${v.stage === 2 ? 'active' : v.stage > 2 ? 'done' : ''}">2. Motive</div>
+        <div class="step-pill ${v.stage === 3 ? 'active' : ''}">3. Procedure</div>
+      </div>
+      <div class="verdict-warning">Sudden-death verdict: submitting an incorrect selection at any stage immediately fails the case.</div>
+    `;
+
+    if (v.stage === 1) {
+      const choicesHtml = v.culpritOrder
+        .map((id) => {
+          const npc = currentCase.npcs.find((n) => n.id === id);
+          const selected = v.selectedCulprit === id;
+          return `<button class="choice-item ${selected ? 'selected' : ''}" data-val="${id}">${escapeHtml(npc.name)}</button>`;
+        })
+        .join('');
+
+      mainView.innerHTML = `
+        ${stepperHtml}
+        <div class="section-label">Stage 1 — Identify the Culprit</div>
+        <div class="choice-list">${choicesHtml}</div>
+        <button id="btn-submit-verdict" class="primary-btn" ${v.selectedCulprit ? '' : 'disabled'}>Submit Culprit</button>
+      `;
+
+      mainView.querySelectorAll('.choice-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          v.selectedCulprit = btn.dataset.val;
+          saveState();
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+        if (v.selectedCulprit === verdictData.culpritId) {
+          v.stage = 2;
+          saveState();
+          showToast('Culprit confirmed. State the motive.');
+          renderVerdict();
+        } else {
+          v.status = 'failed';
+          v.failedReason = 'You indicted the wrong person. The true culprit walked free before the warrant could be corrected.';
+          saveState();
+          renderVerdict();
+        }
+      });
+      return;
+    }
+
+    if (v.stage === 2) {
+      const choicesHtml = v.motiveOrder
+        .map((id) => {
+          const m = verdictData.motives.find((item) => item.id === id);
+          const selected = v.selectedMotive === id;
+          return `<button class="choice-item ${selected ? 'selected' : ''}" data-val="${id}">${escapeHtml(m.text)}</button>`;
+        })
+        .join('');
+
+      mainView.innerHTML = `
+        ${stepperHtml}
+        <div class="section-label">Stage 2 — Reason of Conviction (10 Options)</div>
+        <div class="choice-list">${choicesHtml}</div>
+        <button id="btn-submit-verdict" class="primary-btn" ${v.selectedMotive ? '' : 'disabled'}>Submit Motive</button>
+      `;
+
+      mainView.querySelectorAll('.choice-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          v.selectedMotive = btn.dataset.val;
+          saveState();
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+        if (v.selectedMotive === verdictData.correctMotiveId) {
+          v.stage = 3;
+          saveState();
+          showToast('Motive confirmed. Reconstruct the procedure.');
+          renderVerdict();
+        } else {
+          v.status = 'failed';
+          v.failedReason = 'Your stated motive collapsed under cross-examination. Without a proven reason of conviction, the prosecutor dropped the charge.';
+          saveState();
+          renderVerdict();
+        }
+      });
+      return;
+    }
+
+    if (v.stage === 3) {
+      const choicesHtml = v.procedureOrder
+        .map((id) => {
+          const p = verdictData.procedures.find((item) => item.id === id);
+          const selected = v.selectedProcedure === id;
+          return `<button class="choice-item ${selected ? 'selected' : ''}" data-val="${id}">${escapeHtml(p.text)}</button>`;
+        })
+        .join('');
+
+      mainView.innerHTML = `
+        ${stepperHtml}
+        <div class="section-label">Stage 3 — Exact Procedure of the Crime (10 Options)</div>
+        <div class="choice-list">${choicesHtml}</div>
+        <button id="btn-submit-verdict" class="primary-btn" ${v.selectedProcedure ? '' : 'disabled'}>Submit Final Reconstruction</button>
+      `;
+
+      mainView.querySelectorAll('.choice-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          v.selectedProcedure = btn.dataset.val;
+          saveState();
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+        if (v.selectedProcedure === verdictData.correctProcedureId) {
+          v.status = 'solved';
+          saveState();
+          renderVerdict();
+        } else {
+          v.status = 'failed';
+          v.failedReason = 'Your reconstruction of how the crime was committed contradicted the forensic evidence. The defense dismantled the case in court.';
+          saveState();
+          renderVerdict();
+        }
+      });
+    }
+  }
+
+  function render() {
+    if (!currentCase || !state) return;
+
+    // Update bottom nav active state
+    bottomNav.querySelectorAll('.nav-item').forEach((item) => {
+      item.classList.toggle('active', item.dataset.tab === activeTab);
+    });
+
+    if (activeTab === 'briefing') {
+      renderBriefing();
+    } else if (activeTab === 'people') {
+      if (activeNpcId) {
+        renderInterrogation(activeNpcId);
+      } else {
+        renderPeopleList();
+      }
+    } else if (activeTab === 'notebook') {
+      renderNotebook();
+    } else if (activeTab === 'verdict') {
+      renderVerdict();
+    }
+  }
+
+  // Modals
+  function closeModal() {
+    modalOverlay.classList.add('hidden');
+  }
+
+  function openCaseSelectModal() {
+    const itemsHtml = caseCatalog
+      .map(
+        (c) => `
+        <button class="case-select-item" data-file="${c.file}">
+          <div style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#b8955a;margin-bottom:2px;">Case ${escapeHtml(c.number)} • ${escapeHtml(c.difficulty)}</div>
+          <div style="font-family:Georgia,serif;font-size:16px;margin-bottom:2px;">${escapeHtml(c.title)}</div>
+          <div style="font-size:12.5px;color:#9aa0a8;">${escapeHtml(c.subtitle)}</div>
+        </button>
+      `
+      )
+      .join('');
+
+    modalCard.innerHTML = `
+      <h2 class="modal-title">Case Archive</h2>
+      <p class="modal-text">Select a case file to investigate. New cases added to your GitHub repository appear here automatically.</p>
+      ${itemsHtml}
+      <button id="modal-close-btn" class="secondary-btn">Close</button>
+    `;
+
+    modalOverlay.classList.remove('hidden');
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    modalCard.querySelectorAll('.case-select-item').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        closeModal();
+        await loadCaseFile(btn.dataset.file);
+      });
+    });
+  }
+
+  function confirmResetModal() {
+    modalCard.innerHTML = `
+      <h2 class="modal-title">Restart Investigation?</h2>
+      <p class="modal-text">This clears all clipped notes, scratchpad entries, interrogation progress, and reshuffles the verdict options for this case.</p>
+      <button id="modal-confirm-reset" class="primary-btn">Restart Case</button>
+      <button id="modal-cancel-reset" class="secondary-btn">Cancel</button>
+    `;
+    modalOverlay.classList.remove('hidden');
+    document.getElementById('modal-confirm-reset').addEventListener('click', () => {
+      closeModal();
+      resetCurrentCase();
+    });
+    document.getElementById('modal-cancel-reset').addEventListener('click', closeModal);
+  }
+
+  function resetCurrentCase() {
+    if (!currentCase) return;
+    state = createFreshState(currentCase);
+    activeNpcId = null;
+    activeTab = 'briefing';
+    saveState();
+    render();
+    showToast('Case restarted');
+  }
+
+  async function loadCaseFile(filePath) {
+    const res = await fetch(filePath, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`Failed to load ${filePath}`);
+    currentCase = await res.json();
+    state = loadState(currentCase);
+    activeNpcId = null;
+    activeTab = 'briefing';
+
+    document.getElementById('topbar-case-num').textContent = `CASE ${currentCase.number} • ${currentCase.difficulty.toUpperCase()}`;
+    document.getElementById('topbar-case-title').textContent = currentCase.title;
+    render();
+  }
+
+  // Event Listeners
+  bottomNav.querySelectorAll('.nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.tab;
+      if (targetTab === 'people' && activeTab === 'people') {
+        activeNpcId = null;
+      }
+      activeTab = targetTab;
+      render();
+    });
+  });
+
+  document.getElementById('btn-cases').addEventListener('click', openCaseSelectModal);
+  document.getElementById('btn-reset').addEventListener('click', confirmResetModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  // PWA Install Prompt
+  const installBtn = document.getElementById('btn-install');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.classList.remove('hidden');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.classList.add('hidden');
+  });
+
+  // Service Worker Registration
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
+  }
+
+  // Boot
+  async function init() {
+    try {
+      const idxRes = await fetch('./cases/index.json', { cache: 'no-cache' });
+      const idxData = await idxRes.json();
+      caseCatalog = idxData.cases || [];
+      if (caseCatalog.length > 0) {
+        await loadCaseFile(caseCatalog[0].file);
+      }
+    } catch (err) {
+      mainView.innerHTML = `<div class="empty-state">Unable to load case files. If testing locally, serve this folder over HTTP or GitHub Pages.</div>`;
+    }
+  }
+
+  init();
+})();

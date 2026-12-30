@@ -1,0 +1,616 @@
+{
+  "id": "CASE_06_BROADCAST",
+  "number": "06",
+  "title": "The Last Broadcast",
+  "subtitle": "WKRB-FM, Chicago (14th Floor) \u2014 Soundproof Studio A",
+  "difficulty": "Extreme",
+  "briefing": {
+    "location": "WKRB-FM Broadcast Floor (14th Floor, Chicago)",
+    "victim": "Leonard 'Lenny' Kovacs (58), late-night investigative radio host.",
+    "discovery": "Found dead at 12:45 AM slumped over the vintage console inside locked, soundproof Studio A.",
+    "forensics": "High-voltage electrocution (cardiac arrest; small entry burn on right thumb, exit burn on left wrist touching grounded steel desk rim). Forensic TOD window: 11:30 PM \u2013 12:40 AM.",
+    "atmosphere": "At 12:20 AM, Lenny's voice aired: 'Clear skies over Lake Michigan tonight\u2014after this 90-second break, I'm naming the three names on the city's payroll.' At 12:22 AM, a sharp static pop aired, followed by dead air. All three senior staff wore dark WKRB hoodies/blazers.",
+    "evidence": [
+      {
+        "id": "ev_teaser_1220",
+        "title": "12:20 AM On-Air Teaser ('Clear Skies')",
+        "summary": "Aired on WKRB-FM at 12:20 AM in Lenny's voice: 'Clear skies over Lake Michigan tonight\u2014after this 90-second break, I'm naming the three names on the city's payroll.'",
+        "clueId": "clue_clear_skies"
+      },
+      {
+        "id": "ev_static_1222",
+        "title": "12:22 AM Live Static Pop & Dead Air",
+        "summary": "At 12:22 AM, a sharp static pop aired live on WKRB-FM, followed immediately by silence until the Dead Air Alarm sounded at 12:23:15 AM.",
+        "clueId": "clue_static_1222"
+      },
+      {
+        "id": "ev_breaker_1",
+        "title": "Isolated Audio Breaker #1 Log (Basement)",
+        "summary": "Basement electrical telemetry for Studio A's Isolated Audio Breaker #1 logs: '11:48 PM \u2014 40A Ground-Fault Trip' followed by '11:51 PM \u2014 Manual Reset.'",
+        "clueId": "clue_breaker_1148"
+      },
+      {
+        "id": "ev_preamp_lead",
+        "title": "Exposed Preamp Ground Lead (Studio A)",
+        "summary": "The vintage tube-mic chassis ground wire inside Studio A was deliberately bridged to live voltage.",
+        "clueId": "clue_preamp_lead"
+      },
+      {
+        "id": "ev_smashed_mug",
+        "title": "Smashed Mug in Control Room B",
+        "summary": "A ceramic WKRB coffee mug lies shattered on the floor of adjacent Control Room B beside an open fader.",
+        "clueId": "clue_smashed_mug"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "rachel",
+      "name": "Rachel Holloway",
+      "silhouette": "rachel",
+      "dossier": {
+        "vitals": "42, Female \u2022 5'6\" \u2022 128 lbs",
+        "occupation": "Current: Executive Producer \u2022 Prior: Political Press Secretary",
+        "record": "Record: None \u2022 Official Debt: $15,000",
+        "attire": "Wearing: Black WKRB-FM zip hoodie, dark jeans, black leather sneakers, silver watch"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've told you everything I know, Detective. Speak to station counsel.",
+      "stonewallQuestions": [
+        "Walk me through your evening again.",
+        "Are you sure you didn't step into Studio A?",
+        "Let's revisit Lenny's midnight expose."
+      ],
+      "openingLine": "I've produced Lenny's show for six years, Detective. We all heard him go silent live at 12:22\u2014it's horrific. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rh_evening",
+              "text": "Walk me through your movements between 11:30 PM and 12:45 AM.",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rh_expose",
+              "text": "Who was Lenny planning to name in his midnight broadcast?",
+              "next": "expose_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_rh_bribe_early",
+              "text": "Did Lenny uncover $350k in secret alderman kickbacks you took to bury three WKRB stories?",
+              "next": "bribe_cold",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_rh_1222",
+              "text": "Where were you when the static pop and dead air hit at 12:22 AM?",
+              "next": "reception_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "evening_fuzzy": {
+          "reply": "I stepped downstairs for a quick breather before midnight, then came right back up to Reception just after midnight to sign for the overnight courier. I stayed at Reception with the security guard straight through until they unlocked Studio A.",
+          "options": [
+            {
+              "id": "q_rh_studio_deny",
+              "text": "Did you go into Studio A or the Breaker Closet before midnight?",
+              "next": "studio_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_rh_others",
+              "text": "Did you see Devon Alcott or Samira Haddad around 12:20 AM?",
+              "next": "others_neutral",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_rh_rec_2",
+              "text": "So the Reception guard can vouch for you from 12:05 to 12:45 AM?",
+              "next": "reception_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "expose_calm": {
+          "reply": "Lenny kept his final script locked down. Everyone in management was sweating\u2014Devon over the FCC compliance fund, Samira over her anonymous sources. That's investigative radio, Detective.",
+          "options": [
+            {
+              "id": "q_rh_evening_2",
+              "text": "Where were you between 11:30 PM and 12:45 AM?",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "bribe_cold": {
+          "reply": "That is libel, Detective. Editorial kills happen every week in newsrooms. And I was standing at Reception in front of the security guard from 12:05 AM straight through 12:45 AM\u2014while Lenny was still talking on air at 12:20.",
+          "options": [
+            {
+              "id": "q_rh_studio_deny_2",
+              "text": "Where were you between 11:40 PM and midnight?",
+              "next": "studio_deny",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "studio_deny": {
+          "reply": "No. I grabbed fresh air downstairs before midnight and went straight to Reception. I don't even touch the electrical closets.",
+          "options": [
+            {
+              "id": "q_rh_rec_3",
+              "text": "And who was with you at Reception?",
+              "next": "reception_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_neutral": {
+          "reply": "Neither Devon nor Samira was at Reception or in the lounge after 12:15. If someone was in Control Room B at 12:22, it wasn't me.",
+          "options": [
+            {
+              "id": "q_rh_rec_4",
+              "text": "And you were at Reception from 12:05 to 12:45 AM?",
+              "next": "reception_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "reception_alibi": {
+          "reply": "The Reception security guard was right beside me from 12:05 AM until 12:45 AM. We both heard Lenny's voice at 12:20 and the dead-air alarm at 12:23.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_rachel_final",
+          "requiredClueIds": [
+            "clue_dark_hoodie_breaker",
+            "clue_wav_automation"
+          ],
+          "startNode": "fu_rf_start",
+          "nodes": {
+            "fu_rf_start": {
+              "options": [
+                {
+                  "id": "q_rh_fu_1",
+                  "text": "A hailstorm slammed the windows at 12:05 AM\u2014proving Lenny's 12:20 AM 'clear skies' teaser was a pre-taped WAV cart. Breaker #1 tripped at 11:48 PM and was manually reset at 11:51 PM, right when a dark studio hoodie was seen by the Breaker Closet. Devon was on Zoom and Samira was in the Green Room. You killed him to hide $350k in alderman kickbacks.",
+                  "next": "fu_rf_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_rf_ans1": {
+              "reply": "...Half the station wears dark WKRB hoodies, Detective. You're piecing together breakers and weather reports without a single eyewitness. I'm done talking without my attorney.",
+              "clueId": "clue_rachel_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "devon",
+      "name": "Devon Alcott",
+      "silhouette": "devon",
+      "dossier": {
+        "vitals": "50, Male \u2022 6'0\" \u2022 194 lbs",
+        "occupation": "Current: General Manager \u2022 Prior: Media Controller",
+        "record": "Record: None \u2022 Official Debt: $40,000 (Mortgage)",
+        "attire": "Wearing: Charcoal wool blazer, black WKRB pullover, dark trousers, leather loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've given you my Zoom logs, Detective. Speak to corporate legal.",
+      "stonewallQuestions": [
+        "Where were you at 12:22 AM?",
+        "Tell me again about your Zoom call.",
+        "Are you sure you weren't in Control Room B?"
+      ],
+      "openingLine": "A host dies on air and the FCC is going to tear WKRB apart, Detective. Make it quick.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_da_zoom",
+              "text": "Walk me through your timeline between 11:30 PM and 12:30 AM.",
+              "next": "zoom_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_da_1222_early",
+              "text": "You're witness-free from 12:15 to 12:30 AM\u2014right when the 12:22 AM static pop and smashed mug happened.",
+              "next": "control_deny",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_da_motives",
+              "text": "Who were the three names Lenny threatened to expose tonight?",
+              "next": "motives_radio",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "zoom_alibi": {
+          "reply": "From 11:35 PM to midnight sharp I was in my office on a logged corporate board Zoom call with our network VP in New York\u2014IT has the timestamped video record. After 12:15 AM I stepped out to the hallway vending machines.",
+          "clueId": "clue_devon_zoom_alibi",
+          "options": [
+            {
+              "id": "q_da_motives_2",
+              "text": "Who else on this floor was Lenny about to expose?",
+              "next": "motives_radio",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_da_1222_2",
+              "text": "Can anyone verify you were at the vending machines at 12:22 AM?",
+              "next": "control_deny",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "control_deny": {
+          "reply": "No, nobody watches me buy a soda at midnight. I wasn't in Control Room B and I didn't touch Studio A.",
+          "options": [
+            {
+              "id": "q_da_zoom_2",
+              "text": "Where were you between 11:35 PM and midnight?",
+              "next": "zoom_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "motives_radio": {
+          "reply": "All three of us. Rachel Holloway took $350,000 in secret alderman kickbacks to bury three prior WKRB stories, and Samira Haddad fabricated anonymous sources for her award-winning corruption series. Lenny had wire transfers and perjury proof on everyone.",
+          "clueId": "clue_radio_motives",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_devon_1222",
+          "requiredClueId": "clue_breaker_1148",
+          "startNode": "fu_d1222_start",
+          "nodes": {
+            "fu_d1222_start": {
+              "options": [
+                {
+                  "id": "q_da_fu_1",
+                  "text": "Breaker #1 tripped at 11:48 PM\u2014while you were live on Zoom. Drop the vending-machine story: you were in Control Room B at 12:22 AM, weren't you?",
+                  "next": "fu_d1222_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_d1222_ans1": {
+              "reply": "...Fine! I embezzled $900k from WKRB's FCC compliance fund, and at 12:21 AM I snuck into Control Room B to wipe the backup audio servers before Lenny's expose archived. I accidentally bumped an open fader and knocked over a mug at 12:22 AM\u2014that's what caused the static pop! I panicked and bolted; I never entered Studio A!",
+              "clueId": "clue_devon_1222_confess",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samira",
+      "name": "Samira Haddad",
+      "silhouette": "samira",
+      "dossier": {
+        "vitals": "35, Female \u2022 5'5\" \u2022 124 lbs",
+        "occupation": "Current: Senior Co-Host \u2022 Prior: Newspaper Reporter",
+        "record": "Record: None \u2022 Official Debt: $26,000 (Student)",
+        "attire": "Wearing: Dark navy WKRB-FM hoodie, black tailored slacks, ankle boots, thin gold hoop earrings"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm a journalist, Detective, and I know a witch hunt when I see one. We're done.",
+      "stonewallQuestions": [
+        "Where were you between 12:15 and 12:35 AM?",
+        "Tell me again about the Green Room.",
+        "Did you argue with Lenny?"
+      ],
+      "openingLine": "Lenny and I clashed over journalistic ethics every week, Detective. If you're looking for a killer, look at management, not his co-host.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sh_timeline",
+              "text": "Walk me through your movements between 11:30 PM and 12:35 AM.",
+              "next": "greenroom_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sh_sources",
+              "text": "Was Lenny about to expose fabricated anonymous sources in your corruption series?",
+              "next": "sources_defensive",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_sh_1222",
+              "text": "Where were you between 12:15 AM and 12:35 AM?",
+              "next": "stairwell_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "greenroom_alibi": {
+          "reply": "From 11:30 PM until 12:02 AM I was sitting in the Green Room getting fitted for my lavalier mic and going over cue cards with Maya Delgado\u2014she didn't leave my side for half an hour. After 12:15 AM I paced the east stairwell alone to calm my nerves before my segment.",
+          "clueId": "clue_samira_greenroom",
+          "options": [
+            {
+              "id": "q_sh_1222_2",
+              "text": "Can anyone verify you were in the stairwell at 12:22 AM?",
+              "next": "stairwell_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "sources_defensive": {
+          "reply": "Okay, fine\u2014I cut corners on two anonymous sources and Lenny threatened to blow me up for perjury live on air. I was terrified, not homicidal. Check with Maya\u2014I was in the Green Room until 12:02 AM.",
+          "options": [
+            {
+              "id": "q_sh_timeline_2",
+              "text": "Where were you between 12:15 and 12:35 AM?",
+              "next": "stairwell_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "stairwell_alibi": {
+          "reply": "No witnesses in the stairwell\u2014just me pacing until the dead-air alarm went off.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "walter",
+      "name": "Walter Osei",
+      "silhouette": "walter",
+      "dossier": {
+        "vitals": "56, Male \u2022 5'11\" \u2022 186 lbs",
+        "occupation": "Current: Chief Broadcast Engineer \u2022 Prior: Electrical Inspector",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark grey polo shirt, black tool-clip belt, khaki work trousers, rubber-soled sneakers"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I've got a dead transmitter bus to isolate\u2014we're done.",
+      "stonewallQuestions": [
+        "Can we review Breaker #1 again?",
+        "Tell me again about the automation deck.",
+        "What caused the 12:22 AM static pop?"
+      ],
+      "openingLine": "I was down in the basement transmitter room all night, Detective. Ask clean engineering questions\u2014I don't repeat myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_wo_power",
+              "text": "Tell me about Studio A's vintage power bus and the automation deck.",
+              "next": "power_key",
+              "patienceCost": 0,
+              "topic": "power"
+            },
+            {
+              "id": "q_wo_static_early",
+              "text": "What caused the 12:22 AM static pop on air?",
+              "next": "static_complaint",
+              "patienceCost": 0,
+              "topic": "static"
+            }
+          ]
+        },
+        "power_key": {
+          "reply": "Two things you need to know, Detective. First, Studio A's vintage tube-mic console runs on Isolated Audio Breaker #1\u2014which logged a 40-amp ground-fault trip at 11:48 PM (the exact instant of electrocution) and a manual reset in the 14th-floor Breaker Closet at 11:51 PM. Second, our broadcast automation deck can fire pre-taped WAV promo carts directly into live slots\u2014so a 12:20 AM voice doesn't prove Lenny was alive at 12:20!",
+          "clueId": "clue_wav_automation",
+          "options": [
+            {
+              "id": "q_wo_static_2",
+              "text": "Then what caused the 12:22 AM static pop?",
+              "next": "static_complaint",
+              "patienceCost": 0,
+              "topic": "static"
+            }
+          ]
+        },
+        "static_complaint": {
+          "reply": "Somebody bumped an open fader in adjacent Control Room B at 12:22 AM\u2014completely separate from Studio A's console. If you want the real electrocution timestamp, ask me about Studio A's power bus.",
+          "options": [
+            {
+              "id": "q_wo_power_2",
+              "text": "Tell me about Studio A's vintage power bus and the automation deck.",
+              "next": "power_key",
+              "patienceCost": 0,
+              "topic": "power"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "maya",
+      "name": "Maya Delgado",
+      "silhouette": "maya",
+      "dossier": {
+        "vitals": "21, Female \u2022 5'3\" \u2022 112 lbs",
+        "occupation": "Current: Production Intern & Journalism Senior \u2022 Prior: None",
+        "record": "Record: None \u2022 Official Debt: $18,000 (Student)",
+        "attire": "Wearing: Oversized maroon college sweatshirt, black leggings, canvas sneakers, press lanyard"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've told you everything I saw on the 14th floor, Detective.",
+      "stonewallQuestions": [
+        "What time did the hailstorm start?",
+        "Tell me again about the person near the Breaker Closet.",
+        "How long were you with Samira?"
+      ],
+      "openingLine": "Hi Detective\u2014I'm just the overnight intern. I was mic'ing up guests and running cue sheets all night.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_md_floor",
+              "text": "Did you notice anything unusual on the 14th floor around midnight\u2014weather, people in the hallway?",
+              "next": "hailstorm_key",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_md_samira_alibi",
+              "text": "Were you with Samira Haddad in the Green Room before midnight?",
+              "next": "samira_verify",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_md_samira_angry",
+              "text": "Did Samira seem angry enough to hurt Lenny tonight?",
+              "next": "samira_defensive",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "hailstorm_key": {
+          "reply": "Yeah\u2014two weird things! First, at 12:05 AM a violent Lake Michigan hailstorm started hammering the 14th-floor Studio A windows so hard we could hear it in the hallway\u2014which made Lenny's 12:20 AM line about 'clear skies over Lake Michigan' super weird, since he taped a promo with that exact line at 11:30 PM! Second, just before midnight I spotted someone in a dark WKRB studio hoodie slipping out of the Breaker Closet.",
+          "clueId": "clue_dark_hoodie_breaker",
+          "options": [
+            {
+              "id": "q_md_samira_2",
+              "text": "And were you with Samira Haddad in the Green Room before midnight?",
+              "next": "samira_verify",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "samira_verify": {
+          "reply": "Yes! I was fitting Samira's lavalier mic and running her cue cards in the Green Room from 11:30 PM straight until 12:02 AM. She never left the room once.",
+          "clueId": "clue_maya_samira_alibi",
+          "options": [
+            {
+              "id": "q_md_floor_2",
+              "text": "Did you notice anything unusual on the 14th floor around midnight\u2014weather or hallway sightings?",
+              "next": "hailstorm_key",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "samira_defensive": {
+          "reply": "Samira was stressed about her segment, not homicidal! She was sitting right in front of me in the Green Room from 11:30 to 12:02.",
+          "options": [
+            {
+              "id": "q_md_floor_3",
+              "text": "Okay, forget Samira\u2014did you notice anything unusual with the weather or hallway around midnight?",
+              "next": "hailstorm_key",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "rachel",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up $350k in secret alderman kickbacks to bury three prior WKRB stories"
+      },
+      {
+        "id": "m2",
+        "text": "Covering up $900k embezzled from WKRB's FCC compliance fund"
+      },
+      {
+        "id": "m3",
+        "text": "Preventing exposure of fabricated anonymous sources and criminal perjury"
+      },
+      {
+        "id": "m4",
+        "text": "Revenge for being cut from the midnight broadcast slot"
+      },
+      {
+        "id": "m5",
+        "text": "Sabotaging WKRB ahead of a hostile network buyout"
+      },
+      {
+        "id": "m6",
+        "text": "Silencing blackmail over a secret newsroom affair"
+      },
+      {
+        "id": "m7",
+        "text": "Collecting a key-talent broadcast insurance policy"
+      },
+      {
+        "id": "m8",
+        "text": "Covering up illegal wiretapping of city hall phone lines"
+      },
+      {
+        "id": "m9",
+        "text": "Retaliation for a past defamation lawsuit settlement"
+      },
+      {
+        "id": "m10",
+        "text": "Stealing Lenny's confidential source list to sell to a rival network"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Bridged Studio A's preamp ground lead for an 11:48 PM electrocution, manually reset Breaker #1 at 11:51 PM, and queued Lenny's 11:30 PM 'clear skies' promo for the 12:20 AM automation slot"
+      },
+      {
+        "id": "p2",
+        "text": "Sabotaged Control Room B's console at 12:22 AM and triggered the static pop during a live electrocution"
+      },
+      {
+        "id": "p3",
+        "text": "Poured water onto Studio A's desk outlet at 12:21 AM and locked the door from inside"
+      },
+      {
+        "id": "p4",
+        "text": "Used a voice-cloning AI filter at 12:20 AM while strangling Lenny in Studio A"
+      },
+      {
+        "id": "p5",
+        "text": "Bribed the chief engineer to cut Studio A power at 12:22 AM and stage a shock"
+      },
+      {
+        "id": "p6",
+        "text": "Poisoned Lenny's studio mug during the 12:21 AM ad break and faked entry burns"
+      },
+      {
+        "id": "p7",
+        "text": "Remotely surged Breaker #1 from the basement at 12:22 AM during the hailstorm"
+      },
+      {
+        "id": "p8",
+        "text": "Entered Studio A via the ceiling vent at 12:20 AM and struck Lenny with a boom mic"
+      },
+      {
+        "id": "p9",
+        "text": "Tampered with Lenny's headphones at 11:30 PM and tripped Breaker #4 at 12:22 AM"
+      },
+      {
+        "id": "p10",
+        "text": "Staged an accidental lightning surge through the 14th-floor roof antenna at 12:22 AM"
+      }
+    ],
+    "solutionBreakdown": [
+      "11:30 PM\u201312:02 AM \u2014 Both red herrings are airtight during the true murder window: Samira Haddad was in the Green Room with Maya Delgado (11:30 PM\u201312:02 AM) and Devon Alcott was on a logged corporate Zoom call (11:35 PM\u201312:00 AM).",
+      "11:45\u201311:48 PM \u2014 Rachel Holloway entered Studio A and bridged the exposed ground lead on Lenny's vintage tube-mic preamp. At 11:48 PM, Lenny touched the grounded steel desk rim and suffered lethal electrocution, tripping Isolated Audio Breaker #1 (40A ground fault).",
+      "11:51 PM \u2014 Rachel manually reset Breaker #1 in the 14th-floor Breaker Closet (dark studio hoodie spotted by Maya), queued Lenny's 11:30 PM 'clear skies' promo cart into the 12:20 AM automation slot, locked Studio A, and joined Reception witnesses (12:05\u201312:45 AM).",
+      "12:05\u201312:22 AM \u2014 A violent hailstorm slammed the 14th-floor windows at 12:05 AM, exposing the 12:20 AM 'clear skies' broadcast as a pre-recording. At 12:22 AM, Devon accidentally bumped an open fader in Control Room B while trying to wipe backup servers\u2014creating the static pop."
+    ]
+  }
+}

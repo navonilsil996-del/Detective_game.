@@ -1,0 +1,656 @@
+{
+  "id": "CASE_05_COLD_CROSS",
+  "number": "05",
+  "title": "The Cold Crossing",
+  "subtitle": "Northwind Research Station, Shetland \u2014 Sub-Zero Core Room",
+  "difficulty": "Extreme",
+  "briefing": {
+    "location": "Northwind Maritime Station \u2014 Shetland, Scotland",
+    "victim": "Dr. Henrik Lindqvist (54), Lead Oceanographer & Station Director.",
+    "discovery": "Found dead at 7:15 AM inside the Sub-Zero Core Storage Room (-18\u00b0C), locked from the outside with a spring-latch padlock.",
+    "forensics": "Severe hypothermia combined with a mild sedative (zolpidem) in bloodstream; zero external trauma. Wide TOD window (2:00 AM \u2013 6:30 AM) due to sub-zero cooling.",
+    "atmosphere": "Henrik's 500 ml insulated steel coffee thermos lay beside him, completely frozen solid. All three senior researchers wore identical Northwind slate-grey thermal parkas over dark fleece.",
+    "evidence": [
+      {
+        "id": "ev_sos_540",
+        "title": "5:40 AM Satellite SOS Ping",
+        "summary": "Henrik's wrist Sat-Messenger logged '5:40 AM \u2014 SOS Signal Received' on the station comms dashboard.",
+        "clueId": "clue_sos_540"
+      },
+      {
+        "id": "ev_motion_535",
+        "title": "5:35 AM Corridor Motion Sensor",
+        "summary": "The shared Core Storage / Generator Bay corridor motion sensor triggered at 5:35 AM.",
+        "clueId": "clue_motion_535"
+      },
+      {
+        "id": "ev_thermos_solid",
+        "title": "Frozen-Solid Insulated Thermos (7:15 AM)",
+        "summary": "Henrik's 500 ml double-walled insulated steel coffee thermos was found beside him at 7:15 AM, frozen completely solid.",
+        "clueId": "clue_thermos_solid"
+      },
+      {
+        "id": "ev_padlock",
+        "title": "Spring-Latch Padlock (Snapped Shut)",
+        "summary": "The Core Room's exterior spring-latch padlock can be snapped shut without a key; only the Station Master key opens it.",
+        "clueId": "clue_padlock"
+      },
+      {
+        "id": "ev_zolpidem",
+        "title": "Missing Zolpidem Blister (2 Pills)",
+        "summary": "Toxicology confirmed zolpidem in Henrik's bloodstream. Two pills are missing from a blister pack.",
+        "clueId": "clue_zolpidem_tox"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "ingrid",
+      "name": "Dr. Ingrid Solberg",
+      "silhouette": "ingrid",
+      "dossier": {
+        "vitals": "43, Female \u2022 5'7\" \u2022 134 lbs",
+        "occupation": "Current: Senior Glaciologist \u2022 Prior: Oslo Polar Institute",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Northwind slate-grey thermal parka, black merino fleece, dark insulated trousers, snow boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've told you everything I remember from last night, Detective. Speak to the institute's legal office.",
+      "stonewallQuestions": [
+        "Walk me through your night again.",
+        "Are you certain you didn't see Henrik after two?",
+        "Let's revisit the Arctic ice-core data."
+      ],
+      "openingLine": "It's a terrible shock, Detective. Henrik knew the cold-room protocols better than anyone here. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_is_night",
+              "text": "Walk me through your night from 2:00 AM until breakfast.",
+              "next": "night_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_is_audit",
+              "text": "What was Henrik preparing to transmit in his morning coastal-audit report?",
+              "next": "audit_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_is_fraud_early",
+              "text": "Did Henrik uncover \u00a32.4M in falsified Arctic ice-core grant data under your name?",
+              "next": "fraud_cold",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_is_sos",
+              "text": "Where were you around 5:35\u20135:40 AM when the corridor sensor and SOS went off?",
+              "next": "mess_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "night_fuzzy": {
+          "reply": "I turned in sometime after two when the storm started rattling the shutters, slept lightly, and got up early to put coffee on in the Mess Hall. I was sitting there with Callum and Maeve from just after five until past six.",
+          "options": [
+            {
+              "id": "q_is_henrik",
+              "text": "Did you see Henrik at all after 2:30 AM?",
+              "next": "henrik_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_is_others",
+              "text": "Did you notice Rohan Verma or Dr. Novak acting strangely?",
+              "next": "others_neutral",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_is_mess_2",
+              "text": "So Callum and Maeve can verify you were in the Mess Hall at 5:40 AM?",
+              "next": "mess_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "audit_calm": {
+          "reply": "Henrik was auditing every department before the supply boat arrives\u2014acoustic logs, clinic inventory, and ice-core datasets. Everyone on a remote station grumbles when an audit comes through.",
+          "options": [
+            {
+              "id": "q_is_night_2",
+              "text": "Where were you between 2:30 AM and 6:15 AM?",
+              "next": "night_fuzzy",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "fraud_cold": {
+          "reply": "That is a reckless accusation, Detective. Peer review settles dataset disputes, not murder. And I was sitting in the Mess Hall with two witnesses from 5:15 AM straight through 6:15 AM\u2014right when Henrik sent his SOS.",
+          "options": [
+            {
+              "id": "q_is_henrik_2",
+              "text": "Did you speak with Henrik at all around 3:00 AM?",
+              "next": "henrik_deny",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "henrik_deny": {
+          "reply": "No. I stayed in my bunk until I went to make breakfast in the Mess Hall.",
+          "options": [
+            {
+              "id": "q_is_mess_3",
+              "text": "And who was in the Mess Hall with you?",
+              "next": "mess_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_neutral": {
+          "reply": "Dr. Novak controls the Infirmary zolpidem cabinet, and neither he nor Rohan was in the Mess Hall when the corridor sensor tripped at 5:35.",
+          "options": [
+            {
+              "id": "q_is_mess_4",
+              "text": "And you were in the Mess Hall the entire time from 5:15 to 6:15 AM?",
+              "next": "mess_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "mess_alibi": {
+          "reply": "Callum and Maeve sat across the table from me from 5:15 AM until 6:15 AM. I wasn't anywhere near the Core Room at 5:35.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_ingrid_lounge",
+          "requiredClueIds": [
+            "clue_lounge_zolpidem",
+            "clue_freeze_3hr"
+          ],
+          "startNode": "fu_il_start",
+          "nodes": {
+            "fu_il_start": {
+              "options": [
+                {
+                  "id": "q_is_fu_1",
+                  "text": "Two zolpidem pills are missing from the unlocked lounge kit\u2014not the Infirmary. And Henrik's frozen thermos proves he was locked in the Core Room before 4:15 AM, while Tomas was suturing Maeve and Rohan was with Callum. You spiked his coffee at 2:45 AM to bury your \u00a32.4M grant fraud.",
+                  "next": "fu_il_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_il_ans1": {
+              "reply": "...You have an unlocked first-aid kit and a storm outage, Detective, not a single witness. I won't say another word until the mainland police arrive with my solicitor.",
+              "clueId": "clue_ingrid_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan Verma",
+      "silhouette": "rohan",
+      "dossier": {
+        "vitals": "36, Male \u2022 5'10\" \u2022 172 lbs",
+        "occupation": "Current: Marine Acoustic Engineer \u2022 Prior: Defense Contractor",
+        "record": "Record: None \u2022 Official Debt: $19,000",
+        "attire": "Wearing: Northwind slate-grey thermal parka, charcoal fleece, dark cargo trousers, insulated boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've given you my comms logs, Detective. I'm done talking.",
+      "stonewallQuestions": [
+        "Where were you at 5:35 AM?",
+        "Tell me again about the Aberdeen video-bridge.",
+        "Are you sure you didn't go near the Core Room?"
+      ],
+      "openingLine": "Look, I'm an acoustic engineer, not a killer. Check my comms logs if you want to know where I was during the storm.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rv_timeline",
+              "text": "Walk me through your timeline between 2:40 AM and 3:45 AM.",
+              "next": "radio_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rv_535_early",
+              "text": "You're witness-free between 5:25 and 5:50 AM\u2014right when the 5:35 AM corridor sensor tripped.",
+              "next": "sensor_deny",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_rv_motives",
+              "text": "Who on this station had the most to fear from Henrik's morning audit?",
+              "next": "motives_list",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "radio_alibi": {
+          "reply": "From 2:40 AM to 3:00 AM I was on a logged live video-bridge with Aberdeen HQ until the storm knocked the link dead at 3:00. From 3:00 AM to 3:40 AM I was right beside Callum Reid in the Radio Room troubleshooting the rack.",
+          "clueId": "clue_rohan_radio_alibi",
+          "options": [
+            {
+              "id": "q_rv_motives_2",
+              "text": "Who else on station was facing serious trouble from Henrik's audit?",
+              "next": "motives_list",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_rv_535_2",
+              "text": "And where were you at 5:35 AM?",
+              "next": "sensor_deny",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "sensor_deny": {
+          "reply": "Asleep in my bunk. That corridor leads to both the Core Room and the Generator Bay\u2014half the station walks through it.",
+          "options": [
+            {
+              "id": "q_rv_timeline_2",
+              "text": "Where were you between 2:40 AM and 3:40 AM?",
+              "next": "radio_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "motives_list": {
+          "reply": "Everyone. Ingrid Solberg falsified four years of Arctic ice-core grant data worth \u00a32.4 million, and Dr. Novak has been skimming controlled clinic drugs for an offshore ring. Henrik had all of us in his crosshairs.",
+          "clueId": "clue_station_motives",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_rohan_535",
+          "requiredClueId": "clue_repeater_outage",
+          "startNode": "fu_r535_start",
+          "nodes": {
+            "fu_r535_start": {
+              "options": [
+                {
+                  "id": "q_rv_fu_1",
+                  "text": "The 5:40 AM SOS was actually queued during the 3:00 AM storm outage\u2014while you were with Callum. Drop the act: why did you trip the 5:35 AM corridor sensor?",
+                  "next": "fu_r535_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_r535_ans1": {
+              "reply": "...Alright, keep your voice down. I sold classified North Sea submarine-tracking sonar sweeps to a foreign buyer, and Henrik found out. At 5:35 AM I snuck down that corridor to the Generator Bay to burn my backup drives in the furnace\u2014I never touched the Core Room padlock!",
+              "clueId": "clue_rohan_535_confess",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tomas",
+      "name": "Dr. Tomas Novak",
+      "silhouette": "tomas",
+      "dossier": {
+        "vitals": "49, Male \u2022 6'0\" \u2022 185 lbs",
+        "occupation": "Current: Maritime Physician \u2022 Prior: Offshore Medic",
+        "record": "Record: None \u2022 Official Debt: $32,000",
+        "attire": "Wearing: Northwind slate-grey thermal parka, navy fleece pullover, dark trousers, rubber-soled boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've answered your questions, Detective. I have patients to check on.",
+      "stonewallQuestions": [
+        "Where were you between 5:20 and 6:00 AM?",
+        "Tell me again about the Infirmary zolpidem.",
+        "How long were you with Maeve?"
+      ],
+      "openingLine": "I know how this looks, Detective\u2014zolpidem in Henrik's blood and I run the Infirmary. Ask your questions.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_tn_timeline",
+              "text": "Where were you between 2:45 AM and 3:45 AM?",
+              "next": "infirmary_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tn_drugs",
+              "text": "Are you the only person on station with access to zolpidem?",
+              "next": "drugs_defensive",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_tn_535",
+              "text": "Nobody saw you between 5:20 AM and 6:00 AM. Where were you?",
+              "next": "sketchy_535",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "infirmary_alibi": {
+          "reply": "From 2:50 AM to 3:35 AM I was in the Infirmary cleaning and suturing a nasty scald burn on Maeve Gallagher's left forearm after she tipped a soup kettle at 2:45. Ask Maeve\u2014I didn't leave her side for forty-five minutes.",
+          "clueId": "clue_tomas_infirmary_alibi",
+          "options": [
+            {
+              "id": "q_tn_drugs_2",
+              "text": "What about the zolpidem in Henrik's blood?",
+              "next": "drugs_defensive",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_tn_535_2",
+              "text": "And where were you between 5:20 AM and 6:00 AM?",
+              "next": "sketchy_535",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "drugs_defensive": {
+          "reply": "Fine\u2014audit me if you want, I've been diverting clinic pharmaceuticals to an offshore resale ring. But my Infirmary zolpidem cabinet is locked and untouched! Every station lounge keeps an unlocked emergency travel kit with sleep aids for rough crossings\u2014anyone could have taken two pills from there.",
+          "clueId": "clue_tomas_diversion",
+          "options": [
+            {
+              "id": "q_tn_timeline_2",
+              "text": "Where were you between 2:50 AM and 3:35 AM?",
+              "next": "infirmary_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "sketchy_535": {
+          "reply": "Sitting alone in the Infirmary office shredding supply manifests before the audit. No witnesses, I know\u2014believe it or don't.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "callum",
+      "name": "Callum Reid",
+      "silhouette": "callum",
+      "dossier": {
+        "vitals": "34, Male \u2022 5'11\" \u2022 178 lbs",
+        "occupation": "Current: Satellite & Radio Technician \u2022 Prior: Coast Guard",
+        "record": "Record: None \u2022 Official Debt: $11,000",
+        "attire": "Wearing: Dark green flannel shirt, black thermal vest, grey work trousers, utility watch"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I've got a storm-damaged dish to patch\u2014we're done.",
+      "stonewallQuestions": [
+        "Can we review the satellite outage again?",
+        "Tell me again who was in the Radio Room.",
+        "What time did the repeater come back online?"
+      ],
+      "openingLine": "Rough night on the roof dish, Detective. Ask whatever you need about the comms rack\u2014just don't make me repeat myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_cr_storm",
+              "text": "How did last night's storm affect the station's satellite and radio systems?",
+              "next": "storm_key",
+              "patienceCost": 0,
+              "topic": "storm"
+            },
+            {
+              "id": "q_cr_motion_early",
+              "text": "Why did you miss the 5:35 AM corridor motion alert?",
+              "next": "motion_defensive",
+              "patienceCost": 0,
+              "topic": "motion"
+            },
+            {
+              "id": "q_cr_mess",
+              "text": "Who was in the Mess Hall with you between 5:15 and 6:15 AM?",
+              "next": "mess_verify",
+              "patienceCost": 0,
+              "topic": "mess"
+            }
+          ]
+        },
+        "storm_key": {
+          "reply": "At exactly 3:00 AM a gale knocked our roof satellite repeater completely offline\u2014cutting Rohan's Aberdeen call mid-sentence. Rohan and I worked the Radio Room rack together from 3:00 to 3:40 AM, but uplink didn't restore until 5:39 AM. The second it came back at 5:40 AM, the repeater auto-flushed Henrik's queued Sat-Messenger SOS\u2014meaning he could have pressed that button anytime after 3:00 AM!",
+          "clueId": "clue_repeater_outage",
+          "options": [
+            {
+              "id": "q_cr_mess_2",
+              "text": "And who was in the Mess Hall with you from 5:15 to 6:15 AM?",
+              "next": "mess_verify",
+              "patienceCost": 0,
+              "topic": "mess"
+            }
+          ]
+        },
+        "motion_defensive": {
+          "reply": "Because I was in the Mess Hall grabbing coffee after fighting a gale all night! I'm a comms tech, not a night watchman.",
+          "options": [
+            {
+              "id": "q_cr_storm_2",
+              "text": "Fair enough. How did the storm affect the station's satellite repeater?",
+              "next": "storm_key",
+              "patienceCost": 0,
+              "topic": "storm"
+            }
+          ]
+        },
+        "mess_verify": {
+          "reply": "Dr. Ingrid Solberg and Maeve Gallagher sat with me in the Mess Hall from 5:15 AM straight through 6:15 AM.",
+          "options": [
+            {
+              "id": "q_cr_storm_3",
+              "text": "And how did the storm affect the roof satellite repeater earlier?",
+              "next": "storm_key",
+              "patienceCost": 0,
+              "topic": "storm"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "maeve",
+      "name": "Maeve Gallagher",
+      "silhouette": "maeve",
+      "dossier": {
+        "vitals": "26, Female \u2022 5'5\" \u2022 126 lbs",
+        "occupation": "Current: Core-Lab Technician \u2022 Prior: PhD Fellow",
+        "record": "Record: None \u2022 Official Debt: $24,000 (Student)",
+        "attire": "Wearing: Burgundy knit sweater, dark thermal overalls, bandaged left forearm, wool socks & boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've told you everything I know, Detective. My arm is throbbing.",
+      "stonewallQuestions": [
+        "How long does a thermos take to freeze?",
+        "Tell me again about the lounge travel kit.",
+        "What time were you in the Infirmary?"
+      ],
+      "openingLine": "I still can't believe Dr. Lindqvist is gone, Detective. Ask whatever you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mg_cryo",
+              "text": "As the Core-Lab tech, how long does a 500 ml insulated thermos of hot coffee take to freeze solid at -18\u00b0C?",
+              "next": "cryo_key",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mg_arm",
+              "text": "What happened to your bandaged left forearm?",
+              "next": "arm_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mg_lounge",
+              "text": "Did you notice anything missing from the common lounge or first-aid supplies?",
+              "next": "lounge_kit",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "cryo_key": {
+          "reply": "A double-walled 500 ml steel thermos of hot coffee takes at least 3 hours to freeze completely solid at -18\u00b0C\u2014we've accidentally left them in the Core Room before. If Henrik's thermos was frozen solid at 7:15 AM, it had to enter that room no later than 4:15 AM.",
+          "clueId": "clue_freeze_3hr",
+          "options": [
+            {
+              "id": "q_mg_arm_2",
+              "text": "And what happened to your bandaged forearm?",
+              "next": "arm_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mg_lounge_2",
+              "text": "Did you notice anything missing from the common lounge first-aid kit?",
+              "next": "lounge_kit",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "arm_alibi": {
+          "reply": "I scalded myself on a soup kettle at 2:45 AM. Dr. Tomas Novak sutured and dressed it in the Infirmary from 2:50 AM until 3:35 AM\u2014he never left the room.",
+          "clueId": "clue_maeve_tomas_alibi",
+          "options": [
+            {
+              "id": "q_mg_cryo_2",
+              "text": "How long does a 500 ml insulated thermos take to freeze solid at -18\u00b0C?",
+              "next": "cryo_key",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mg_lounge_3",
+              "text": "Did you check the unlocked lounge travel kit earlier?",
+              "next": "lounge_kit",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "lounge_kit": {
+          "reply": "Yes\u2014when I grabbed burn gauze from the unlocked common-lounge emergency travel kit at 2:45 AM, I noticed the zolpidem blister pack was open and two pills were missing.",
+          "clueId": "clue_lounge_zolpidem",
+          "options": [
+            {
+              "id": "q_mg_cryo_3",
+              "text": "How long does an insulated 500 ml thermos take to freeze solid at -18\u00b0C?",
+              "next": "cryo_key",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "ingrid",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up \u00a32.4M in falsified Arctic ice-core grant data"
+      },
+      {
+        "id": "m2",
+        "text": "Covering up the sale of classified submarine-tracking sonar sweeps"
+      },
+      {
+        "id": "m3",
+        "text": "Covering up offshore diversion of controlled clinic pharmaceuticals"
+      },
+      {
+        "id": "m4",
+        "text": "Revenge for being cut from an upcoming polar expedition"
+      },
+      {
+        "id": "m5",
+        "text": "Blackmail over a past maritime safety cover-up"
+      },
+      {
+        "id": "m6",
+        "text": "Stealing proprietary ocean-current mapping software"
+      },
+      {
+        "id": "m7",
+        "text": "Collecting a research-partnership insurance payout"
+      },
+      {
+        "id": "m8",
+        "text": "Silencing a dispute over authorship of a Nature paper"
+      },
+      {
+        "id": "m9",
+        "text": "Covering up deliberate sabotage of the station generator"
+      },
+      {
+        "id": "m10",
+        "text": "Retaliation for an imminent psychiatric fitness review"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Spiked Henrik's thermos with lounge-kit zolpidem at 2:45 AM and locked him in the Core Room at 3:10 AM; the storm outage delayed his 3:15 AM SOS until 5:40 AM"
+      },
+      {
+        "id": "p2",
+        "text": "Locked Henrik in the Core Room at 5:35 AM (tripping the motion sensor) and triggered the 5:40 AM SOS struggle"
+      },
+      {
+        "id": "p3",
+        "text": "Injected zolpidem from the Infirmary cabinet at 5:30 AM and carried Henrik into the Core Room at 5:35 AM"
+      },
+      {
+        "id": "p4",
+        "text": "Tampered with the Core Room thermostat remotely to drop temperature during Henrik's 5:35 AM check"
+      },
+      {
+        "id": "p5",
+        "text": "Bribed the comms engineer to spoof the 5:40 AM SOS timestamp after locking Henrik in at 4:30 AM"
+      },
+      {
+        "id": "p6",
+        "text": "Replaced Henrik's heart medication with zolpidem and barricaded the door at 5:38 AM"
+      },
+      {
+        "id": "p7",
+        "text": "Struck Henrik in the corridor at 5:35 AM and dragged him into the Core Room before 5:40 AM"
+      },
+      {
+        "id": "p8",
+        "text": "Jammed the Core Room interior release handle with ice and locked the door at 5:35 AM"
+      },
+      {
+        "id": "p9",
+        "text": "Poisoned the Mess Hall coffee urn and isolated Henrik during the 5:40 AM power surge"
+      },
+      {
+        "id": "p10",
+        "text": "Staged an accidental lock-in after stealing Henrik's Station Master key at 5:30 AM"
+      }
+    ],
+    "solutionBreakdown": [
+      "2:40\u20133:40 AM \u2014 Both red herrings are airtight during the true murder window: Dr. Tomas Novak sutured Maeve Gallagher's burn in the Infirmary (2:50\u20133:35 AM) and Rohan Verma was on an Aberdeen video-bridge (2:40\u20133:00 AM) then troubleshooting the Radio Room with Callum Reid (3:00\u20133:40 AM).",
+      "2:45\u20133:10 AM \u2014 Dr. Ingrid Solberg spiked Henrik's coffee thermos with two zolpidem pills from the unlocked lounge travel kit, lured him into the -18\u00b0C Core Room at 3:10 AM, stepped out, and snapped the spring-latch padlock shut.",
+      "3:15 AM \u2014 Henrik pressed his wrist Sat-Messenger SOS before succumbing, but the gale had knocked the roof repeater offline at 3:00 AM\u2014queuing the beacon locally.",
+      "5:15\u20135:40 AM \u2014 Ingrid established a Mess Hall alibi (5:15\u20136:15 AM). Rohan tripped the 5:35 AM corridor sensor sneaking to the Generator Bay to burn sonar drives. At 5:40 AM, repeater uplink restored and auto-flushed Henrik's queued 3:15 AM SOS.",
+      "7:15 AM \u2014 Henrik's 500 ml insulated thermos was frozen completely solid (>= 3 hrs at -18\u00b0C -> inside Core Room by 4:15 AM latest), collapsing the 5:40 AM illusion and isolating Ingrid."
+    ]
+  }
+}

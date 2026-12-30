@@ -1,0 +1,869 @@
+{
+  "id": "CASE_03_NIGHT_CAR",
+  "number": "03",
+  "title": "The Night Car",
+  "subtitle": "Meridian Express (Zurich \u2192 Milan) \u2014 Car 4 Private Sleeper",
+  "difficulty": "Extreme",
+  "briefing": {
+    "location": "Meridian Express \u2014 Car 4 (Private Sleeper Car)",
+    "victim": "Soren Halvorsen (61), Chief Patent Arbitrator for European Pharma.",
+    "discovery": "Found dead on the floor of Berth 4B at 2:15 AM aboard the overnight Meridian Express.",
+    "forensics": "Internal cranial hemorrhage from a single blunt-force strike to the base of the skull (zero external bleeding). Also notes a minor abrasion/bruise on the left forehead. Estimated Time of Death: 12:30 AM \u2013 1:45 AM.",
+    "atmosphere": "South Corridor leads to the Lounge/Dining Car (monitored by a motion camera). North end leads to the alarmed, unopened Baggage Car. All three pharma executives wore dark evening outerwear.",
+    "evidence": [
+      {
+        "id": "ev_rfid_log",
+        "title": "Berth 4B RFID Door Log (1 Card Issued)",
+        "summary": "12:15 AM Card #4B Unlocked; 1:20 AM Card #4B Unlocked; 2:15 AM Master Override. Physical Card #4B was found inside Soren's buttoned jacket pocket.",
+        "clueId": "clue_rfid_log"
+      },
+      {
+        "id": "ev_thud_122",
+        "title": "The 1:22 AM Heavy Thud",
+        "summary": "A heavy thud from Berth 4B at 1:22 AM, independently heard by neighbors in Berth 4A (Elena) and Berth 4C (Darius).",
+        "clueId": "clue_thud_122"
+      },
+      {
+        "id": "ev_south_cam",
+        "title": "South Corridor Motion Camera Log",
+        "summary": "12:05 Darius exits | 12:10 Elena exits | 12:15 Soren enters | 12:20 Priya enters | 12:53 Priya exits (stays in Lounge) | 1:02 Darius enters | 1:05 Elena enters | 1:48 Priya enters.",
+        "clueId": "clue_south_cam"
+      },
+      {
+        "id": "ev_head_injuries",
+        "title": "Left Forehead Abrasion vs. Skull-Base Trauma",
+        "summary": "Preliminary exam notes fatal blunt trauma at the base of the skull (zero external bleeding) alongside a separate minor abrasion/bruise on the left forehead.",
+        "clueId": "clue_no_blood"
+      },
+      {
+        "id": "ev_watch_122",
+        "title": "Cracked Wristwatch Stopped at 1:22 AM",
+        "summary": "Soren's mechanical wristwatch was found on his left wrist with a shattered crystal, hands frozen at 1:22 AM.",
+        "clueId": "clue_watch_122"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "priya",
+      "name": "Priya Menon",
+      "silhouette": "priya",
+      "dossier": {
+        "vitals": "44, Female \u2022 5'6\" \u2022 130 lbs",
+        "occupation": "Current: Biotech CEO \u2022 Prior: Regulatory Director",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal wool coat, cream silk blouse, dark tailored trousers, low-heeled black loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've told you everything I remember from tonight, Detective. Please speak to my legal counsel if you need more.",
+      "stonewallQuestions": [
+        "Walk me through your evening again.",
+        "Are you certain you didn't see Soren after midnight?",
+        "Let's revisit the patent arbitration."
+      ],
+      "openingLine": "This is awful, Detective. Soren was a tough arbitrator, but nobody expected anything like this on an overnight train. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_pm_evening",
+              "text": "Walk me through your evening after dinner.",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pm_ruling",
+              "text": "What was at stake for your company in Soren's morning patent ruling?",
+              "next": "ruling_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_pm_bribe_early",
+              "text": "Did Soren discover that you bribed two European Patent Office examiners?",
+              "next": "bribe_cold",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_pm_watch",
+              "text": "Soren's wristwatch stopped at 1:22 AM. Where were you around then?",
+              "next": "lounge_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "evening_fuzzy": {
+          "reply": "I went back to Berth 4D a bit after midnight to read through my morning brief, couldn't sleep with the train swaying, and headed back to the Lounge Car just before one for chamomile tea. I stayed there talking with the bartender and a couple of other passengers until nearly two.",
+          "options": [
+            {
+              "id": "q_pm_soren_see",
+              "text": "Did you see or hear Soren while you were in Car 4 after midnight?",
+              "next": "soren_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_pm_others",
+              "text": "Did you notice Darius Okafor or Elena Rostova acting strangely tonight?",
+              "next": "others_neutral",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_pm_lounge_2",
+              "text": "So you were in the Lounge Car when the thud happened around 1:22 AM?",
+              "next": "lounge_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "ruling_calm": {
+          "reply": "Every company on this car had a major filing before Soren tomorrow morning. Elena's oncology patent is worth two billion, Darius's clinical data was under review, and my firm had an appeal pending. High stakes for everyone, Detective.",
+          "options": [
+            {
+              "id": "q_pm_evening_2",
+              "text": "Where were you after midnight?",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pm_others_2",
+              "text": "Did Soren argue with anyone at dinner?",
+              "next": "others_neutral",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "bribe_cold": {
+          "reply": "That is a baseless slander, Detective. My filings went through standard European Patent Office channels. And frankly, I was sitting in the Lounge Car in plain sight of the staff from before one until almost two\u2014so I'm not sure what you think you're building here.",
+          "options": [
+            {
+              "id": "q_pm_soren_see_2",
+              "text": "Did you speak with Soren at all after midnight?",
+              "next": "soren_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_pm_lounge_3",
+              "text": "Who can verify you were in the Lounge Car?",
+              "next": "lounge_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "soren_deny": {
+          "reply": "No. I went straight into 4D, reviewed my notes, and walked back out to the Lounge when I realized I wasn't going to sleep. The corridor was completely quiet.",
+          "options": [
+            {
+              "id": "q_pm_lounge_4",
+              "text": "And who saw you in the Lounge Car?",
+              "next": "lounge_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_neutral": {
+          "reply": "Elena and Soren had a very loud argument in the dining car before everyone dispersed. Beyond that, I kept to myself.",
+          "options": [
+            {
+              "id": "q_pm_lounge_5",
+              "text": "And you were in the Lounge Car from before one until almost two?",
+              "next": "lounge_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "lounge_alibi": {
+          "reply": "The lounge bartender poured me two pots of tea and chatted with me off and on the entire time. I didn't walk back to Car 4 until close to two in the morning. Check with the staff\u2014I wasn't even in this carriage when Soren was attacked.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_priya_towel",
+          "requiredClueIds": [
+            "clue_missing_towel",
+            "clue_no_blood"
+          ],
+          "startNode": "fu_tw_start",
+          "nodes": {
+            "fu_tw_start": {
+              "options": [
+                {
+                  "id": "q_pm_fu_1",
+                  "text": "Soren died from a blunt strike with zero external bleeding, and a damp hand towel from Berth 4B was found in the Car 4 linen bin. You were the only other executive in Car 4 between 12:20 and 12:53 AM.",
+                  "next": "fu_tw_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_tw_ans1": {
+              "reply": "...A missing hotel towel proves nothing, Detective. Housekeeping miscounts linens constantly. And the door log shows Soren's berth wasn't opened until well after I was sitting in the Lounge Car.",
+              "options": [
+                {
+                  "id": "q_pm_fu_2",
+                  "text": "Unless you knocked on 4B while he was awake, wrapped his crystal carafe in that towel, and left him under the duvet before heading to the Lounge\u2014all to stop him exposing your EPO examiner bribes tomorrow morning.",
+                  "next": "fu_tw_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_tw_ans2": {
+              "reply": "You have a theory and zero witnesses, Detective. I won't say another word without my attorney present.",
+              "clueId": "clue_priya_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "darius",
+      "name": "Darius Okafor",
+      "silhouette": "darius",
+      "dossier": {
+        "vitals": "39, Male \u2022 6'0\" \u2022 188 lbs",
+        "occupation": "Current: Clinical Security Consultant \u2022 Prior: Systems Engineer",
+        "record": "Record: None \u2022 Official Debt: $22,000",
+        "attire": "Wearing: Black tailored overcoat, grey merino turtleneck, dark slacks, leather dress boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm done answering fishing questions, Detective. Get a warrant if you want to search my luggage.",
+      "stonewallQuestions": [
+        "Tell me again what you heard at 1:22 AM.",
+        "Are you sure you stayed in Berth 4C?",
+        "Let's go over your dining car alibi again."
+      ],
+      "openingLine": "Look, I'm in 4C right next door, I heard a heavy thud at 1:22 AM, and I stayed in my berth. That's all I know.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_do_timeline",
+              "text": "Where were you between midnight and 1:15 AM?",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_do_thud",
+              "text": "Tell me about the 1:22 AM thud you heard from Berth 4B.",
+              "next": "thud_account",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_do_cloner_early",
+              "text": "As a former systems engineer, do you carry an RFID cloner?",
+              "next": "cloner_hostile",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_do_ruling",
+              "text": "What did Soren's morning ruling mean for your clinical safety data?",
+              "next": "ruling_defensive",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "dining_alibi": {
+          "reply": "I left Car 4 right after midnight\u2014around 12:05\u2014and stayed in the Dining Car having espresso and arguing over trial statistics with two colleagues until 1:00 AM. The camera at the south door caught me walking back in right at 1:02 AM.",
+          "clueId": "clue_darius_dining_alibi",
+          "options": [
+            {
+              "id": "q_do_thud_2",
+              "text": "And once you were back in 4C, what did you hear at 1:22 AM?",
+              "next": "thud_account",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_do_others",
+              "text": "Who else on this car had a major problem with Soren's morning ruling?",
+              "next": "others_motives",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "thud_account": {
+          "reply": "At 1:22 AM the train lurched hard over a track switch and I heard a heavy, dull thump against the floor of 4B right through the wall. I figured Soren's suitcase fell off the rack, so I rolled over and went back to sleep.",
+          "options": [
+            {
+              "id": "q_do_timeline_2",
+              "text": "Where were you before 1:02 AM?",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_do_others_2",
+              "text": "Who else had a reason to stop Soren's ruling tomorrow?",
+              "next": "others_motives",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "cloner_hostile": {
+          "reply": "Excuse me? Just because I work in clinical security doesn't mean I'm breaking into train berths. Soren's own card was found in his buttoned pocket\u2014stop trying to pin this on me.",
+          "options": [
+            {
+              "id": "q_do_timeline_3",
+              "text": "Just give me your timeline between midnight and 1:05 AM.",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "ruling_defensive": {
+          "reply": "My Phase-3 safety datasets are under standard audit, just like Elena's oncology filing and Priya's patent appeal. You're barking up the wrong tree, Detective.",
+          "options": [
+            {
+              "id": "q_do_timeline_4",
+              "text": "Where were you between 12:05 AM and 1:02 AM?",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "others_motives": {
+          "reply": "Take your pick. Elena's $2B oncology patent gets shredded tomorrow if Soren signs\u2014and rumor is Priya Menon bribed two European Patent Office examiners to get her biotech filing fast-tracked. Any of us would be ruined if Soren's report went public.",
+          "clueId": "clue_exec_motives",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_darius_clone",
+          "requiredClueId": "clue_rfid_clone_rule",
+          "startNode": "fu_dc_start",
+          "nodes": {
+            "fu_dc_start": {
+              "options": [
+                {
+                  "id": "q_do_fu_1",
+                  "text": "The legacy RFID reader logs cloned UIDs identically to Card #4B\u2014and Card #4B unlocked at 1:20 AM while the original stayed in Soren's buttoned pocket. You skimmed his card at dinner, didn't you?",
+                  "next": "fu_dc_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_dc_ans1": {
+              "reply": "...Alright, keep your voice down! Yes, I fabricated Phase-3 safety data, and Soren's ruling puts me in federal prison. I skimmed his Card #4B at dinner with a pocket cloner and slipped into pitch-dark 4B at 1:20 AM to photograph his draft ruling on the desk.",
+              "clueId": "clue_darius_120_confess",
+              "options": [
+                {
+                  "id": "q_do_fu_2",
+                  "text": "And Soren didn't wake up while you were in there at 1:20 AM?",
+                  "next": "fu_dc_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_dc_ans2": {
+              "reply": "I swear on my life I never touched him! He was tucked completely under the duvet facing the wall, totally motionless\u2014I thought he was dead asleep! I snapped my photos, slipped back into 4C at 1:21 AM, and a minute later the train hit that switchyard jolt and I heard him hit the floor!",
+              "clueId": "clue_soren_already_still",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "elena",
+      "name": "Elena Rostova",
+      "silhouette": "elena",
+      "dossier": {
+        "vitals": "49, Female \u2022 5'8\" \u2022 138 lbs",
+        "occupation": "Current: VP of Oncology \u2022 Prior: Patent Attorney",
+        "record": "Record: None \u2022 Official Debt: $60,000",
+        "attire": "Wearing: Deep navy trench coat, black blazer, dark trousers, thin black leather gloves"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've answered your questions, Detective. I'm going back to my berth.",
+      "stonewallQuestions": [
+        "Are you sure you didn't leave 4A after 1:05 AM?",
+        "Tell me again about your argument with Soren.",
+        "Did you see anyone else in the corridor?"
+      ],
+      "openingLine": "If you're here about my argument with Soren at dinner, save your breath, Detective. Raising your voice at an arbitrator isn't murder.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_er_timeline",
+              "text": "Walk me through your movements between midnight and 2:15 AM.",
+              "next": "lounge_call",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_er_thud",
+              "text": "Your berth 4A shares a wall with 4B. Did you hear the 1:22 AM thud?",
+              "next": "thud_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_er_argument",
+              "text": "Why were you arguing so loudly with Soren at dinner?",
+              "next": "argument_honest",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_er_gloves",
+              "text": "You're still wearing thin black leather gloves\u2014any reason?",
+              "next": "gloves_cold",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "lounge_call": {
+          "reply": "I left Car 4 at 12:10 AM and spent nearly an hour in the Lounge Car on a very loud conference call with my Zurich legal team\u2014half the lounge glared at me for it. I walked back into Car 4 at 1:05 AM and stayed alone in Berth 4A until the attendant started knocking at 2:15.",
+          "clueId": "clue_elena_lounge_alibi",
+          "options": [
+            {
+              "id": "q_er_thud_2",
+              "text": "So you were in 4A at 1:22 AM\u2014did you hear the heavy thud next door?",
+              "next": "thud_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_er_argument_2",
+              "text": "What was your dinner argument with Soren about?",
+              "next": "argument_honest",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "thud_lie": {
+          "reply": "I took a sleeping pill at 1:10 and slept straight through until the commotion at 2:15. I didn't hear any thud.",
+          "options": [
+            {
+              "id": "q_er_thud_press",
+              "text": "You didn't sleep through a heavy thud right against your headboard\u2014and you still have your trench coat and gloves on. What did you see?",
+              "next": "thud_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_er_timeline_2",
+              "text": "Where were you before 1:05 AM?",
+              "next": "lounge_call",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "thud_crack": {
+          "reply": "Fine! I was awake\u2014my $2B oncology patent and an internal embezzlement audit are both hanging on Soren's morning ruling, so I couldn't sleep. At 1:22 AM the train jolted hard and I heard a loud thud in 4B. I cracked my door open a second later and saw Darius's berth door 4C clicking shut\u2014so I pulled back inside and kept my mouth shut.",
+          "clueId": "clue_elena_saw_4c",
+          "options": [
+            {
+              "id": "q_er_timeline_3",
+              "text": "And before 1:05 AM, you were in the Lounge Car?",
+              "next": "lounge_call",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "argument_honest": {
+          "reply": "Soren hinted he was invalidating my oncology patent tomorrow morning, which triggers an automatic board audit of my division's funds. Yes, I was furious. No, I didn't kill him\u2014I was on a loud call in the Lounge Car until 1:05 AM.",
+          "options": [
+            {
+              "id": "q_er_thud_3",
+              "text": "And once you returned to 4A at 1:05 AM, did you hear anything at 1:22 AM?",
+              "next": "thud_lie",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "gloves_cold": {
+          "reply": "The sleeper car draft is freezing and my circulation is terrible. Is that a crime, Detective?",
+          "options": [
+            {
+              "id": "q_er_timeline_4",
+              "text": "Walk me through your timeline between midnight and 2:15 AM.",
+              "next": "lounge_call",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "mireille",
+      "name": "Dr. Mireille Moreau",
+      "silhouette": "mireille",
+      "dossier": {
+        "vitals": "63, Female \u2022 5'5\" \u2022 132 lbs",
+        "occupation": "Current: Retired Forensic Pathologist \u2022 Prior: Chief Medical Examiner",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Burgundy knit cardigan, grey travel shawl, dark skirt, wire-rimmed reading glasses"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I examined the body as a courtesy, not to repeat myself in circles. Good night.",
+      "stonewallQuestions": [
+        "Can we review the time of death again?",
+        "Tell me again about the head injuries.",
+        "What else did you notice in Berth 4B?"
+      ],
+      "openingLine": "I'm traveling in Car 5, Detective. The attendant asked me to examine Mr. Halvorsen at 2:20 AM before the train stopped. Ask carefully\u2014I dislike repeating myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mm_injuries",
+              "text": "Tell me specifically about the two separate head injuries\u2014the skull-base trauma and the left forehead bruise.",
+              "next": "injuries_key",
+              "patienceCost": 0,
+              "topic": "injuries"
+            },
+            {
+              "id": "q_mm_tod",
+              "text": "Can you narrow down the Time of Death any tighter than 12:30 AM \u2013 1:45 AM?",
+              "next": "tod_broad",
+              "patienceCost": 0,
+              "topic": "tod"
+            },
+            {
+              "id": "q_mm_weapon",
+              "text": "What kind of object causes fatal blunt trauma to the base of the skull with zero external bleeding?",
+              "next": "weapon_padded",
+              "patienceCost": 0,
+              "topic": "weapon"
+            },
+            {
+              "id": "q_mm_watch",
+              "text": "Does his wristwatch stopping at 1:22 AM confirm when he died?",
+              "next": "watch_skeptic",
+              "patienceCost": 0,
+              "topic": "watch"
+            }
+          ]
+        },
+        "injuries_key": {
+          "reply": "That is the single most important detail in this entire carriage, Detective. The fatal strike at the base of the skull shows clear vital hemorrhaging\u2014his heart was beating when he was struck. The minor bruise on his left forehead, however, shows ZERO vital reaction\u2014no swelling, no active capillary bleed. That means his heart had already stopped at least 20 to 30 minutes BEFORE his forehead struck the floor.",
+          "clueId": "clue_zero_vital",
+          "options": [
+            {
+              "id": "q_mm_weapon_2",
+              "text": "What kind of weapon causes that skull-base strike without breaking the skin?",
+              "next": "weapon_padded",
+              "patienceCost": 0,
+              "topic": "weapon"
+            },
+            {
+              "id": "q_mm_watch_2",
+              "text": "So the cracked wristwatch stopped at 1:22 AM isn't the time of the attack?",
+              "next": "watch_skeptic",
+              "patienceCost": 0,
+              "topic": "watch"
+            }
+          ]
+        },
+        "tod_broad": {
+          "reply": "By core temperature and early lividity alone at 2:20 AM, I can only give you a standard range: 12:30 AM to 1:45 AM. If you want to narrow that down, stop staring at the thermometer and look closely at the injuries.",
+          "options": [
+            {
+              "id": "q_mm_injuries_2",
+              "text": "Then tell me about the two separate head injuries\u2014the skull-base strike and the left forehead bruise.",
+              "next": "injuries_key",
+              "patienceCost": 0,
+              "topic": "injuries"
+            },
+            {
+              "id": "q_mm_weapon_3",
+              "text": "Why was there zero external bleeding from the fatal strike?",
+              "next": "weapon_padded",
+              "patienceCost": 0,
+              "topic": "weapon"
+            }
+          ]
+        },
+        "weapon_padded": {
+          "reply": "A heavy, smooth, cylindrical object\u2014such as the thick crystal water carafe provided in every sleeper berth\u2014wrapped in a thick folded towel or cloth. Wrapping it cushions the scalp so the skin doesn't split, while delivering full kinetic force to the base of the skull.",
+          "clueId": "clue_padded_carafe",
+          "options": [
+            {
+              "id": "q_mm_injuries_3",
+              "text": "And the separate abrasion on his left forehead?",
+              "next": "injuries_key",
+              "patienceCost": 0,
+              "topic": "injuries"
+            },
+            {
+              "id": "q_mm_watch_3",
+              "text": "What about his wristwatch stopping at 1:22 AM?",
+              "next": "watch_skeptic",
+              "patienceCost": 0,
+              "topic": "watch"
+            }
+          ]
+        },
+        "watch_skeptic": {
+          "reply": "A cracked watch crystal only tells you when the watch struck a hard surface\u2014like a carriage floor. It does not tell you whether the man wearing it was alive when he fell.",
+          "options": [
+            {
+              "id": "q_mm_injuries_4",
+              "text": "Tell me about the two head injuries\u2014the skull-base trauma and the left forehead bruise.",
+              "next": "injuries_key",
+              "patienceCost": 0,
+              "topic": "injuries"
+            },
+            {
+              "id": "q_mm_weapon_4",
+              "text": "What weapon causes fatal skull-base trauma with zero external bleeding?",
+              "next": "weapon_padded",
+              "patienceCost": 0,
+              "topic": "weapon"
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_mireille_collapse",
+          "requiredClueIds": [
+            "clue_zero_vital",
+            "clue_switchyard_jolt"
+          ],
+          "startNode": "fu_mc_start",
+          "nodes": {
+            "fu_mc_start": {
+              "options": [
+                {
+                  "id": "q_mm_fu_1",
+                  "text": "If the 1:22 AM Brigue Switchyard jolt rolled his body off the bunk\u2014causing the thud, the cracked watch, and the post-mortem forehead bruise\u2014when did Soren actually die?",
+                  "next": "fu_mc_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_mc_ans1": {
+              "reply": "At least 20 to 30 minutes before 1:22 AM\u2014meaning Soren Halvorsen was already dead BEFORE 1:00 AM. Anyone who didn't enter Car 4 until after 1:00 AM couldn't have killed him. Look at who was inside Car 4 with him between 12:15 and 1:00 AM, Detective.",
+              "clueId": "clue_died_before_1am",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "benoit",
+      "name": "Benoit Girard",
+      "silhouette": "benoit",
+      "dossier": {
+        "vitals": "31, Male \u2022 5'10\" \u2022 165 lbs",
+        "occupation": "Current: Senior Sleeper Attendant \u2022 Prior: Hotel Concierge",
+        "record": "Record: None \u2022 Official Debt: $8,000",
+        "attire": "Wearing: Meridian Express navy uniform vest, crisp white dress shirt, dark trousers, brass name badge"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've told you everything I know about Car 4, sir. I need to assist the other passengers.",
+      "stonewallQuestions": [
+        "Are you sure nothing else was missing from 4B?",
+        "Tell me again about the RFID door locks.",
+        "What time did we pass Brigue?"
+      ],
+      "openingLine": "A terrible night, Detective. I'm in charge of Car 4\u2014I found Mr. Halvorsen at 2:15 AM when I used the Master Override after he didn't answer his wake-up buzzer.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_bg_jolt",
+              "text": "Guests heard a heavy thud at 1:22 AM. Does anything on the Zurich\u2013Milan track happen around that time?",
+              "next": "switchyard_jolt",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_rfid",
+              "text": "How do the Berth 4B RFID door locks actually log entries and exits?",
+              "next": "rfid_specs",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_housekeeping",
+              "text": "When you opened Berth 4B at 2:15 AM, did you notice anything missing or out of place?",
+              "next": "towel_missing",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_patrol_early",
+              "text": "Where were you during your scheduled 1:15 AM corridor patrol?",
+              "next": "patrol_defensive",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "switchyard_jolt": {
+          "reply": "Every single night, sir\u2014between 1:20 and 1:25 AM, the Meridian Express hits the Brigue Switchyard Crossover at speed. The whole carriage lurches hard sideways; tonight it hit right at 1:22 AM and knocked a glass off my service cart. On a narrow sleeper bunk, anything not braced can roll straight onto the floor.",
+          "clueId": "clue_switchyard_jolt",
+          "options": [
+            {
+              "id": "q_bg_rfid_2",
+              "text": "How do the Berth 4B RFID locks log entries and exits?",
+              "next": "rfid_specs",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_housekeeping_2",
+              "text": "Did you notice anything missing from Berth 4B when you entered at 2:15 AM?",
+              "next": "towel_missing",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "rfid_specs": {
+          "reply": "They're older legacy readers, Detective. Two quirks: first, they only read the raw card UID, so a cloned card logs identically to the original 'Card #4B Unlocked.' Second, opening the door from the inside\u2014either to let a visitor in or to exit\u2014never creates an RFID log at all, and the door auto-latches behind you.",
+          "clueId": "clue_rfid_clone_rule",
+          "options": [
+            {
+              "id": "q_bg_jolt_2",
+              "text": "What about the 1:22 AM track noise\u2014anything happen on the line around then?",
+              "next": "switchyard_jolt",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_housekeeping_3",
+              "text": "Anything missing or unusual inside Berth 4B at 2:15 AM?",
+              "next": "towel_missing",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "towel_missing": {
+          "reply": "Now that you ask, yes\u2014every private berth is stocked with two thick white hand towels on the brass rack, and one was missing from 4B. When I checked the Car 4 corridor soiled-linen bin right after, there was a single damp 4B-monogrammed towel stuffed at the bottom, while the crystal water carafe on his nightstand was freshly rinsed.",
+          "clueId": "clue_missing_towel",
+          "options": [
+            {
+              "id": "q_bg_jolt_3",
+              "text": "Does anything happen on the rail line around 1:22 AM?",
+              "next": "switchyard_jolt",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_rfid_3",
+              "text": "How do the Berth 4B RFID door locks work?",
+              "next": "rfid_specs",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "patrol_defensive": {
+          "reply": "Look, please don't report me to Meridian management\u2014I skipped my 1:15 AM corridor walk to sneak a cigarette in the rear vestibule for ten minutes. I had nothing to do with Mr. Halvorsen!",
+          "options": [
+            {
+              "id": "q_bg_calm_jolt",
+              "text": "I'm not reporting you. Tell me about the train's track schedule around 1:22 AM.",
+              "next": "switchyard_jolt",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_calm_rfid",
+              "text": "Forget the smoke break\u2014how do the Berth 4B RFID locks log entries and exits?",
+              "next": "rfid_specs",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "priya",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up European Patent Office examiner bribery before Soren's morning ruling"
+      },
+      {
+        "id": "m2",
+        "text": "Covering up fabricated Phase-3 clinical safety data"
+      },
+      {
+        "id": "m3",
+        "text": "Preventing a $2B oncology patent loss and embezzlement audit"
+      },
+      {
+        "id": "m4",
+        "text": "Silencing blackmail over a past medical malpractice case"
+      },
+      {
+        "id": "m5",
+        "text": "Corporate espionage on behalf of a rival Swiss firm"
+      },
+      {
+        "id": "m6",
+        "text": "Revenge for a revoked medical or patent license"
+      },
+      {
+        "id": "m7",
+        "text": "Stealing an unpublished patent ruling to sell on the market"
+      },
+      {
+        "id": "m8",
+        "text": "Covering up an onboard theft of confidential files"
+      },
+      {
+        "id": "m9",
+        "text": "Erasing a secret personal debt owed to Soren Halvorsen"
+      },
+      {
+        "id": "m10",
+        "text": "Silencing a whistleblower regarding Meridian Express safety"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Struck Soren at 12:42 AM with a towel-wrapped crystal carafe, tucked him under the duvet, and exited before 12:53 AM; the 1:22 AM Brigue Switchyard jolt caused his post-mortem fall"
+      },
+      {
+        "id": "p2",
+        "text": "Cloned Card #4B, entered Berth 4B at 1:20 AM, and struck Soren during the 1:22 AM thud"
+      },
+      {
+        "id": "p3",
+        "text": "Entered via a connecting berth door at 1:22 AM and cracked Soren's watch to stage a fall"
+      },
+      {
+        "id": "p4",
+        "text": "Bribed the night attendant for the Master Key at 1:20 AM and suffocated Soren"
+      },
+      {
+        "id": "p5",
+        "text": "Poisoned Soren's dinner wine and locked Berth 4B from the inside using a latch wire"
+      },
+      {
+        "id": "p6",
+        "text": "Struck Soren at 1:22 AM and hid inside the north Baggage Car until 2:15 AM"
+      },
+      {
+        "id": "p7",
+        "text": "Spoofed South Corridor camera timestamps and struck Soren at 1:30 AM"
+      },
+      {
+        "id": "p8",
+        "text": "Pickpocketed physical Card #4B at 1:20 AM and returned it to Soren's buttoned pocket"
+      },
+      {
+        "id": "p9",
+        "text": "Strangled Soren at 12:15 AM upon boarding and staged the 1:20 AM RFID entry"
+      },
+      {
+        "id": "p10",
+        "text": "Pushed Soren during a heated argument at 1:22 AM causing a fatal forehead impact"
+      }
+    ],
+    "solutionBreakdown": [
+      "12:05\u20131:05 AM \u2014 Both red herrings are airtight during the true murder window: Darius Okafor was verified in the Dining Car (12:05\u20131:02 AM) and Elena Rostova was verified on a loud Zurich call in the Lounge Car (12:10\u20131:05 AM).",
+      "12:20\u201312:42 AM \u2014 Priya Menon entered Car 4 at 12:20 AM (South Camera), making her the only other executive in the carriage. She knocked on Berth 4B (Soren opened from inside, creating no RFID log) and struck him at the base of the skull at 12:42 AM with his crystal water carafe wrapped in a berth hand towel (zero external bleeding).",
+      "12:44\u201312:53 AM \u2014 Priya tucked Soren's body under the duvet facing the wall, rinsed the carafe, dropped the damp 4B towel into the corridor soiled-linen bin, exited from inside (auto-latch, no RFID log), and established a 55-minute Lounge Car alibi (12:53\u20131:48 AM).",
+      "1:20 AM \u2014 Darius Okafor used his cloned Card #4B to slip into pitch-dark 4B (logging 'Card #4B Unlocked'), mistook the tucked-in corpse for a sleeping man, photographed the ruling, and exited at 1:21 AM.",
+      "1:22 AM \u2014 The Meridian Express hit the Brigue Switchyard Crossover, jolting Soren's already-dead body off the bunk onto the floor\u2014creating the heavy thud, cracking his watch at 1:22 AM, and leaving a post-mortem forehead bruise with zero vital reaction."
+    ]
+  }
+}

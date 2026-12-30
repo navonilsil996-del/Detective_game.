@@ -1,0 +1,698 @@
+{
+  "id": "CASE_04_GALLERY",
+  "number": "04",
+  "title": "The Silent Gallery",
+  "subtitle": "Harrowfield Art Trust, London \u2014 Restoration Annex",
+  "difficulty": "Extreme",
+  "briefing": {
+    "location": "Harrowfield Art Trust \u2014 Restoration Annex, London",
+    "victim": "Alistair Finch (67), Chief Authenticator of the Harrowfield Art Trust.",
+    "discovery": "Found dead at 9:45 PM inside the climate-controlled Restoration Annex during an after-hours donor preview.",
+    "forensics": "Blunt-force trauma to the right temple (epidural hematoma, zero external laceration). Forensic Time of Death window: 8:15 PM \u2013 9:30 PM.",
+    "atmosphere": "Forensics arrived at 9:50 PM. A white alkyd restoration primer splash across Alistair's right sleeve cuff was already completely tack-free (skin-cured). All three senior figures wore dark formal gallery attire.",
+    "evidence": [
+      {
+        "id": "ev_keypad_log",
+        "title": "Annex Shared-PIN Keypad Log",
+        "summary": "Logs timestamps only (shared 4-digit staff PIN; interior push-bar unlogged): 8:20 PM Entry (Alistair), 8:38 PM Entry (Unattributed), 9:17 PM Entry (Unattributed).",
+        "clueId": "clue_keypad_838"
+      },
+      {
+        "id": "ev_decibel_918",
+        "title": "9:18 PM Decibel-Mic Spike (84 dB)",
+        "summary": "Security audio trigger inside the Restoration Annex logged a sharp 84 dB impact at 9:18 PM.",
+        "clueId": "clue_decibel_918"
+      },
+      {
+        "id": "ev_alkyd_cuff",
+        "title": "Tack-Free Alkyd Primer on Cuff (9:50 PM)",
+        "summary": "A splash of white alkyd restoration primer across Alistair's right sleeve cuff was logged as 100% tack-free (skin-cured) when forensics inspected the body at 9:50 PM.",
+        "clueId": "clue_alkyd_tackfree"
+      },
+      {
+        "id": "ev_press_weight",
+        "title": "Canvas-Wrapped Cast-Iron Press Weight",
+        "summary": "Heavy cast-iron conservation press weight wrapped in clean linen canvas, sitting neatly back on the restoration bench. Zero external blood on the body.",
+        "clueId": "clue_press_weight"
+      },
+      {
+        "id": "ev_mortar_shattered",
+        "title": "Shattered Ceramic Mortar (3 ft from Body)",
+        "summary": "A heavy ceramic pigment mortar lies shattered on the slate floor three feet from Alistair's body.",
+        "clueId": "clue_mortar"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "sora",
+      "name": "Sora Takahashi",
+      "silhouette": "sora",
+      "dossier": {
+        "vitals": "37, Female \u2022 5'4\" \u2022 118 lbs",
+        "occupation": "Current: Chief Conservator \u2022 Prior: Tate Archive Fellow",
+        "record": "Record: None \u2022 Official Debt: $14,000",
+        "attire": "Wearing: Black wool blazer, charcoal turtleneck, dark trousers, soft-soled black flats"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've told you everything I know about tonight, Detective. Please speak with the Trust's solicitor.",
+      "stonewallQuestions": [
+        "Walk me through your evening again.",
+        "Are you certain you didn't step into the Annex?",
+        "Let's revisit the Turner sketches."
+      ],
+      "openingLine": "This is devastating for the Trust, Detective. Alistair was a fixture here for thirty years. Ask whatever you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_st_evening",
+              "text": "Walk me through your movements during the donor preview.",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_st_report",
+              "text": "What was Alistair finalizing in his morning authentication report?",
+              "next": "report_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_st_turner_early",
+              "text": "Did Alistair's UV-fluorescence report catch you replacing three J.M.W. Turner sketches with replicas?",
+              "next": "turner_cold",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_st_mortar",
+              "text": "Where were you when the ceramic mortar shattered around 9:18 PM?",
+              "next": "atrium_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "evening_fuzzy": {
+          "reply": "I was up in the East Wing checking the display-case gauges for a bit before heading down to the Main Atrium before nine. Once I got downstairs, I stayed with the donors and trustees right through until Tessa found Alistair.",
+          "options": [
+            {
+              "id": "q_st_annex_deny",
+              "text": "Did you go into the Restoration Annex at all after 8:20 PM?",
+              "next": "annex_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_st_others",
+              "text": "Did you notice Gideon Brooks or Camille Laurent acting strangely tonight?",
+              "next": "others_neutral",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_st_atrium_2",
+              "text": "Who can verify you were in the Atrium after 8:55 PM?",
+              "next": "atrium_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "report_calm": {
+          "reply": "Alistair guarded his authentication reports closely. Several high-value works were under review this quarter\u2014provenance files Gideon handled, Camille's insurance claims, and routine vault checks. Plenty of people were anxious.",
+          "options": [
+            {
+              "id": "q_st_evening_2",
+              "text": "Where were you during the donor preview?",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_st_others_2",
+              "text": "Did anyone argue with Alistair earlier?",
+              "next": "others_neutral",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "turner_cold": {
+          "reply": "That is an absurd accusation, Detective. Every Turner folio in our vault is catalogued and inspected annually. And I was standing in the Main Atrium in front of dozens of donors from before nine straight through 9:45.",
+          "options": [
+            {
+              "id": "q_st_annex_deny_2",
+              "text": "Did you enter the Restoration Annex at any point tonight?",
+              "next": "annex_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_st_atrium_3",
+              "text": "Who saw you in the Atrium?",
+              "next": "atrium_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "annex_deny": {
+          "reply": "No. I finished my bench prep before the preview opened and stayed out of the Annex all evening.",
+          "options": [
+            {
+              "id": "q_st_atrium_4",
+              "text": "And who can confirm your Atrium alibi?",
+              "next": "atrium_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_neutral": {
+          "reply": "Camille had a sharp, quiet argument with Alistair near the courtyard doors earlier, and Gideon slipped out of the Atrium after his toast. Beyond that, I was focused on the donors.",
+          "options": [
+            {
+              "id": "q_st_atrium_5",
+              "text": "And you stayed in the Atrium from before nine until 9:45?",
+              "next": "atrium_alibi",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "atrium_alibi": {
+          "reply": "Three trustees and the catering director were standing right beside me from just before nine until Tessa called security at 9:45. I wasn't anywhere near the Annex when that crash happened.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_sora_838",
+          "requiredClueIds": [
+            "clue_hvac_700",
+            "clue_keypad_838"
+          ],
+          "startNode": "fu_838_start",
+          "nodes": {
+            "fu_838_start": {
+              "options": [
+                {
+                  "id": "q_st_fu_1",
+                  "text": "The HVAC technician signed out at 7:00 PM. Someone used the shared staff PIN to enter the Annex at 8:38 PM while Gideon was giving his toast and Camille was live on BBC radio. Where exactly were you?",
+                  "next": "fu_838_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_838_ans1": {
+              "reply": "I told you\u2014I was upstairs in the East Wing checking humidity gauges on the portrait cases. There are no cameras in the East Wing, Detective, which hardly makes me a murderer.",
+              "options": []
+            }
+          }
+        },
+        {
+          "id": "fu_sora_weight",
+          "requiredClueIds": [
+            "clue_press_weight",
+            "clue_cure_60min"
+          ],
+          "startNode": "fu_wt_start",
+          "nodes": {
+            "fu_wt_start": {
+              "options": [
+                {
+                  "id": "q_st_fu_2",
+                  "text": "The alkyd primer on Alistair's cuff was fully tack-free at 9:50 PM, proving he was struck at or before 8:50 PM\u2014with the canvas-wrapped cast-iron press weight on your bench, freshly wiped clean. All to stop his UV report on the three Turner replicas.",
+                  "next": "fu_wt_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_wt_ans1": {
+              "reply": "...You're connecting a lot of lab coincidences without a single witness, Detective. I have nothing further to say without my solicitor.",
+              "clueId": "clue_sora_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gideon",
+      "name": "Gideon Brooks",
+      "silhouette": "gideon",
+      "dossier": {
+        "vitals": "51, Male \u2022 6'1\" \u2022 198 lbs",
+        "occupation": "Current: Director of Private Sales \u2022 Prior: Customs Broker",
+        "record": "Record: None \u2022 Official Debt: $35,000 (Mortgage)",
+        "attire": "Wearing: Charcoal evening suit, black dress shirt, dark oxfords, silver pocket square"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've given you my statement, Detective. Speak to my lawyer.",
+      "stonewallQuestions": [
+        "Where were you between 9:10 PM and 9:25 PM?",
+        "Are you sure you didn't enter the Annex?",
+        "Let's go over your Atrium toast again."
+      ],
+      "openingLine": "Alistair's death is a disaster for tomorrow's auction, Detective. Keep this brief\u2014I have forty donors asking questions.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_gb_toast",
+              "text": "Walk me through your timeline between 8:30 PM and 9:30 PM.",
+              "next": "toast_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_gb_918_early",
+              "text": "Nobody saw you between 9:10 PM and 9:25 PM\u2014right when the 9:18 PM crash happened.",
+              "next": "crash_lie",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_gb_motives",
+              "text": "Who had the most to lose from Alistair's morning authentication report?",
+              "next": "motives_parity",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_gb_mortar",
+              "text": "Did you hear a ceramic mortar shatter inside the Annex at 9:18 PM?",
+              "next": "crash_lie",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "toast_alibi": {
+          "reply": "From 8:30 PM to 8:55 PM I was on the Atrium dais delivering the donor preview toast in front of forty guests\u2014Tessa and the whole room saw me. After 9:10 PM I stepped into the private cloakroom to take an overseas client call.",
+          "clueId": "clue_gideon_toast_alibi",
+          "options": [
+            {
+              "id": "q_gb_motives_2",
+              "text": "Who else on staff was nervous about Alistair's morning report?",
+              "next": "motives_parity",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_gb_cloakroom",
+              "text": "Can anyone verify you were in the cloakroom at 9:18 PM?",
+              "next": "crash_lie",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "crash_lie": {
+          "reply": "I was taking a private call in the cloakroom, Detective. No, I didn't invite a chaperone. If you think I bludgeoned Alistair with a ceramic mortar, produce some evidence.",
+          "options": [
+            {
+              "id": "q_gb_toast_2",
+              "text": "Where were you between 8:30 PM and 8:55 PM?",
+              "next": "toast_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "motives_parity": {
+          "reply": "Half the Trust. Camille's 'stolen' \u00a33.8M Modigliani turned up in Geneva, and rumor is Alistair ran UV fluorescence on three of Sora Takahashi's J.M.W. Turner sketches yesterday and found modern replica pigments. Everyone here had a guillotine waiting.",
+          "clueId": "clue_gallery_motives",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_gideon_917",
+          "requiredClueId": "clue_cure_60min",
+          "startNode": "fu_g917_start",
+          "nodes": {
+            "fu_g917_start": {
+              "options": [
+                {
+                  "id": "q_gb_fu_1",
+                  "text": "The alkyd primer on Alistair's cuff cured before 8:50 PM\u2014while you were giving your Atrium toast. Drop the cloakroom lie: you entered the Annex at 9:17 PM, didn't you?",
+                  "next": "fu_g917_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_g917_ans1": {
+              "reply": "...Thank God you checked the chemistry. Yes\u2014I laundered stolen antiquities through Harrowfield provenance files, and I slipped into the Annex at 9:17 PM to swap my dossier before morning. The room was in dim amber safelight; I tripped straight over Alistair's motionless body, knocked the ceramic mortar off the bench at 9:18 PM, and bolted via the push-bar!",
+              "clueId": "clue_gideon_918_confess",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "camille",
+      "name": "Camille Laurent",
+      "silhouette": "camille",
+      "dossier": {
+        "vitals": "58, Female \u2022 5'7\" \u2022 136 lbs",
+        "occupation": "Current: Art Collector & Trustee \u2022 Prior: Hedge Fund Partner",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black tailored coat, midnight-blue silk dress, dark heels, pearl studs"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm a Trustee of this institution, Detective. Speak to my counsel.",
+      "stonewallQuestions": [
+        "Where were you between 9:12 PM and 9:30 PM?",
+        "Tell me again about your argument with Alistair.",
+        "Are you sure you stayed outside?"
+      ],
+      "openingLine": "Alistair was a stubborn, self-righteous man, Detective, and yes, we argued earlier. That does not make me a killer.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_cl_timeline",
+              "text": "Walk me through your evening between 8:30 PM and 9:30 PM.",
+              "next": "bbc_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_cl_argument",
+              "text": "What were you and Alistair arguing about before the preview?",
+              "next": "modigliani_defensive",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cl_918",
+              "text": "Nobody saw you between 9:12 PM and 9:30 PM. Where were you?",
+              "next": "smoke_break",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "bbc_alibi": {
+          "reply": "From 8:32 PM to 8:52 PM I was in the Courtyard doing a live, recorded BBC Arts radio phone-in about the Harrowfield collection\u2014Tessa saw me out there the entire time, and the BBC has the broadcast tape. Later, around 9:12 PM, I slipped back outside alone to smoke a cigarette until 9:30.",
+          "clueId": "clue_camille_bbc_alibi",
+          "options": [
+            {
+              "id": "q_cl_argument_2",
+              "text": "Why were you arguing so bitterly with Alistair earlier?",
+              "next": "modigliani_defensive",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_cl_918_2",
+              "text": "Can anyone verify you were smoking outside at 9:18 PM?",
+              "next": "smoke_break",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "modigliani_defensive": {
+          "reply": "A private dispute over an insurance claim on a Modigliani I reported stolen\u2014Alistair claimed his Geneva contacts spotted it in my private storage. Fine, I'm facing \u00a33.8M in insurance fraud headaches, but I didn't touch him.",
+          "clueId": "clue_camille_fraud",
+          "options": [
+            {
+              "id": "q_cl_timeline_2",
+              "text": "Where were you between 8:30 PM and 8:55 PM?",
+              "next": "bbc_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "smoke_break": {
+          "reply": "I was alone by the courtyard hedge smoking. No witnesses, believe it or don't\u2014I don't even know the staff PIN to the Restoration Annex.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "hannah",
+      "name": "Dr. Hannah Lindholm",
+      "silhouette": "hannah",
+      "dossier": {
+        "vitals": "45, Female \u2022 5'8\" \u2022 140 lbs",
+        "occupation": "Current: Visiting Pigment Chemist (UCL) \u2022 Prior: Conservation Scientist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Olive utility jacket, cream blouse, grey slacks, tortoiseshell glasses"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I'm a guest chemist, not a tape recorder. Good evening.",
+      "stonewallQuestions": [
+        "Can we review the alkyd cure time again?",
+        "Tell me again about the Annex humidity.",
+        "What else did you notice in the lab?"
+      ],
+      "openingLine": "I'm a visiting pigment chemist from UCL consulting on gallery humidity, Detective. Ask carefully\u2014I dislike repeating myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_hl_alkyd",
+              "text": "Tell me about the white alkyd restoration primer used in the Annex and how fast it cures at 45% gallery humidity.",
+              "next": "alkyd_key",
+              "patienceCost": 0,
+              "topic": "alkyd"
+            },
+            {
+              "id": "q_hl_death",
+              "text": "Did you know Alistair Finch well?",
+              "next": "death_generic",
+              "patienceCost": 0,
+              "topic": "death"
+            },
+            {
+              "id": "q_hl_weight",
+              "text": "What is that canvas-wrapped cast-iron press weight on the restoration bench used for?",
+              "next": "weight_info",
+              "patienceCost": 0,
+              "topic": "weight"
+            }
+          ]
+        },
+        "alkyd_key": {
+          "reply": "That's Harrowfield's fast-cure titanium-white alkyd primer. At the Annex's strictly regulated 45% relative humidity, a splash on fabric requires a minimum of 60 minutes to oxidize into a completely tack-free skin. If forensics logged it as 100% tack-free at 9:50 PM, that splash hit his cuff at or before 8:50 PM\u2014physically impossible at 9:18 PM.",
+          "clueId": "clue_cure_60min",
+          "options": [
+            {
+              "id": "q_hl_weight_2",
+              "text": "What about the canvas-wrapped cast-iron press weight on the bench?",
+              "next": "weight_info",
+              "patienceCost": 0,
+              "topic": "weight"
+            }
+          ]
+        },
+        "death_generic": {
+          "reply": "Only professionally\u2014he was meticulous about UV-fluorescence authentication. If you want useful chemistry, ask about the materials in the Annex.",
+          "options": [
+            {
+              "id": "q_hl_alkyd_2",
+              "text": "How fast does the white alkyd restoration primer cure at 45% gallery humidity?",
+              "next": "alkyd_key",
+              "patienceCost": 0,
+              "topic": "alkyd"
+            },
+            {
+              "id": "q_hl_weight_3",
+              "text": "What is the canvas-wrapped cast-iron press weight on the bench?",
+              "next": "weight_info",
+              "patienceCost": 0,
+              "topic": "weight"
+            }
+          ]
+        },
+        "weight_info": {
+          "reply": "Conservators use heavy cast-iron weights wrapped in padded linen canvas to flatten warped parchment without marring the surface. Struck against a human temple, the canvas padding would prevent any external skin laceration while causing a fatal internal fracture.",
+          "options": [
+            {
+              "id": "q_hl_alkyd_3",
+              "text": "And how fast does the Annex's white alkyd primer cure tack-free?",
+              "next": "alkyd_key",
+              "patienceCost": 0,
+              "topic": "alkyd"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "tessa",
+      "name": "Tessa Boyle",
+      "silhouette": "tessa",
+      "dossier": {
+        "vitals": "28, Female \u2022 5'6\" \u2022 145 lbs",
+        "occupation": "Current: Head Night Guard \u2022 Prior: Museum Patrol",
+        "record": "Record: None \u2022 Official Debt: $6,000",
+        "attire": "Wearing: Harrowfield Security dark navy uniform jacket, white shirt, duty belt, radio earpiece"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've handed over all the security logs, Detective. I need to lock down the wing.",
+      "stonewallQuestions": [
+        "Tell me again about the Atrium toast.",
+        "Are you sure the HVAC tech left at 7:00 PM?",
+        "How does the Annex push-bar work?"
+      ],
+      "openingLine": "I found Mr. Finch at 9:45 PM when I did my Annex sweep, Detective. Ask whatever you need about the building logs.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_tb_events",
+              "text": "Walk me through the building schedule\u2014who was verified in the Atrium and Courtyard between 8:30 and 9:00 PM?",
+              "next": "events_log",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tb_hvac",
+              "text": "Were any outside contractors or maintenance techs still in the building after 8:00 PM?",
+              "next": "hvac_log",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tb_coffee_early",
+              "text": "Why did you leave your security monitor desk unattended for six minutes at 9:15 PM?",
+              "next": "coffee_defensive",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "events_log": {
+          "reply": "Gideon Brooks was on the Atrium podium giving his donor toast from 8:30 to 8:55 PM in front of forty people. At the exact same time, Camille Laurent was in the Courtyard on a live BBC Arts radio call from 8:32 to 8:52 PM\u2014I saw her through the glass. Sora Takahashi didn't come down to the Atrium until 8:55 PM.",
+          "clueId": "clue_tessa_alibis",
+          "options": [
+            {
+              "id": "q_tb_hvac_2",
+              "text": "What about outside contractors or the Annex door hardware?",
+              "next": "hvac_log",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "hvac_log": {
+          "reply": "The external HVAC technician signed out at the front desk at 7:00 PM sharp\u2014nobody from outside was in the building. As for the Annex door, the exterior keypad logs entries on the shared 4-digit staff PIN, while the interior emergency push-bar never logs exits at all.",
+          "clueId": "clue_hvac_700",
+          "options": [
+            {
+              "id": "q_tb_events_2",
+              "text": "Who was verified in the Atrium and Courtyard between 8:30 and 9:00 PM?",
+              "next": "events_log",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "coffee_defensive": {
+          "reply": "I stepped down the hall for six minutes to grab a coffee at 9:15 PM\u2014please don't put that in the board report, I'll lose my job! I came right back when the 9:18 PM decibel alarm pinged.",
+          "options": [
+            {
+              "id": "q_tb_calm_events",
+              "text": "I'm not reporting your coffee break. Tell me who was verified in the Atrium and Courtyard between 8:30 and 9:00 PM.",
+              "next": "events_log",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tb_calm_hvac",
+              "text": "Forget the coffee\u2014when did the HVAC tech sign out, and how does the Annex door log exits?",
+              "next": "hvac_log",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "sora",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up the replacement and sale of three genuine J.M.W. Turner sketches"
+      },
+      {
+        "id": "m2",
+        "text": "Covering up antiquities laundering through forged provenance files"
+      },
+      {
+        "id": "m3",
+        "text": "Covering up \u00a33.8M insurance fraud over a hidden Modigliani"
+      },
+      {
+        "id": "m4",
+        "text": "Revenge for being passed over as Chief Authenticator"
+      },
+      {
+        "id": "m5",
+        "text": "Blackmail over a past university forgery scandal"
+      },
+      {
+        "id": "m6",
+        "text": "Stealing an uncatalogued Renaissance sketchbook from the Annex"
+      },
+      {
+        "id": "m7",
+        "text": "Sabotaging a rival museum's loan agreement"
+      },
+      {
+        "id": "m8",
+        "text": "Collecting a beneficiary payout from the Harrowfield Trust"
+      },
+      {
+        "id": "m9",
+        "text": "Silencing Alistair over an illicit gallery affair"
+      },
+      {
+        "id": "m10",
+        "text": "Retaliation for a threatened dismissal over lab safety violations"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Entered at 8:38 PM, struck Alistair with the canvas-wrapped press weight (spilling alkyd primer), and exited before 8:55 PM; Gideon accidentally triggered the 9:18 PM mortar crash"
+      },
+      {
+        "id": "p2",
+        "text": "Entered at 9:17 PM, struck Alistair with the ceramic mortar at 9:18 PM, and fled via the push-bar"
+      },
+      {
+        "id": "p3",
+        "text": "Poisoned Alistair's evening tea with lead-white solvent and staged the 9:18 PM crash"
+      },
+      {
+        "id": "p4",
+        "text": "Struck Alistair at 9:18 PM during Tessa's coffee break and spoofed the 8:38 PM keypad entry"
+      },
+      {
+        "id": "p5",
+        "text": "Bribed the HVAC technician to hide inside the Annex and strike Alistair at 9:18 PM"
+      },
+      {
+        "id": "p6",
+        "text": "Locked Alistair in the Annex and flooded the ventilation with toxic conservation fumes"
+      },
+      {
+        "id": "p7",
+        "text": "Struck Alistair at 8:20 PM upon arrival and played a recorded 84 dB crash at 9:18 PM"
+      },
+      {
+        "id": "p8",
+        "text": "Pushed Alistair against the steel drying rack during a 9:18 PM argument"
+      },
+      {
+        "id": "p9",
+        "text": "Used a stolen Courtyard key to enter at 9:18 PM and wiped blood with a restoration rag"
+      },
+      {
+        "id": "p10",
+        "text": "Staged an accidental fall onto the ceramic mortar after tampering with the safelight"
+      }
+    ],
+    "solutionBreakdown": [
+      "8:30\u20138:55 PM \u2014 Both red herrings are airtight during the true murder window: Gideon Brooks delivered a 25-minute Atrium toast before 40 guests (8:30\u20138:55 PM) and Camille Laurent was live on BBC Arts radio from the Courtyard (8:32\u20138:52 PM).",
+      "8:38\u20138:42 PM \u2014 Sora Takahashi entered the Restoration Annex using the shared staff PIN (HVAC tech had signed out at 7:00 PM) and struck Alistair's right temple with the canvas-wrapped cast-iron press weight (zero external bleeding), tipping white alkyd primer onto his cuff.",
+      "8:46\u20138:55 PM \u2014 Sora wiped and returned the weight, exited via the unlogged interior push-bar, and joined the Atrium crowd by 8:55 PM for a 50-minute witness alibi.",
+      "9:17\u20139:18 PM \u2014 Gideon entered to steal his provenance dossier, tripped over the motionless corpse in dim amber safelight, knocked over the ceramic mortar (84 dB spike at 9:18 PM), and bolted.",
+      "9:50 PM \u2014 Forensics logged the alkyd primer on Alistair's cuff as 100% tack-free. Because Harrowfield alkyd requires at least 60 minutes to skin-cure at 45% RH, the attack occurred at or before 8:50 PM\u2014isolating Sora."
+    ]
+  }
+}

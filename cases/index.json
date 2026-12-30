@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "id": "CASE_01_ORCHID",
+      "season": 1,
+      "number": "01",
+      "title": "The Orchid Vault",
+      "subtitle": "Pendelton Glasshouse \u2014 Private Charity Dinner",
+      "difficulty": "High",
+      "file": "./cases/case1.json"
+    },
+    {
+      "id": "CASE_02_DEAD_HOUR",
+      "season": 1,
+      "number": "02",
+      "title": "The Dead Hour",
+      "subtitle": "Kestrel Penthouse (18th Floor) \u2014 Quarterly Compliance Dinner",
+      "difficulty": "Brutal",
+      "file": "./cases/case2.json"
+    },
+    {
+      "id": "CASE_03_NIGHT_CAR",
+      "season": 1,
+      "number": "03",
+      "title": "The Night Car",
+      "subtitle": "Meridian Express (Zurich \u2192 Milan) \u2014 Car 4 Private Sleeper",
+      "difficulty": "Extreme",
+      "file": "./cases/case3.json"
+    },
+    {
+      "id": "CASE_04_GALLERY",
+      "season": 1,
+      "number": "04",
+      "title": "The Silent Gallery",
+      "subtitle": "Harrowfield Art Trust, London \u2014 Restoration Annex",
+      "difficulty": "Extreme",
+      "file": "./cases/case4.json"
+    },
+    {
+      "id": "CASE_05_COLD_CROSS",
+      "season": 1,
+      "number": "05",
+      "title": "The Cold Crossing",
+      "subtitle": "Northwind Research Station, Shetland \u2014 Sub-Zero Core Room",
+      "difficulty": "Extreme",
+      "file": "./cases/case5.json"
+    },
+    {
+      "id": "CASE_06_BROADCAST",
+      "season": 1,
+      "number": "06",
+      "title": "The Last Broadcast",
+      "subtitle": "WKRB-FM, Chicago (14th Floor) \u2014 Soundproof Studio A",
+      "difficulty": "Extreme",
+      "file": "./cases/case6.json"
+    },
+    {
+      "id": "CASE_07_LAST_LAUGH",
+      "season": 1,
+      "number": "07",
+      "title": "The Last Laugh",
+      "subtitle": "Alderbrook Crescent \u2014 3-Act Serial Killer Finale",
+      "difficulty": "Finale (3-Act)",
+      "file": "./cases/case7.json"
+    },
+    {
+      "id": "CASE_08_COLD_BENCH",
+      "season": 1,
+      "number": "08",
+      "title": "The Cold Bench",
+      "subtitle": "Riverside Promenade & Riverside Club \u2014 Retirement Dinner",
+      "difficulty": "Extreme",
+      "file": "./cases/case8.json"
+    },
+    {
+      "id": "CASE_09_GREY_MARGIN",
+      "season": 1,
+      "number": "09",
+      "title": "The Grey Margin",
+      "subtitle": "Sen Residence Garage \u2014 Zero-Pattern Serial Psychopath",
+      "difficulty": "Extreme",
+      "file": "./cases/case9.json"
+    },
+    {
+      "id": "CASE_10_LOST_MYSTERY",
+      "season": 1,
+      "number": "10",
+      "title": "The Lost Mystery",
+      "subtitle": "Calcutta 1976 \u2192 2026 \u2014 The Strand Road John Doe",
+      "difficulty": "Monumental",
+      "file": "./cases/case10.json"
+    },
+    {
+      "id": "S2_CASE_01_AUCTION",
+      "season": 2,
+      "number": "S2-01",
+      "title": "The Glass Auction",
+      "subtitle": "Grand Pavilion Gala \u2014 Non-Murder Heist (Multi-Suspect)",
+      "difficulty": "Extreme",
+      "file": "./cases/s2_case1.json"
+    },
+    {
+      "id": "S2_CASE_02_DRY_WELL",
+      "season": 2,
+      "number": "S2-02",
+      "title": "The Dry Well",
+      "subtitle": "Valmont Estate Cellar \u2014 Locked-Room Murder (Multi-Suspect)",
+      "difficulty": "Extreme",
+      "file": "./cases/s2_case2.json"
+    },
+    {
+      "id": "S2_CASE_03_RANSOM",
+      "season": 2,
+      "number": "S2-03",
+      "title": "The Empty Ransom",
+      "subtitle": "Deshmukh Residence \u2014 Non-Murder Extortion (Multi-Suspect)",
+      "difficulty": "Extreme",
+      "file": "./cases/s2_case3.json"
+    },
+    {
+      "id": "S2_CASE_04_BREATH",
+      "season": 2,
+      "number": "S2-04",
+      "title": "The Third Breath",
+      "subtitle": "Serenity Sleep Clinic \u2014 Medical Murder (Multi-Suspect)",
+      "difficulty": "Extreme",
+      "file": "./cases/s2_case4.json"
+    },
+    {
+      "id": "S2_CASE_05_LEDGER",
+      "season": 2,
+      "number": "S2-05",
+      "title": "The Quiet Ledger",
+      "subtitle": "BioVantage Cold-Chain Vault \u2014 Corporate Sabotage (Multi-Suspect)",
+      "difficulty": "Extreme",
+      "file": "./cases/s2_case5.json"
+    }
+  ]
+}

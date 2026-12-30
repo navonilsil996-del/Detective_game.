@@ -1,0 +1,484 @@
+{
+  "id": "S2_CASE_01_AUCTION",
+  "season": 2,
+  "number": "S2-01",
+  "title": "The Glass Auction",
+  "subtitle": "Grand Pavilion Preview Hall \u2014 Non-Murder Heist (Multi-Suspect)",
+  "difficulty": "Extreme",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Grand Pavilion Preview Hall (8:45 PM Discovery)",
+    "victim": "Stolen Asset: 'The Nizam's Tear' \u2014 a 42-carat \u20b940 Crore Mughal emerald brooch on a velvet plinth inside a pressure-monitored glass case.",
+    "discovery": "Vanished during a private preview gala. The plinth's 68-gram pressure sensor stayed steady all evening, every exit was sealed at 8:45 PM, and full bag/pocket searches of every guest and staff member found ZERO trace of the emerald.",
+    "forensics": "A 4-minute lighting transition ('Candlelight Preview') ran from 8:15 PM to 8:19 PM. A focused halogen pin-spot above the plinth ran at 100% intensity for 12 minutes prior to 8:15 PM (normally capped at 30%).",
+    "atmosphere": "A clear cylindrical floral centerpiece vase on the buffet table contains glass marbles suspended in mineral oil. All staff wore black gala attire.",
+    "evidence": [
+      {
+        "id": "ev_s2c1_sensor",
+        "title": "68-Gram Pressure Sensor Log (Unbroken)",
+        "summary": "Plinth weight telemetry never dropped below 67.8 grams all evening\u2014proving a matched-weight counterweight slid onto the plinth at the exact instant the brooch was lifted.",
+        "clueId": "clue_s2c1_68g"
+      },
+      {
+        "id": "ev_s2c1_halogen",
+        "title": "Halogen Pin-Spot Thermal Log (8:03\u20138:15 PM)",
+        "summary": "The overhead halogen pin-spot ran at 100% intensity for 12 minutes, heating the display case's upper bezel to 52\u00b0C right before the 8:15 PM dim.",
+        "clueId": "clue_s2c1_52c"
+      },
+      {
+        "id": "ev_s2c1_vase",
+        "title": "Mineral-Oil Floral Vase (Buffet Table)",
+        "summary": "A clear cylindrical floral centerpiece on the buffet table filled with clear mineral oil and decorative glass marbles, scheduled for post-gala catering breakdown.",
+        "clueId": "clue_s2c1_vase"
+      },
+      {
+        "id": "ev_s2c1_tray",
+        "title": "Scuffed Velvet Tray (Backstage)",
+        "summary": "A scuffed replica velvet tray left backstage near the junior appraiser's prep table.",
+        "clueId": "clue_s2c1_tray"
+      },
+      {
+        "id": "ev_s2c1_keycard",
+        "title": "Missing Security Keycard #4",
+        "summary": "Security Keycard #4 was reported missing from the coatroom desk earlier in the evening. Door logs show it was never swiped on the display case.",
+        "clueId": "clue_s2c1_keycard"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "rhea",
+      "name": "Rhea Kulkarni",
+      "silhouette": "rhea",
+      "dossier": {
+        "vitals": "32, Female \u2022 5'5\" \u2022 122 lbs",
+        "occupation": "Current: Freelance Architectural Lighting Designer \u2022 Prior: Stage Tech",
+        "record": "Record: None \u2022 Official Debt: $16,000",
+        "attire": "Wearing: Black tailored jumpsuit, dark sneakers, utility radio clip"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm a lighting designer, Detective, not a cat burglar. I stayed at the console all night.",
+      "stonewallQuestions": [
+        "Walk me through your lighting cues again.",
+        "Are you sure you didn't leave the console?"
+      ],
+      "openingLine": "Wild night, Detective. I spent the entire gala locked behind the elevated lighting console\u2014fifty guests could see me the whole time. Ask whatever you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rk_cues",
+              "text": "Walk me through the lighting cues leading up to the 8:15 PM Candlelight Preview.",
+              "next": "cues_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rk_accuse_early",
+              "text": "Did you override the halogen pin-spot to help steal the Nizam's Tear?",
+              "next": "accuse_shrug",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_rk_others",
+              "text": "From the elevated console, did you notice anyone near the display case during the dim?",
+              "next": "others_vague",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "cues_fuzzy": {
+          "reply": "Standard gala sequence. I tweaked the overhead spot warmth a bit before the dim so the emerald caught the cameras, then dropped the house lights into Candlelight Preview for four minutes. Never left my desk.",
+          "options": [
+            {
+              "id": "q_rk_others_2",
+              "text": "Did you see anyone near the plinth during the dim?",
+              "next": "others_vague",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_vague": {
+          "reply": "Vikram Malhotra was hovering right against the glass right as the lights dropped. And the junior appraiser Ananya looked terrified all evening.",
+          "options": []
+        },
+        "accuse_shrug": {
+          "reply": "How could I steal a brooch from fifty feet away at a lighting board? Everyone saw my hands on the faders\u2014and security patted me down clean.",
+          "options": [
+            {
+              "id": "q_rk_cues_2",
+              "text": "Walk me through your lighting sequence before 8:15 PM.",
+              "next": "cues_fuzzy",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_rhea_nitinol",
+          "requiredClueIds": [
+            "clue_s2c1_52c",
+            "clue_s2c1_nitinol"
+          ],
+          "startNode": "fu_rn_start",
+          "nodes": {
+            "fu_rn_start": {
+              "options": [
+                {
+                  "id": "q_rk_fu_1",
+                  "text": "You overrode the 30% dimmer cap and blasted the halogen pin-spot at 100% from 8:03 to 8:15 PM\u2014heating the bezel to 52\u00b0C, just above the 50\u00b0C activation threshold of a hidden nitinol release wire. Who rigged that plinth?",
+                  "next": "fu_rn_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_rn_ans1": {
+              "reply": "...I adjusted the dimmer for camera exposure, Detective. You can't prove I knew anything about wires inside a glass case. Speak to my lawyer.",
+              "clueId": "clue_s2c1_rhea_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kabir",
+      "name": "Kabir Sen",
+      "silhouette": "kabir",
+      "dossier": {
+        "vitals": "36, Male \u2022 5'10\" \u2022 168 lbs",
+        "occupation": "Current: Senior Catering & Floral Steward \u2022 Prior: Stagehand",
+        "record": "Record: None \u2022 Official Debt: $24,000",
+        "attire": "Wearing: Black waistcoat, black dress shirt, dark trousers, black loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Security searched my pockets twice, Detective. I've got a buffet to clear once you open the doors.",
+      "stonewallQuestions": [
+        "Tell me again about your afternoon setup.",
+        "What's inside the buffet centerpieces?"
+      ],
+      "openingLine": "I'm happy to cooperate, Detective. Security already patted me down twice\u2014empty pockets, empty trays. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ks_setup",
+              "text": "What were your duties during afternoon setup and the 8:15 PM Candlelight Preview?",
+              "next": "setup_calm",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ks_accuse_early",
+              "text": "You're a former stagehand\u2014did you rig the display case to steal the emerald?",
+              "next": "accuse_calm",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "setup_calm": {
+          "reply": "I arranged the buffet centerpieces and floral vases around four-thirty, then cleared champagne flutes along the side aisle during the candlelight dim. Never went near the security lock\u2014and nobody can walk out of a sealed room with a 42-carat brooch.",
+          "options": []
+        },
+        "accuse_calm": {
+          "reply": "If I stole a 42-carat emerald in a sealed room where every single person was patted down, where exactly is it, Detective?",
+          "options": [
+            {
+              "id": "q_ks_setup_2",
+              "text": "Walk me through what you set up on the buffet table this afternoon.",
+              "next": "setup_calm",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_kabir_vase",
+          "requiredClueIds": [
+            "clue_s2c1_68g",
+            "clue_s2c1_vase",
+            "clue_s2c1_nitinol"
+          ],
+          "startNode": "fu_kv_start",
+          "nodes": {
+            "fu_kv_start": {
+              "options": [
+                {
+                  "id": "q_ks_fu_1",
+                  "text": "The 68g sensor never dropped because you pre-rigged a nitinol clasp and a 68g brass counterweight during afternoon setup. Then you dropped the emerald straight into your mineral-oil floral vase so refractive-index matching hid it until the catering truck rolled out.",
+                  "next": "fu_kv_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_kv_ans1": {
+              "reply": "...Wait\u2014don't touch the buffet centerpiece until\u2014damn it. I'm not saying another word without counsel.",
+              "clueId": "clue_s2c1_kabir_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vikram_m",
+      "name": "Vikram Malhotra",
+      "silhouette": "vikram_m",
+      "dossier": {
+        "vitals": "54, Male \u2022 5'11\" \u2022 190 lbs",
+        "occupation": "Current: Antique Gem Dealer \u2022 Prior: Auction Broker",
+        "record": "Record: 1 Prior (Customs Fine, Age 39) \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal tuxedo, black bow tie, dark oxfords"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Search my tuxedo again if you like, Detective. I didn't steal a brooch I was about to bid on.",
+      "stonewallQuestions": [
+        "Why were you beside the glass case at 8:15 PM?"
+      ],
+      "openingLine": "A \u20b940 Crore emerald disappears and you're hassling the highest bidder in the room? Make it quick.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_vm2_case",
+              "text": "Witnesses saw you leaning close to the display case right as the lights dimmed at 8:15 PM. Why?",
+              "next": "loupe_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_vm2_neutral",
+              "text": "Did you notice anything unusual about the emerald or the display case before 8:15 PM?",
+              "next": "loupe_honest",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "loupe_lie": {
+          "reply": "I was admiring the cut from a polite distance. I never touched the glass.",
+          "options": [
+            {
+              "id": "q_vm2_neutral_2",
+              "text": "Be straight with me\u2014I'm not accusing you of theft. Did you suspect something about the stone?",
+              "next": "loupe_honest",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "loupe_honest": {
+          "reply": "Fine\u2014keep it away from the press. I leaned in with my pocket loupe right as the lights dimmed to check if the stone was synthetic before bidding \u20b940 Crore. The glass top was strangely hot to the touch from that overhead lamp, and Kabir Sen brushed right past me carrying champagne flutes.",
+          "clueId": "clue_s2c1_hot_glass",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "ananya",
+      "name": "Ananya Bose",
+      "silhouette": "ananya",
+      "dossier": {
+        "vitals": "27, Female \u2022 5'4\" \u2022 118 lbs",
+        "occupation": "Current: Junior Gemologist \u2022 Prior: Lab Assistant",
+        "record": "Record: None \u2022 Official Debt: $31,000 (Student)",
+        "attire": "Wearing: Black blazer, charcoal skirt, low heels"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Please, Detective, I'm going to lose my job already\u2014I didn't steal the emerald!",
+      "stonewallQuestions": [
+        "What happened during afternoon setup?"
+      ],
+      "openingLine": "I swear I didn't touch the Nizam's Tear after placing it on the plinth, Detective!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ab_setup",
+              "text": "Take a breath\u2014why are you so nervous about afternoon setup?",
+              "next": "hinge_admit",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ab_accuse_early",
+              "text": "You dropped the velvet tray backstage and sabotaged the display case, didn't you?",
+              "next": "panic_lock",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "hinge_admit": {
+          "reply": "I accidentally over-tightened and cracked a tiny hinge screw on the glass case at 4:30 PM, and dropped a replica velvet tray backstage! I was terrified of getting fired. Kabir Sen was right next to me setting up the buffet floral vases\u2014he filled one with heavy mineral oil instead of water, which I thought was weird.",
+          "clueId": "clue_s2c1_ananya_oil",
+          "options": []
+        },
+        "panic_lock": {
+          "reply": "I only cracked a hinge screw by accident! I didn't steal anything\u2014leave me alone!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "subramanian",
+      "name": "Dr. S. Subramanian",
+      "silhouette": "subramanian",
+      "dossier": {
+        "vitals": "60, Male \u2022 5'8\" \u2022 162 lbs",
+        "occupation": "Current: Retired Metallurgy Professor & Gala Patron \u2022 Prior: Materials Physicist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Navy Nehru jacket, white shirt, grey trousers, spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I'm a guest here, not a tutor. Good evening.",
+      "stonewallQuestions": [
+        "Can you explain nitinol again?",
+        "Tell me again about the mineral oil."
+      ],
+      "openingLine": "A clever puzzle, Detective. I'm a retired materials physicist\u2014ask precise physics questions and please don't repeat yourself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ss2_physics",
+              "text": "Why would someone heat a display bezel to 52\u00b0C with a halogen lamp, and why fill a buffet vase with clear mineral oil and glass marbles?",
+              "next": "physics_key",
+              "patienceCost": 0,
+              "topic": "physics"
+            },
+            {
+              "id": "q_ss2_who",
+              "text": "Who do you think stole the emerald?",
+              "next": "who_shrug",
+              "patienceCost": 0,
+              "topic": "who"
+            }
+          ]
+        },
+        "physics_key": {
+          "reply": "Two textbook physics tricks! First, nitinol\u2014a nickel-titanium shape-memory alloy wire\u2014snaps back to a preset curl right at ~50\u00b0C. Heating the bezel to 52\u00b0C with that halogen spot could remotely unlatch a clasp without anyone touching a lock! Second, clear mineral oil has nearly the exact refractive index of cut emerald and glass marbles\u2014drop the brooch into that buffet vase and it becomes practically invisible until catering hauls it out!",
+          "clueId": "clue_s2c1_nitinol",
+          "options": []
+        },
+        "who_shrug": {
+          "reply": "I study alloys and optics, not human motives. Ask me about the 52\u00b0C halogen beam or that mineral-oil vase.",
+          "options": [
+            {
+              "id": "q_ss2_physics_2",
+              "text": "Explain the 52\u00b0C halogen spike and the mineral-oil floral vase.",
+              "next": "physics_key",
+              "patienceCost": 0,
+              "topic": "physics"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "rhea",
+      "kabir"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Splitting a \u20b912 Cr underground collector's commission to smuggle the brooch out in the floral breakdown truck"
+      },
+      {
+        "id": "m2",
+        "text": "Revenge against the auction house for unpaid lighting and catering invoices"
+      },
+      {
+        "id": "m3",
+        "text": "Vikram Malhotra stealing the emerald to prove it was a synthetic forgery"
+      },
+      {
+        "id": "m4",
+        "text": "Ananya Bose hiding the brooch to cover up cracking the display-case hinge"
+      },
+      {
+        "id": "m5",
+        "text": "Insurance fraud orchestrated by the Grand Pavilion owner"
+      },
+      {
+        "id": "m6",
+        "text": "Blackmail over Kabir Sen's past stagehand theft record"
+      },
+      {
+        "id": "m7",
+        "text": "Replacing the real emerald with a glass replica to sell at a Dubai auction"
+      },
+      {
+        "id": "m8",
+        "text": "Sabotaging the gala to bankrupt a rival gem-dealer syndicate"
+      },
+      {
+        "id": "m9",
+        "text": "Stealing the brooch to pay off Ananya Bose's \u20b931k student debt"
+      },
+      {
+        "id": "m10",
+        "text": "A solo heist by Rhea Kulkarni to fund her own lighting studio"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Rhea heated the plinth to 52\u00b0C via the halogen pin-spot to trigger Kabir's hidden nitinol wire and 68g brass counterweight, and Kabir hid the emerald in the mineral-oil floral vase"
+      },
+      {
+        "id": "p2",
+        "text": "Rhea cut the laser grid at 8:15 PM and Kabir picked the lock and swallowed the emerald to beat the pat-down"
+      },
+      {
+        "id": "p3",
+        "text": "Vikram swapped the emerald for a glass fake using Keycard #4 during the 8:15 PM dim"
+      },
+      {
+        "id": "p4",
+        "text": "Ananya disabled the 68g pressure sensor during afternoon setup and taped the brooch under the buffet"
+      },
+      {
+        "id": "p5",
+        "text": "Kabir used a magnet through the glass to slide the emerald into a hollowed-out champagne bottle"
+      },
+      {
+        "id": "p6",
+        "text": "Rhea alone lowered a fishing line from the lighting catwalk during the 8:15 PM dim"
+      },
+      {
+        "id": "p7",
+        "text": "Kabir dissolved a sugar-glass decoy in water while smuggling the real brooch out in his shoe"
+      },
+      {
+        "id": "p8",
+        "text": "Vikram and Ananya conspired to jam the hinge screw and pass the brooch out a service window"
+      },
+      {
+        "id": "p9",
+        "text": "Rhea used an RF jammer on the 68g sensor while Kabir hid the brooch inside the halogen lamp housing"
+      },
+      {
+        "id": "p10",
+        "text": "The brooch was never placed in the case; Ananya left it in the vault during afternoon setup"
+      }
+    ],
+    "solutionBreakdown": [
+      "4:30 PM \u2014 Kabir Sen rigged a 50\u00b0C nitinol shape-memory release wire + 68g brass counterweight inside the display plinth and filled a buffet centerpiece vase with clear mineral oil.",
+      "8:03\u20138:15 PM \u2014 Standing visibly at the elevated console, Rhea Kulkarni overrode the 30% dimmer cap to 100%, heating the plinth bezel to 52\u00b0C so the nitinol wire curled and popped the clasp.",
+      "8:15\u20138:19 PM \u2014 During the Candlelight Preview dim, the brass counterweight kept the 68g sensor unbroken while Kabir lifted the emerald and submerged it in the mineral-oil floral vase (refractive-index matching made it invisible to searches)."
+    ]
+  }
+}

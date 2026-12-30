@@ -1,0 +1,433 @@
+{
+  "id": "S2_CASE_02_DRY_WELL",
+  "season": 2,
+  "number": "S2-02",
+  "title": "The Dry Well",
+  "subtitle": "Valmont Estate Subterranean Cellar \u2014 Locked-Room Murder",
+  "difficulty": "Extreme",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Valmont Estate Subterranean Cellar (10:10 PM Discovery)",
+    "victim": "Julian Moreau (48), sole heir to Valmont Vineyards.",
+    "discovery": "Found slumped peacefully in a tasting chair at 10:10 PM inside the hermetically sealed Vault Cellar (keycard-locked from outside).",
+    "forensics": "Acute cerebral hypoxia (asphyxiation) with ZERO petechial hemorrhages, ZERO neck trauma, ZERO carbon monoxide, and 100% clean standard toxicology. Forensic TOD: 8:45 PM \u2013 9:45 PM.",
+    "atmosphere": "The Vault Cellar uses a pressurized Argon/Nitrogen wine-preservation manifold (3 cylinders in the exterior utility alcove). Cylinder #3 was found completely empty, yet air inside the cellar tested completely normal at 10:25 PM.",
+    "evidence": [
+      {
+        "id": "ev_s2c2_cyl3",
+        "title": "Empty Nitrogen Cylinder #3 (Exterior Alcove)",
+        "summary": "A 40-liter compressed nitrogen preservation tank in the exterior utility alcove was bled completely dry into the cellar's purge line.",
+        "clueId": "clue_s2c2_cyl3"
+      },
+      {
+        "id": "ev_s2c2_air",
+        "title": "Normal Air Reading at 10:25 PM",
+        "summary": "Air-quality sensors brought in at 10:25 PM (15 minutes after the door was opened) registered completely normal oxygen and zero toxic gas residue.",
+        "clueId": "clue_s2c2_normal_air"
+      },
+      {
+        "id": "ev_s2c2_keycard",
+        "title": "Cellar Door Keycard Log",
+        "summary": "8:50 PM Julian enters | 9:05 PM Exterior Override Locked (Master Card) | 10:10 PM Opened by Housekeeper. Elena & Henri hold Master Cards; a spare hangs in the utility alcove.",
+        "clueId": "clue_s2c2_keycard"
+      },
+      {
+        "id": "ev_s2c2_damper",
+        "title": "9:12 PM HVAC Intake Damper Log",
+        "summary": "The cellar's automated fresh-air damper was manually switched to 'CLOSED / RECIRCULATE' from the cellar-level wall panel at 9:12 PM.",
+        "clueId": "clue_s2c2_damper"
+      },
+      {
+        "id": "ev_s2c2_bottle",
+        "title": "Shattered Vintage Bordeaux Bottle",
+        "summary": "A 1998 Bordeaux reserve bottle lies shattered beside Julian's tasting chair.",
+        "clueId": "clue_s2c2_bottle"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "henri",
+      "name": "Henri Laurent",
+      "silhouette": "henri",
+      "dossier": {
+        "vitals": "52, Male \u2022 5'10\" \u2022 178 lbs",
+        "occupation": "Current: Master Vintner (22 yrs at Valmont) \u2022 Prior: Cellar Master",
+        "record": "Record: None \u2022 Official Debt: $15,000",
+        "attire": "Wearing: Dark charcoal fleece vest, grey flannel shirt, dark trousers, work boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Twenty-two years I gave to this vineyard, Detective. Leave me to grieve in peace.",
+      "stonewallQuestions": [
+        "Where were you around 9:12 PM?",
+        "Did you use your Master Card tonight?"
+      ],
+      "openingLine": "Julian was like family to me, Detective\u2014even when we disagreed about selling Valmont. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_hl2_evening",
+              "text": "Walk me through your evening between 8:45 PM and 9:30 PM.",
+              "next": "evening_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_hl2_sale",
+              "text": "Julian was selling Valmont Estate to a corporate conglomerate tomorrow. How did that affect you?",
+              "next": "sale_sad",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_hl2_accuse_early",
+              "text": "Did you lock Julian in the cellar and flood it with nitrogen to hide your wine-blending fraud?",
+              "next": "accuse_grief",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "evening_fuzzy": {
+          "reply": "I was down in the east barrel room checking humidity around nine, then walked up to the carriage house for supper. Never went near the Vault Cellar after Julian went in.",
+          "options": [
+            {
+              "id": "q_hl2_sale_2",
+              "text": "And Julian's plan to sell the estate tomorrow?",
+              "next": "sale_sad",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "sale_sad": {
+          "reply": "It broke my heart, of course\u2014twenty-two years of craft sold to corporate accountants. Elena was furious with him too; they had a shouting match at 8:40.",
+          "options": []
+        },
+        "accuse_grief": {
+          "reply": "That is cruel, Detective. The air tested completely normal, and there's no poison in his blood. Stop inventing conspiracies.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_henri_fraud",
+          "requiredClueIds": [
+            "clue_s2c2_cyl3",
+            "clue_s2c2_damper",
+            "clue_s2c2_elena_call"
+          ],
+          "startNode": "fu_hf_start",
+          "nodes": {
+            "fu_hf_start": {
+              "options": [
+                {
+                  "id": "q_hl2_fu_1",
+                  "text": "Elena was on a logged upstairs video call from 9:05 to 9:20 PM, and the spare Master Card was untouched. Only YOU held the other Master Card at cellar level\u2014locking Julian in at 9:05, closing the 9:12 PM HVAC damper, and bleeding Nitrogen Cylinder #3 to hide your bulk-wine reserve blending fraud before tomorrow's audit.",
+                  "next": "fu_hf_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_hf_ans1": {
+              "reply": "...You have an empty tank and a damper switch, Detective. Not a single trace of gas in that room. Speak to my advocate.",
+              "clueId": "clue_s2c2_henri_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "elena_m",
+      "name": "Elena Moreau",
+      "silhouette": "elena_m",
+      "dossier": {
+        "vitals": "41, Female \u2022 5'6\" \u2022 128 lbs",
+        "occupation": "Current: Estate Co-Director \u2022 Prior: Hospitality Director",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black cashmere sweater, charcoal trousers, dark flats"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Check my laptop call logs, Detective, and leave me alone.",
+      "stonewallQuestions": [
+        "Where were you at 9:12 PM?"
+      ],
+      "openingLine": "Yes, Julian and I argued at 8:40 PM, and yes, I inherit the estate. Don't waste both our time assuming I killed him.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_em2_timeline",
+              "text": "Just give me your verifiable whereabouts between 9:00 PM and 9:25 PM.",
+              "next": "divorce_call",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_em2_accuse_early",
+              "text": "You hold a Master Keycard and fought with Julian at 8:40 PM\u2014you locked him in at 9:05.",
+              "next": "accuse_snap",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "divorce_call": {
+          "reply": "Fine\u2014I didn't want this public, because it makes me look motivated. From 9:05 PM to 9:20 PM sharp I was in the upstairs study on a logged, timestamped video call with my divorce attorney\u2014Marta heard me upstairs the whole time. It is physically impossible for me to have flipped a cellar-level HVAC damper at 9:12 PM.",
+          "clueId": "clue_s2c2_elena_call",
+          "options": []
+        },
+        "accuse_snap": {
+          "reply": "Check my upstairs study laptop before throwing accusations! I was on a live video call from 9:05 to 9:20 PM!",
+          "clueId": "clue_s2c2_elena_call",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "lucas",
+      "name": "Lucas Meyer",
+      "silhouette": "lucas",
+      "dossier": {
+        "vitals": "37, Male \u2022 6'0\" \u2022 184 lbs",
+        "occupation": "Current: VP of Acquisitions \u2022 Prior: Corporate Analyst",
+        "record": "Record: None \u2022 Official Debt: $22,000",
+        "attire": "Wearing: Charcoal wool blazer, black turtleneck, dark slacks, leather shoes"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Julian's death just killed my biggest buyout bonus of the decade, Detective.",
+      "stonewallQuestions": [
+        "Where were you between 9:00 and 9:30 PM?"
+      ],
+      "openingLine": "I'm here to finalize the corporate acquisition of Valmont Estate tomorrow morning\u2014Julian's death is a catastrophe for my firm.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_lm_where",
+              "text": "You were witness-free between 9:00 PM and 9:30 PM. Where were you?",
+              "next": "terrace_smoke",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_lm_audit",
+              "text": "What would your corporate acquisition audit tomorrow have uncovered inside Valmont's cellar?",
+              "next": "blending_hint",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "terrace_smoke": {
+          "reply": "Out on the upper vineyard terrace smoking alone\u2014no witnesses, I know. But I don't hold a Master Card, and Julian's death cancels the buyout I needed for my bonus.",
+          "options": [
+            {
+              "id": "q_lm_audit_2",
+              "text": "What was your due-diligence team auditing tomorrow?",
+              "next": "blending_hint",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "blending_hint": {
+          "reply": "Our lab ran isotope checks on Valmont's reserve bottles yesterday\u2014someone has been secretly blending cheap bulk wine into the \u20b950,000 reserve vintages for years. Whoever runs that cellar was facing prison once the sale closed tomorrow.",
+          "clueId": "clue_s2c2_blending_fraud",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "claire_b",
+      "name": "Dr. Claire Beaumont",
+      "silhouette": "claire_b",
+      "dossier": {
+        "vitals": "48, Female \u2022 5'5\" \u2022 130 lbs",
+        "occupation": "Current: Visiting Winery Safety Inspector \u2022 Prior: Industrial Hygienist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Olive trench coat, cream blouse, grey trousers, spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I'm a safety consultant, not a lecturer.",
+      "stonewallQuestions": [
+        "Can you explain nitrogen hypoxia again?"
+      ],
+      "openingLine": "I'm a visiting winery safety consultant, Detective. Ask carefully about inert-gas hazards\u2014I dislike repeating myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_cb_gas",
+              "text": "How can someone die of cerebral hypoxia with clean toxicology, zero struggle, and completely normal air 15 minutes after the door opens?",
+              "next": "nitrogen_key",
+              "patienceCost": 0,
+              "topic": "gas"
+            },
+            {
+              "id": "q_cb_wine",
+              "text": "Could the shattered 1998 Bordeaux bottle have been poisoned?",
+              "next": "wine_dismiss",
+              "patienceCost": 0,
+              "topic": "wine"
+            }
+          ]
+        },
+        "nitrogen_key": {
+          "reply": "Pure inert-gas displacement\u2014nitrogen! If you close the fresh-air HVAC damper and bleed a 40-liter nitrogen cylinder into a sealed cellar, oxygen drops silently. Because nitrogen triggers ZERO choking reflex (your lungs only panic from CO2 buildup), the victim peacefully loses consciousness and dies. And because normal air is already 78% nitrogen, opening the door normalizes the room in twelve minutes with zero chemical trace!",
+          "clueId": "clue_s2c2_inert_gas",
+          "options": []
+        },
+        "wine_dismiss": {
+          "reply": "Toxicology is 100% clean. Stop staring at the broken bottle and ask me about inert-gas hypoxia in sealed cellars.",
+          "options": [
+            {
+              "id": "q_cb_gas_2",
+              "text": "Explain how cerebral hypoxia happens with clean tox and normal air 15 minutes later.",
+              "next": "nitrogen_key",
+              "patienceCost": 0,
+              "topic": "gas"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "marta",
+      "name": "Marta Silva",
+      "silhouette": "marta",
+      "dossier": {
+        "vitals": "55, Female \u2022 5'3\" \u2022 135 lbs",
+        "occupation": "Current: Head Housekeeper \u2022 Prior: Estate Steward",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Navy cardigan, grey dress, dark flats"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've told you everything I saw tonight, Detective.",
+      "stonewallQuestions": [
+        "Were the nitrogen tanks full earlier?"
+      ],
+      "openingLine": "I found poor Mr. Julian when I opened the cellar at 10:10 PM, Detective. Ask whatever you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ms_checks",
+              "text": "What can you tell me about the nitrogen cylinders, the spare Master Card, and Elena's whereabouts around 9:10 PM?",
+              "next": "marta_facts",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "marta_facts": {
+          "reply": "Three things I'm 100% sure of: at 6:00 PM all three nitrogen cylinders in the alcove were full; the spare Master Card hanging in the alcove was dusty and untouched; and at 9:10 PM I heard Madame Elena upstairs in her study arguing loudly on a video call.",
+          "clueId": "clue_s2c2_marta_verify",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "henri"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Stopping the estate sale from exposing Henri's fraudulent blending of cheap bulk wine into reserve vintages"
+      },
+      {
+        "id": "m2",
+        "text": "Elena inheriting Valmont Estate before Julian finalized their divorce"
+      },
+      {
+        "id": "m3",
+        "text": "Lucas Meyer eliminating Julian to force a hostile corporate takeover"
+      },
+      {
+        "id": "m4",
+        "text": "Henri and Elena conspiring to split the estate insurance payout"
+      },
+      {
+        "id": "m5",
+        "text": "Revenge for Julian firing Henri's son from the vineyard last year"
+      },
+      {
+        "id": "m6",
+        "text": "Covering up an accidental nitrogen leak caused by Marta Silva"
+      },
+      {
+        "id": "m7",
+        "text": "Silencing Julian over an unpaid smuggling debt owed to Lucas Meyer"
+      },
+      {
+        "id": "m8",
+        "text": "Collecting a key-man life insurance policy on Julian Moreau"
+      },
+      {
+        "id": "m9",
+        "text": "Preventing Julian from demolishing the historic 19th-century cellar"
+      },
+      {
+        "id": "m10",
+        "text": "A joint conspiracy between Henri and Lucas to steal the reserve cellar"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Henri locked the cellar at 9:05 PM with his Master Card, closed the 9:12 PM HVAC damper, and bled Nitrogen Cylinder #3 into the sealed room"
+      },
+      {
+        "id": "p2",
+        "text": "Elena poisoned the shattered 1998 Bordeaux bottle with an untraceable cardiac toxin at 8:50 PM"
+      },
+      {
+        "id": "p3",
+        "text": "Henri and Elena conspired: Elena locked the door at 9:05 PM while Henri bled Cylinder #3 at 9:12 PM"
+      },
+      {
+        "id": "p4",
+        "text": "Lucas pumped carbon monoxide from a terrace generator into the cellar vent at 9:12 PM"
+      },
+      {
+        "id": "p5",
+        "text": "Julian accidentally triggered Cylinder #3 himself while fixing a leaky wine manifold"
+      },
+      {
+        "id": "p6",
+        "text": "Henri strangled Julian inside the cellar at 9:05 PM and vented nitrogen to mask the time of death"
+      },
+      {
+        "id": "p7",
+        "text": "Lucas bribed Marta to leave the spare Master Card out and lock Julian in at 9:05 PM"
+      },
+      {
+        "id": "p8",
+        "text": "Elena remotely closed the HVAC damper from her upstairs tablet while Julian was trapped"
+      },
+      {
+        "id": "p9",
+        "text": "Henri laced the cellar air-conditioning filter with a paralytic aerosol at 9:12 PM"
+      },
+      {
+        "id": "p10",
+        "text": "A defective cellar pressure-seal suffocated Julian naturally after the 9:12 PM damper glitch"
+      }
+    ],
+    "solutionBreakdown": [
+      "SOLO KILLER \u2014 Despite Season 2's multi-suspect engine, Henri Laurent acted completely alone. Elena Moreau was verified upstairs on a logged divorce-lawyer video call (9:05\u20139:20 PM), and Lucas Meyer had no Master Card and lost his buyout bonus.",
+      "9:05\u20139:12 PM \u2014 Henri locked Julian inside the Vault Cellar with his Master Card at 9:05 PM, flipped the cellar-level HVAC intake damper to CLOSED/RECIRCULATE at 9:12 PM, and bled 40L Nitrogen Cylinder #3 into the purge line.",
+      "10:10\u201310:25 PM \u2014 Pure nitrogen caused silent hypoxia with zero choking reflex and clean toxicology; opening the door at 10:10 PM normalized the air within 12 minutes."
+    ]
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "id": "S2_CASE_04_BREATH",
+  "season": 2,
+  "number": "S2-04",
+  "title": "The Third Breath",
+  "subtitle": "Serenity Executive Sleep Clinic \u2014 Medical Murder (2-Shift Relay)",
+  "difficulty": "Extreme",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Serenity Executive Sleep Clinic \u2014 Suite 3 (7:00 AM)",
+    "victim": "Rajeshwar Sinha (64), steel magnate with severe sleep apnea.",
+    "discovery": "Found dead peacefully in bed at 7:00 AM wearing his CPAP mask. His CPAP machine was working normally when paramedics checked it at 7:15 AM.",
+    "forensics": "Fatal acute hypercapnia (CO2 retention / respiratory acidosis). Zero poison, zero strangulation marks, clean standard tox. Forensic TOD: 1:00 AM \u2013 4:00 AM.",
+    "atmosphere": "The CPAP mask's CO2 exhalation vent was completely clear at 7:15 AM\u2014yet the CPAP SD-card logged 'Abnormal Mask Back-Pressure / Zero Vent Flow' from 12:40 AM to 6:15 AM.",
+    "evidence": [
+      {
+        "id": "ev_s2c4_sdcard",
+        "title": "CPAP SD-Card Telemetry (12:40 AM \u2013 6:15 AM)",
+        "summary": "Logs 'Abnormal Mask Back-Pressure / Zero Vent Flow' continuously from 12:40 AM until 6:15 AM, when normal vent flow suddenly resumed\u201445 minutes before discovery.",
+        "clueId": "clue_s2c4_sdcard"
+      },
+      {
+        "id": "ev_s2c4_keycard",
+        "title": "Suite 3 Corridor Keycard Log",
+        "summary": "12:35 AM Nurse Priya enters (night-shift check; clocks out 2:00 AM) | 6:12 AM Tech Vikram enters (arrived for 6:00 AM shift) | 7:00 AM Housekeeping enters.",
+        "clueId": "clue_s2c4_keycards"
+      },
+      {
+        "id": "ev_s2c4_valve",
+        "title": "Silicone-Plugged Spare Elbow Valve (Biohazard Bin)",
+        "summary": "A spare CPAP elbow connector with its micro-exhalation pores sealed with clear medical silicone, recovered from the 6:15 AM biohazard bin.",
+        "clueId": "clue_s2c4_plugged_valve"
+      },
+      {
+        "id": "ev_s2c4_pills",
+        "title": "Empty Sleeping-Pill Bottle (Nightstand)",
+        "summary": "Prescribed over-the-counter melatonin; completely harmless and clean on toxicology.",
+        "clueId": "clue_s2c4_melatonin"
+      },
+      {
+        "id": "ev_s2c4_will",
+        "title": "Revised Will Draft & Clinic Note (Briefcase)",
+        "summary": "Rajeshwar was cutting out his nephew's trust fund and had jotted a note about catching two night staff moving controlled clinic sedatives.",
+        "clueId": "clue_s2c4_briefcase"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "priya_nair",
+      "name": "Priya Nair",
+      "silhouette": "priya_nair",
+      "dossier": {
+        "vitals": "34, Female \u2022 5'5\" \u2022 124 lbs",
+        "occupation": "Current: Registered Respiratory Nurse \u2022 Prior: Ward Nurse",
+        "record": "Record: None \u2022 Official Debt: $28,000",
+        "attire": "Wearing: Navy medical scrubs, grey fleece jacket, white nursing sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I clocked out at 2:00 AM, Detective. If his mask was clear at 7:00 AM, I couldn't have touched it.",
+      "stonewallQuestions": [
+        "Walk me through your 12:35 AM check again."
+      ],
+      "openingLine": "It's heartbreaking, Detective. Severe sleep apnea can be fatal even with a CPAP. Ask whatever you need about my night shift.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_pn_check",
+              "text": "Walk me through your check on Suite 3 shortly after midnight.",
+              "next": "check_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pn_accuse_early",
+              "text": "Did you plug Rajeshwar's CPAP exhalation valve at 12:35 AM?",
+              "next": "accuse_calm",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "check_fuzzy": {
+          "reply": "I stepped into Suite 3 shortly after midnight to adjust his mask strap so it wouldn't leak, verified the humidifier, and clocked out at 2:00 AM sharp. I was home asleep hours before morning.",
+          "options": []
+        },
+        "accuse_calm": {
+          "reply": "Paramedics checked his mask at 7:15 AM and the vent was completely clear! And I clocked out at 2:00 AM\u2014how could I swap anything back at 6:15?",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_priya_relay",
+          "requiredClueIds": [
+            "clue_s2c4_sdcard",
+            "clue_s2c4_keycards",
+            "clue_s2c4_plugged_valve"
+          ],
+          "startNode": "fu_pr_start",
+          "nodes": {
+            "fu_pr_start": {
+              "options": [
+                {
+                  "id": "q_pn_fu_1",
+                  "text": "The CPAP SD-card shows zero vent flow from 12:40 AM (5 minutes after YOU entered) until 6:15 AM (3 minutes after Vikram Deshpande entered)\u2014and the silicone-plugged elbow valve was in the 6:15 AM biohazard bin. You did a two-shift relay after Rajeshwar caught you both stealing controlled sedatives.",
+                  "next": "fu_pr_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_pr_ans1": {
+              "reply": "...I'm not saying another word without my union lawyer, Detective.",
+              "clueId": "clue_s2c4_priya_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vikram_d",
+      "name": "Vikram Deshpande",
+      "silhouette": "vikram_d",
+      "dossier": {
+        "vitals": "31, Male \u2022 5'9\" \u2022 164 lbs",
+        "occupation": "Current: Clinic Biomedical Technician \u2022 Prior: Equipment Tech",
+        "record": "Record: None \u2022 Official Debt: $19,000",
+        "attire": "Wearing: Charcoal clinic scrubs, dark zip hoodie, black sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I wasn't even in the building at 12:35 AM, Detective. Check my 6:00 AM punch-in.",
+      "stonewallQuestions": [
+        "Why did you enter Suite 3 at 6:12 AM?"
+      ],
+      "openingLine": "I arrived for my 6:00 AM shift, did my routine pre-dawn humidifier checks, and didn't notice anything wrong. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_vd_612",
+              "text": "What exactly did you do inside Suite 3 at 6:12 AM?",
+              "next": "check_routine",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vd_accuse_early",
+              "text": "Did you swap a silicone-plugged CPAP valve out of Suite 3 at 6:12 AM?",
+              "next": "accuse_deny",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "check_routine": {
+          "reply": "Just a quick pre-dawn filter and humidifier check. Mr. Sinha looked asleep under the covers, so I didn't disturb him. And I was home asleep until 5:30 AM\u2014I couldn't have killed him between 1:00 and 4:00 AM.",
+          "options": []
+        },
+        "accuse_deny": {
+          "reply": "I wasn't even in the building when he died! Check the 6:00 AM badge-in log.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_vikram_relay",
+          "requiredClueIds": [
+            "clue_s2c4_sdcard",
+            "clue_s2c4_plugged_valve"
+          ],
+          "startNode": "fu_vr_start",
+          "nodes": {
+            "fu_vr_start": {
+              "options": [
+                {
+                  "id": "q_vd_fu_1",
+                  "text": "The CPAP SD-card back-pressure cleared at exactly 6:15 AM\u2014while you were inside Suite 3\u2014and the clear-silicone-plugged elbow valve landed in the 6:15 AM biohazard bin. You covered Priya Nair's 12:35 AM murder swap.",
+                  "next": "fu_vr_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_vr_ans1": {
+              "reply": "...I want a lawyer before I answer anything about biohazard bins.",
+              "clueId": "clue_s2c4_vikram_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "karan",
+      "name": "Karan Sinha",
+      "silhouette": "karan",
+      "dossier": {
+        "vitals": "28, Male \u2022 5'11\" \u2022 174 lbs",
+        "occupation": "Current: Trust-Fund Heir \u2022 Prior: None",
+        "record": "Record: None \u2022 Official Debt: $55,000",
+        "attire": "Wearing: Black designer jacket, grey tee, dark jeans, loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Check the Bengaluru flight manifest, Detective.",
+      "stonewallQuestions": [
+        "Where were you at 12:35 AM?"
+      ],
+      "openingLine": "Yes, my uncle threatened to cut me out of his will at 9:00 PM last night. Before you slap cuffs on me, check my airline boarding pass.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ks4_flight",
+              "text": "Verify your whereabouts from 11:30 PM onward.",
+              "next": "flight_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "flight_alibi": {
+          "reply": "I scanned into the airport lounge at 11:15 PM and boarded the midnight flight to Bengaluru\u2014airline manifest, gate CCTV, and flight attendants all verify I was in the air at 12:35 AM and 6:12 AM.",
+          "clueId": "clue_s2c4_karan_flight",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "ashok",
+      "name": "Dr. Ashok Verma",
+      "silhouette": "ashok",
+      "dossier": {
+        "vitals": "58, Male \u2022 5'10\" \u2022 182 lbs",
+        "occupation": "Current: Pulmonologist & Clinic Owner \u2022 Prior: Hospital Chief",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal blazer, white shirt, dark trousers, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "My home alarm log proves I never left my house all night, Detective.",
+      "stonewallQuestions": [
+        "Why were you trying to keep police out of clinic records?"
+      ],
+      "openingLine": "This is a private medical facility, Detective. A natural sleep-apnea death does not warrant tearing apart our billing records.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_av_alibi",
+              "text": "I'm investigating a homicide, not your billing\u2014where were you between midnight and 7:00 AM?",
+              "next": "home_alarm",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_av_accuse_early",
+              "text": "You killed Rajeshwar to hide clinic insurance billing fraud.",
+              "next": "accuse_shut",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "home_alarm": {
+          "reply": "Fine\u2014keep my billing headaches separate. My home security alarm was armed from 10:30 PM until 7:15 AM without a single door break. If someone tampered with Suite 3, it had to be staff on both the night shift and the 6:00 AM shift\u2014and Rajeshwar complained to me yesterday that he saw Priya and Vikram moving controlled sedative vials.",
+          "clueId": "clue_s2c4_sedative_theft",
+          "options": []
+        },
+        "accuse_shut": {
+          "reply": "Outrageous! My home alarm proves I never left my house. Talk to my attorney.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "neha_k",
+      "name": "Dr. Neha Kulkarni",
+      "silhouette": "neha_k",
+      "dossier": {
+        "vitals": "46, Female \u2022 5'6\" \u2022 132 lbs",
+        "occupation": "Current: Visiting Respiratory Specialist \u2022 Prior: Sleep Pulmonologist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Burgundy cardigan, cream blouse, dark slacks, glasses"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I have clinic rounds to finish.",
+      "stonewallQuestions": [
+        "Can you read the CPAP SD-card graph again?"
+      ],
+      "openingLine": "I'm an independent visiting pulmonologist, Detective. Ask carefully about the CPAP telemetry\u2014I don't repeat myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_nk4_sdcard",
+              "text": "Read the CPAP SD-card back-pressure graph between 12:40 AM and 6:15 AM\u2014what does 'Zero Vent Flow' prove?",
+              "next": "sdcard_key",
+              "patienceCost": 0,
+              "topic": "sdcard"
+            },
+            {
+              "id": "q_nk4_apnea",
+              "text": "Could acute hypercapnia just be natural severe sleep apnea?",
+              "next": "apnea_vague",
+              "patienceCost": 0,
+              "topic": "apnea"
+            }
+          ]
+        },
+        "sdcard_key": {
+          "reply": "It proves murder by a two-stage swap! A CPAP mask relies on tiny micro-pores in the elbow connector to vent exhaled CO2. Plug those pores with clear silicone and the patient silently rebreathes their own CO2 into fatal hypercapnia with clean tox and zero marks. Because zero vent flow ran from 12:40 AM to 6:15 AM and then suddenly cleared, one person installed the plugged valve around 12:35 AM and a second person swapped the clean valve back at 6:12 AM!",
+          "clueId": "clue_s2c4_hypercapnia_proof",
+          "options": []
+        },
+        "apnea_vague": {
+          "reply": "On paper, yes\u2014unless you actually read the CPAP SD-card back-pressure log.",
+          "options": [
+            {
+              "id": "q_nk4_sdcard_2",
+              "text": "Read the CPAP SD-card back-pressure graph between 12:40 AM and 6:15 AM.",
+              "next": "sdcard_key",
+              "patienceCost": 0,
+              "topic": "sdcard"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "priya_nair",
+      "vikram_d"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up Priya and Vikram's joint theft of controlled clinic sedatives that Rajeshwar caught them moving"
+      },
+      {
+        "id": "m2",
+        "text": "Karan Sinha hiring Priya alone to inherit his uncle's steel empire"
+      },
+      {
+        "id": "m3",
+        "text": "Dr. Ashok Verma silencing Rajeshwar over the clinic's insurance billing fraud"
+      },
+      {
+        "id": "m4",
+        "text": "Revenge by Priya for a past medical malpractice lawsuit filed by Rajeshwar"
+      },
+      {
+        "id": "m5",
+        "text": "Vikram acting alone to cover up a defective CPAP machine he failed to calibrate"
+      },
+      {
+        "id": "m6",
+        "text": "Collecting a \u20b950 Lakh clinic negligence settlement"
+      },
+      {
+        "id": "m7",
+        "text": "Karan and Dr. Verma conspiring to fake a natural sleep-apnea death"
+      },
+      {
+        "id": "m8",
+        "text": "Silencing Rajeshwar over an illicit affair inside the clinic"
+      },
+      {
+        "id": "m9",
+        "text": "Sabotaging Serenity Clinic's reputation on behalf of a rival hospital"
+      },
+      {
+        "id": "m10",
+        "text": "Accidental death caused by Priya forgetting to remove a shipping cap"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Priya installed a silicone-plugged CPAP exhalation valve at 12:35 AM (causing fatal CO2 rebreathing) and Vikram swapped the clean valve back at 6:12 AM on the next shift"
+      },
+      {
+        "id": "p2",
+        "text": "Priya injected a paralytic into Rajeshwar's IV at 12:35 AM and altered the CPAP SD-card"
+      },
+      {
+        "id": "p3",
+        "text": "Dr. Verma remotely lowered the CPAP air pressure from his home laptop between 12:40 AM and 6:15 AM"
+      },
+      {
+        "id": "p4",
+        "text": "Vikram alone snuck in at 12:35 AM using Priya's keycard and swapped the valve back at 6:12 AM"
+      },
+      {
+        "id": "p5",
+        "text": "Karan laced Rajeshwar's melatonin bottle with a heavy respiratory depressant before his flight"
+      },
+      {
+        "id": "p6",
+        "text": "Priya suffocated Rajeshwar with a pillow at 12:35 AM and put the CPAP mask back on"
+      },
+      {
+        "id": "p7",
+        "text": "Vikram connected a carbon-dioxide canister to the CPAP humidifier tank at 6:12 AM"
+      },
+      {
+        "id": "p8",
+        "text": "Priya and Dr. Verma turned off Suite 3's oxygen concentrator from the nurses' station"
+      },
+      {
+        "id": "p9",
+        "text": "A manufacturing defect clogged the CPAP valve at 12:40 AM and cleared itself at 6:15 AM"
+      },
+      {
+        "id": "p10",
+        "text": "Vikram hacked the Suite 3 keycard log to frame Priya after blocking the vent at 6:12 AM"
+      }
+    ],
+    "solutionBreakdown": [
+      "TWO-SHIFT RELAY \u2014 Neither Priya Nair (clocked out at 2:00 AM) nor Vikram Deshpande (arrived at 6:00 AM) could have executed both swaps alone. Karan Sinha was on a midnight flight to Bengaluru and Dr. Verma was locked at home.",
+      "12:35\u201312:40 AM \u2014 Priya entered Suite 3 and swapped Rajeshwar's CPAP elbow connector for one plugged with clear medical silicone, inducing silent fatal hypercapnia (CO2 rebreathing).",
+      "6:12\u20136:15 AM \u2014 Vikram entered on the next shift, swapped the clean valve back on (clearing the SD-card back-pressure at 6:15 AM), and tossed the plugged valve into the biohazard bin."
+    ]
+  }
+}

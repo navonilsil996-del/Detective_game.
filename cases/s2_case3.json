@@ -1,0 +1,428 @@
+{
+  "id": "S2_CASE_03_RANSOM",
+  "season": 2,
+  "number": "S2-03",
+  "title": "The Empty Ransom",
+  "subtitle": "Deshmukh Residence & K&R Crisis Room \u2014 Non-Murder Extortion",
+  "difficulty": "Extreme",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Deshmukh Residence & K&R Crisis Room (10:00 AM)",
+    "victim": "Alleged Kidnap Victim: Kavya Deshmukh (36), CEO of Vayu Robotics (facing an insolvency audit next Monday).",
+    "discovery": "Vanished last night. At 8:15 AM, her board received a 40-second proof-of-life video showing her bound in a dark timber room, demanding \u20b915 Crore from Vayu Robotics's Kidnap & Ransom (K&R) insurance policy within 6 hours. Kidnappers claim she is held in a remote hill cabin at 1,800 meters elevation.",
+    "forensics": "Critical Anomaly: Kavya's smartwatch wasn't on her wrist in the video\u2014yet her cloud health-app auto-synced a passive barometric pressure reading at 8:15 AM: 1012 hPa.",
+    "atmosphere": "Security consultant Arjun Menon is urging the board to release \u20b915 Cr in untraceable bearer bonds immediately without involving federal police.",
+    "evidence": [
+      {
+        "id": "ev_s2c3_baro",
+        "title": "Cloud Health-App Barometric Sync (8:15 AM: 1012 hPa)",
+        "summary": "At 8:15 AM\u2014the exact minute the ransom video was recorded\u2014Kavya's pocketed smartwatch auto-synced an ambient barometric pressure reading of 1012 hPa.",
+        "clueId": "clue_s2c3_1012hpa"
+      },
+      {
+        "id": "ev_s2c3_audio",
+        "title": "Video Audio Spectrum (8:15 AM \u2014 Low-Freq Foghorn)",
+        "summary": "Beneath the masked ransom voice in the 8:15 AM video sits a faint 110 Hz double-blast low-frequency horn.",
+        "clueId": "clue_s2c3_foghorn"
+      },
+      {
+        "id": "ev_s2c3_insolvency",
+        "title": "Insolvency Audit Draft (Due Monday)",
+        "summary": "Vayu Robotics is \u20b918 Crore underwater; Kavya's personal assets are collateralized unless \u20b915 Crore in emergency liquidity hits before Monday.",
+        "clueId": "clue_s2c3_insolvency"
+      },
+      {
+        "id": "ev_s2c3_cams",
+        "title": "Disabled Villa Perimeter Cameras (11:30 PM)",
+        "summary": "Villa perimeter CCTV went offline at 11:30 PM via an authenticated Security Consultant admin token\u2014not an external hack.",
+        "clueId": "clue_s2c3_admin_token"
+      },
+      {
+        "id": "ev_s2c3_scarf",
+        "title": "Torn Red Scarf on Driveway",
+        "summary": "A torn red scarf found lying neatly beside the villa driveway gate.",
+        "clueId": "clue_s2c3_scarf"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "kavya",
+      "name": "Kavya Deshmukh (Video / Logs)",
+      "silhouette": "kavya",
+      "dossier": {
+        "vitals": "36, Female \u2022 5'6\" \u2022 126 lbs",
+        "occupation": "Current: CEO, Vayu Robotics \u2022 Prior: Robotics Founder",
+        "record": "Record: None \u2022 Official Debt: $0 Personal (Company \u20b918 Cr Insolvent)",
+        "attire": "Wearing (Video): Dark grey hoodie, black track pants, bare wrists"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "The 40-second proof-of-life clip loops silently on the crisis-room monitor.",
+      "stonewallQuestions": [
+        "Replay the 8:15 AM proof-of-life video."
+      ],
+      "openingLine": "[8:15 AM PROOF-OF-LIFE VIDEO]: 'Please, board\u2014just pay what they ask! They drove me up into the mountains all night, it's freezing up here in this cabin\u2014do whatever Arjun says!'",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_kd_inspect_video",
+              "text": "Inspect Kavya's wrists, posture, and the dark timber wall paneling in the 8:15 AM video.",
+              "next": "video_details",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "video_details": {
+          "reply": "[VIDEO AUDIT]: Her wrists are bare (no smartwatch), her breath shows zero cold-air condensation despite claiming it's freezing at 1,800 meters, and the ropes around her wrists sit loosely over her hoodie cuffs.",
+          "clueId": "clue_s2c3_no_frost",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "rohan_d",
+      "name": "Rohan Deshmukh",
+      "silhouette": "rohan_d",
+      "dossier": {
+        "vitals": "39, Male \u2022 5'10\" \u2022 175 lbs",
+        "occupation": "Current: Logistics Warehouse Owner \u2022 Prior: Freight Broker",
+        "record": "Record: 1 Prior (Tax Penalty) \u2022 Official Debt: $40,000",
+        "attire": "Wearing: Charcoal work jacket, black tee, dark jeans, sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Kavya and I haven't spoken in a year, Detective. Leave me out of her corporate drama.",
+      "stonewallQuestions": [
+        "Tell me again about your harbour warehouse."
+      ],
+      "openingLine": "Look, Kavya and I are estranged\u2014haven't spoken in over a year. I hope you find her, Detective, but I don't know anything about mountain kidnappers.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rd_warehouse",
+              "text": "Where is your logistics warehouse located, and what's inside the basement?",
+              "next": "warehouse_bland",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rd_accuse_early",
+              "text": "Are you hiding Kavya in your warehouse to collect the \u20b915 Crore ransom?",
+              "next": "accuse_scoff",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "warehouse_bland": {
+          "reply": "Down by the harbour ferry dock\u2014about 400 meters from the pier. Just old timber-lined storage rooms downstairs for dry crates. Nothing to see there.",
+          "clueId": "clue_s2c3_timber_basement",
+          "options": []
+        },
+        "accuse_scoff": {
+          "reply": "Why would I kidnap my own estranged sister? We haven't exchanged a word in twelve months.",
+          "options": [
+            {
+              "id": "q_rd_warehouse_2",
+              "text": "Just tell me where your warehouse is located.",
+              "next": "warehouse_bland",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_rohan_harbour",
+          "requiredClueIds": [
+            "clue_s2c3_1012hpa",
+            "clue_s2c3_ferry_match"
+          ],
+          "startNode": "fu_rh_start",
+          "nodes": {
+            "fu_rh_start": {
+              "options": [
+                {
+                  "id": "q_rd_fu_1",
+                  "text": "Kavya's pocketed smartwatch synced 1012 hPa (sea level) at 8:15 AM, and the video caught the 8:15 AM 110 Hz harbour ferry foghorn right beside your timber-lined basement. She's sitting downstairs right now, isn't she?",
+                  "next": "fu_rh_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_rh_ans1": {
+              "reply": "...I'm not opening my warehouse doors without a signed warrant, Detective. Get off my dock.",
+              "clueId": "clue_s2c3_rohan_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun Menon",
+      "silhouette": "arjun",
+      "dossier": {
+        "vitals": "44, Male \u2022 6'0\" \u2022 192 lbs",
+        "occupation": "Current: Corporate K&R Security Advisor \u2022 Prior: Army Officer",
+        "record": "Record: None \u2022 Official Debt: $12,000",
+        "attire": "Wearing: Black tactical jacket, grey polo, dark cargo pants, boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Every minute you waste questioning me risks Kavya's life in those mountains, Detective.",
+      "stonewallQuestions": [
+        "Why are you rushing the \u20b915 Cr payout?"
+      ],
+      "openingLine": "I've handled twelve K&R cases, Detective. The kidnappers hacked the villa cameras at 11:30 PM and took her up to the hill range\u2014we need the board to release the \u20b915 Cr bearer bonds immediately.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_am3_cams",
+              "text": "You said the kidnappers hacked the villa cameras at 11:30 PM. Walk me through that.",
+              "next": "hack_story",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_am3_payout",
+              "text": "Why are you insisting we pay \u20b915 Cr in bearer bonds without involving federal police?",
+              "next": "payout_push",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "hack_story": {
+          "reply": "Professional job\u2014someone spoofed the perimeter feed at 11:30 PM, grabbed her on the driveway where we found her torn red scarf, and headed straight for the mountains. Stop wasting time down by the harbour.",
+          "options": []
+        },
+        "payout_push": {
+          "reply": "Standard K&R protocol\u2014federal sirens spook mountain kidnappers. Let me deliver the bearer bonds and bring her home alive.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_arjun_token",
+          "requiredClueId": "clue_s2c3_admin_token",
+          "startNode": "fu_at_start",
+          "nodes": {
+            "fu_at_start": {
+              "options": [
+                {
+                  "id": "q_am3_fu_1",
+                  "text": "The villa cameras weren't hacked at 11:30 PM\u2014they were turned off with YOUR authenticated Security Consultant admin token. You're in on the K&R insurance fraud with Kavya and Rohan.",
+                  "next": "fu_at_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_at_ans1": {
+              "reply": "...My token must have been cloned! That's all I'm saying until corporate legal arrives.",
+              "clueId": "clue_s2c3_arjun_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "meera_i",
+      "name": "Meera Iyer",
+      "silhouette": "meera_i",
+      "dossier": {
+        "vitals": "42, Female \u2022 5'5\" \u2022 130 lbs",
+        "occupation": "Current: CFO, Vayu Robotics \u2022 Prior: Corporate Controller",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Navy blazer, white blouse, dark trousers, heels"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I delayed calling police for two hours to protect the stock price, not because I kidnapped Kavya!",
+      "stonewallQuestions": [
+        "Tell me again about Monday's audit."
+      ],
+      "openingLine": "Yes, Kavya and I fought yesterday at 5:00 PM over the insolvency draft, and yes, I delayed calling police for two hours. I was terrified the board would panic.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mi_audit",
+              "text": "What happens to Kavya personally if Monday's \u20b918 Crore insolvency audit goes through?",
+              "next": "audit_detail",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "audit_detail": {
+          "reply": "Total personal bankruptcy\u2014her house and equity are collateralized against the \u20b918 Cr shortfall. The ONLY thing that could inject \u20b915 Cr of instant, tax-free liquidity before Monday is Vayu Robotics's Kidnap & Ransom insurance policy.",
+          "clueId": "clue_s2c3_kr_motive",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "devika",
+      "name": "Devika Rao",
+      "silhouette": "devika",
+      "dossier": {
+        "vitals": "33, Female \u2022 5'4\" \u2022 120 lbs",
+        "occupation": "Current: Coastal Meteorological & Audio Analyst \u2022 Prior: Marine Tech",
+        "record": "Record: None \u2022 Official Debt: $8,000",
+        "attire": "Wearing: Olive rain jacket, grey sweater, dark jeans, sneakers"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I've got harbour buoys to log\u2014we're done.",
+      "stonewallQuestions": [
+        "Can you explain 1012 hPa again?"
+      ],
+      "openingLine": "I'm a coastal weather and acoustic analyst, Detective. Ask cleanly about the barometric and audio readings\u2014I don't repeat myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dr_telemetry",
+              "text": "Analyze the 8:15 AM 1012 hPa barometric sync and the faint 110 Hz double-blast in the video's background audio.",
+              "next": "telemetry_key",
+              "patienceCost": 0,
+              "topic": "telemetry"
+            },
+            {
+              "id": "q_dr_voice",
+              "text": "Can you identify the masked kidnapper's voice from the video?",
+              "next": "voice_fail",
+              "patienceCost": 0,
+              "topic": "voice"
+            }
+          ]
+        },
+        "telemetry_key": {
+          "reply": "She's nowhere near a mountain! At 1,800 meters elevation, barometric pressure reads around 815 hPa\u20141012 hPa is dead-on sea level! Even better, that faint 110 Hz double-blast at 8:15 AM is an exact acoustic match for the 8:15 AM coastal harbour ferry\u2014passing 400 meters from Rohan Deshmukh's logistics warehouse!",
+          "clueId": "clue_s2c3_ferry_match",
+          "options": []
+        },
+        "voice_fail": {
+          "reply": "It's pitch-shifted through a cheap modulator\u2014useless. Ask me about the barometric pressure and background audio spectrum instead.",
+          "options": [
+            {
+              "id": "q_dr_telemetry_2",
+              "text": "Analyze the 1012 hPa barometric sync and the 110 Hz background sound at 8:15 AM.",
+              "next": "telemetry_key",
+              "patienceCost": 0,
+              "topic": "telemetry"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "kavya",
+      "rohan_d",
+      "arjun"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Defrauding the company's \u20b915 Cr Kidnap & Ransom insurance policy before Monday's \u20b918 Cr insolvency audit"
+      },
+      {
+        "id": "m2",
+        "text": "Rohan Deshmukh kidnapping his sister out of resentment over a family inheritance"
+      },
+      {
+        "id": "m3",
+        "text": "Meera Iyer hiring kidnappers to stop Kavya from exposing Meera's accounting fraud"
+      },
+      {
+        "id": "m4",
+        "text": "Arjun Menon kidnapping Kavya alone to extort a \u20b915 Cr retirement payout"
+      },
+      {
+        "id": "m5",
+        "text": "Rival robotics firm abducting Kavya to steal Vayu Robotics's drone patents"
+      },
+      {
+        "id": "m6",
+        "text": "Kavya and Meera conspiring to fake a kidnapping and blame Rohan"
+      },
+      {
+        "id": "m7",
+        "text": "Rohan and Arjun kidnapping Kavya without her knowledge to split the ransom"
+      },
+      {
+        "id": "m8",
+        "text": "Extorting Kavya's personal fortune before she filed for bankruptcy"
+      },
+      {
+        "id": "m9",
+        "text": "Political blackmail over Vayu Robotics's defense contracts"
+      },
+      {
+        "id": "m10",
+        "text": "A genuine mountain-cartel kidnapping exploited by Arjun to skim fees"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Arjun disabled villa cameras at 11:30 PM with his admin token, Kavya hid voluntarily in Rohan's harbour warehouse, and Rohan filmed the 8:15 AM fake ransom video (exposed by 1012 hPa sync & ferry foghorn)"
+      },
+      {
+        "id": "p2",
+        "text": "Rohan abducted Kavya from the driveway at 11:30 PM and drove her to a 1,800m mountain cabin"
+      },
+      {
+        "id": "p3",
+        "text": "Meera hacked Arjun's admin token and hired masked mercenaries to hold Kavya at the harbour"
+      },
+      {
+        "id": "p4",
+        "text": "Arjun drugged Kavya at 11:30 PM and filmed an AI deepfake ransom video from his office"
+      },
+      {
+        "id": "p5",
+        "text": "Kavya acted completely alone using a tripod timer and a voice modulator in a rented hotel room"
+      },
+      {
+        "id": "p6",
+        "text": "Rohan and Arjun abducted Kavya genuinely, but spoofed her smartwatch to read 1012 hPa"
+      },
+      {
+        "id": "p7",
+        "text": "Meera and Rohan conspired to lock Kavya in the warehouse and demand bearer bonds from Arjun"
+      },
+      {
+        "id": "p8",
+        "text": "Kavya staged the video at 1,800m elevation and played a recorded foghorn to mislead police"
+      },
+      {
+        "id": "p9",
+        "text": "Arjun never disabled the cameras; a power outage at 11:30 PM let external kidnappers enter"
+      },
+      {
+        "id": "p10",
+        "text": "Kavya fled the country by ferry at 8:15 AM after pre-recording the ransom video yesterday"
+      }
+    ],
+    "solutionBreakdown": [
+      "3-PERSON CONSPIRACY \u2014 Kavya Deshmukh ('the victim'), her 'estranged' brother Rohan Deshmukh, and K&R security advisor Arjun Menon staged the entire abduction to defraud Vayu Robotics's \u20b915 Cr K&R insurance before Monday's \u20b918 Cr insolvency audit.",
+      "11:30 PM \u2014 Arjun disabled the villa cameras with his own admin token and planted the torn red scarf while Kavya drove voluntarily to Rohan's timber-lined harbour warehouse basement.",
+      "8:15 AM \u2014 Rohan filmed the fake mountain ransom video while Kavya's pocketed smartwatch synced 1012 hPa (sea level, not 815 hPa at 1,800m) and the mic caught the 110 Hz harbour ferry foghorn 400m away."
+    ]
+  }
+}

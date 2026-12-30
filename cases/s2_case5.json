@@ -1,0 +1,427 @@
+{
+  "id": "S2_CASE_05_LEDGER",
+  "season": 2,
+  "number": "S2-05",
+  "title": "The Quiet Ledger",
+  "subtitle": "BioVantage Labs Cold-Chain Vault \u2014 Corporate Sabotage",
+  "difficulty": "Extreme",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "BioVantage Labs Cold-Chain Vault (8:00 AM Discovery)",
+    "victim": "Sabotaged Asset: 4,000 vials of Phase-3 mRNA vaccine inside Ultra-Low Freezer #2 (worth \u20b980 Crore). Assay confirms the vials thawed above -20\u00b0C for ~45 minutes overnight.",
+    "discovery": "Freezer #2's digital temperature probe logged a flat, unbroken -70.0\u00b0C from 8:00 PM to 8:00 AM with ZERO power interruptions and ZERO temperature alarms\u2014leading management to blame Lead Scientist Dr. Aditi Rao for botching the chemical formulation.",
+    "forensics": "Vault Anomalies: The vault's floor-drain moisture sensor logged a brief condensation spike at 2:10 AM, and Freezer #2's compressor amp-draw spiked to 100% continuous load from 1:25 AM to 2:15 AM.",
+    "atmosphere": "No door-ajar alarm ever beeped at the night security desk.",
+    "evidence": [
+      {
+        "id": "ev_s2c5_amp",
+        "title": "100% Compressor Amp-Draw (1:25\u20132:15 AM) vs. Flat -70.0\u00b0C Probe",
+        "summary": "Freezer #2's compressor ran at 100% continuous maximum load from 1:25 AM to 2:15 AM even while its internal temperature probe reported a flat -70.0\u00b0C.",
+        "clueId": "clue_s2c5_amp_spike"
+      },
+      {
+        "id": "ev_s2c5_badge",
+        "title": "Vault Badge Log (1:20 AM) & QA Server Override (1:22 AM)",
+        "summary": "Cold-Chain Vault logged Rakesh Nair badging in at 1:20 AM (exited 2:10 AM). Two minutes later at 1:22 AM, Sonal Deshmukh's credentials logged into the adjacent QA Server Room alarm panel.",
+        "clueId": "clue_s2c5_dual_logs"
+      },
+      {
+        "id": "ev_s2c5_drain",
+        "title": "2:10 AM Floor-Drain Condensation Spike",
+        "summary": "Vault floor-drain moisture sensor recorded meltwater runoff at 2:10 AM\u2014consistent with heavy frost thawing when a -70\u00b0C door is propped open.",
+        "clueId": "clue_s2c5_drain"
+      },
+      {
+        "id": "ev_s2c5_notebook",
+        "title": "Dr. Aditi Rao's Late-Night Lab Notebook",
+        "summary": "Shows Dr. Aditi Rao adjusted a routine stabilizer buffer ratio at 6:00 PM before leaving.",
+        "clueId": "clue_s2c5_notebook"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "rakesh",
+      "name": "Rakesh Nair",
+      "silhouette": "rakesh",
+      "dossier": {
+        "vitals": "38, Male \u2022 5'10\" \u2022 176 lbs",
+        "occupation": "Current: Cold-Chain Logistics Lead \u2022 Prior: Warehouse Tech",
+        "record": "Record: None \u2022 Official Debt: $22,000",
+        "attire": "Wearing: Dark navy insulated lab coat, grey sweater, dark trousers, safety shoes"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "The freezer held -70\u00b0C all night, Detective. Blame the scientists, not logistics.",
+      "stonewallQuestions": [
+        "Why were you in the Cold-Chain Vault at 1:20 AM?"
+      ],
+      "openingLine": "I just move boxes and verify cold-chain manifests, Detective. Freezer #2 never left -70\u00b0C\u2014sounds like Dr. Rao botched her 6:00 PM batch.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rn5_vault",
+              "text": "The Vault Badge Log shows you entered at 1:20 AM and stayed until 2:10 AM. What were you doing for 50 minutes?",
+              "next": "vault_excuse",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rn5_accuse_early",
+              "text": "Did you prop Freezer #2 open for 45 minutes to ruin the \u20b980 Crore vaccine batch?",
+              "next": "accuse_shrug",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "vault_excuse": {
+          "reply": "Counting dry-ice shipping crates on the far rack. If I'd propped Freezer #2 open for 45 minutes, the door-ajar alarm would've screamed at Deepak's security desk and the temperature graph would've spiked!",
+          "options": []
+        },
+        "accuse_shrug": {
+          "reply": "Without tripping a single door-ajar alarm or moving the -70.0\u00b0C probe by a tenth of a degree? Good luck explaining that, Detective.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_rakesh_peltier",
+          "requiredClueIds": [
+            "clue_s2c5_peltier",
+            "clue_s2c5_dual_logs"
+          ],
+          "startNode": "fu_rp_start",
+          "nodes": {
+            "fu_rp_start": {
+              "options": [
+                {
+                  "id": "q_rn5_fu_1",
+                  "text": "Sonal Deshmukh silenced the door-ajar reed switch from the QA Server Room at 1:22 AM while you clipped the missing battery-powered Peltier cooling patch onto Freezer #2's probe\u2014holding the sensor tip at -70\u00b0C while the cabinet thawed and the compressor screamed at 100% amp-draw.",
+                  "next": "fu_rp_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_rp_ans1": {
+              "reply": "...Check my locker all you want\u2014you won't find any Peltier chip. I'm calling my lawyer.",
+              "clueId": "clue_s2c5_rakesh_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonal",
+      "name": "Sonal Deshmukh",
+      "silhouette": "sonal",
+      "dossier": {
+        "vitals": "35, Female \u2022 5'5\" \u2022 126 lbs",
+        "occupation": "Current: Senior External QA Auditor \u2022 Prior: Pharma Compliance",
+        "record": "Record: None \u2022 Official Debt: $15,000",
+        "attire": "Wearing: Charcoal blazer, black turtleneck, dark slacks, flat shoes"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "My QA report is clear, Detective: the freezer stayed at -70.0\u00b0C, so the formulation failed.",
+      "stonewallQuestions": [
+        "Why were you in the QA Server Room at 1:22 AM?"
+      ],
+      "openingLine": "As Senior QA Compliance Inspector, I've already reviewed the -70.0\u00b0C probe log. Dr. Aditi Rao's 6:00 PM stabilizer tweak clearly ruined the batch.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sd5_server",
+              "text": "Your credentials logged into the QA Server Room alarm panel at 1:22 AM\u2014two minutes after Rakesh Nair entered the Cold-Chain Vault. Why?",
+              "next": "server_excuse",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sd5_accuse_early",
+              "text": "A rival pharma firm bribed you and Rakesh to destroy BioVantage's Phase-3 vaccine batch.",
+              "next": "accuse_cold",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "server_excuse": {
+          "reply": "Routine overnight telemetry sync. I never stepped foot inside the Cold-Chain Vault, Detective\u2014and the probe never budged from -70.0\u00b0C.",
+          "options": []
+        },
+        "accuse_cold": {
+          "reply": "Defamation, Detective. Stick to the -70.0\u00b0C telemetry log instead of chasing conspiracy theories.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_sonal_bypass",
+          "requiredClueIds": [
+            "clue_s2c5_peltier",
+            "clue_s2c5_reed_silenced"
+          ],
+          "startNode": "fu_sb_start",
+          "nodes": {
+            "fu_sb_start": {
+              "options": [
+                {
+                  "id": "q_sd5_fu_1",
+                  "text": "At 1:22 AM you silenced Freezer #2's magnetic door-ajar reed switch from the QA Server Room so Rakesh could prop the door open for 45 minutes with a Peltier patch spoofing the probe. Both of you took a rival pharma payoff.",
+                  "next": "fu_sb_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_sb_ans1": {
+              "reply": "...I have no comment without my firm's legal counsel present.",
+              "clueId": "clue_s2c5_sonal_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aditi",
+      "name": "Dr. Aditi Rao",
+      "silhouette": "aditi",
+      "dossier": {
+        "vitals": "41, Female \u2022 5'4\" \u2022 120 lbs",
+        "occupation": "Current: Principal Investigator \u2022 Prior: mRNA Formulation Lead",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: White lab coat over dark kurta, trousers, sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Please check the gate CCTV\u2014I left at 7:30 PM!",
+      "stonewallQuestions": [
+        "Tell me again about your 6:00 PM buffer tweak."
+      ],
+      "openingLine": "Sonal is trying to pin an \u20b980 Crore sabotage on my 6:00 PM stabilizer note, Detective! My formulation was flawless\u2014something thawed those vials overnight!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ar5_note",
+              "text": "Calm down\u2014walk me through your 6:00 PM lab note and when you left the facility.",
+              "next": "aditi_clear",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "aditi_clear": {
+          "reply": "I adjusted a routine, harmless stabilizer ratio at 6:00 PM, sealed the 4,000 vials inside Freezer #2, and walked out the front gate at 7:30 PM sharp\u2014Deepak and the gate CCTV saw me leave. That batch degraded from a 45-minute thermal thaw above -20\u00b0C, NOT chemistry!",
+          "clueId": "clue_s2c5_aditi_clear",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "sameer",
+      "name": "Sameer Kulkarni",
+      "silhouette": "sameer",
+      "dossier": {
+        "vitals": "47, Male \u2022 5'11\" \u2022 180 lbs",
+        "occupation": "Current: Chief Facilities Engineer \u2022 Prior: Electrical Engineer",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Grey utility shirt, dark trousers, tool belt, safety boots"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I've got compressor diagnostics to run.",
+      "stonewallQuestions": [
+        "Explain the Peltier chip again."
+      ],
+      "openingLine": "I run the facility power bus and electronics shop, Detective. Ask sharp engineering questions\u2014I don't repeat myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sk5_amp",
+              "text": "Why did Freezer #2's compressor draw 100% continuous amps from 1:25 AM to 2:15 AM while its internal probe reported a flat -70.0\u00b0C?",
+              "next": "peltier_key",
+              "patienceCost": 0,
+              "topic": "amp"
+            },
+            {
+              "id": "q_sk5_broke",
+              "text": "Did Freezer #2 suffer a mechanical breakdown overnight?",
+              "next": "not_broken",
+              "patienceCost": 0,
+              "topic": "broke"
+            }
+          ]
+        },
+        "peltier_key": {
+          "reply": "Physics doesn't lie, Detective! A compressor ONLY screams at 100% continuous amp-draw if warm room air is pouring through a propped-open door! The only way the internal temperature probe still logged a flat -70.0\u00b0C is local sensor spoofing\u2014and sure enough, a battery-powered thermoelectric Peltier cooling patch went missing from my electronics bench yesterday! Clip that tiny patch onto the probe tip and the sensor thinks it's -70\u00b0C while the whole cabinet thaws!",
+          "clueId": "clue_s2c5_peltier",
+          "options": []
+        },
+        "not_broken": {
+          "reply": "No\u2014mechanically it's fine, and its digital probe held -70\u00b0C. If you want the real anomaly, ask me about the 1:25\u20132:15 AM compressor amp-draw.",
+          "options": [
+            {
+              "id": "q_sk5_amp_2",
+              "text": "Explain the 100% compressor amp-draw from 1:25 AM to 2:15 AM versus the flat -70.0\u00b0C probe.",
+              "next": "peltier_key",
+              "patienceCost": 0,
+              "topic": "amp"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "deepak",
+      "name": "Deepak Joshi",
+      "silhouette": "deepak",
+      "dossier": {
+        "vitals": "50, Male \u2022 5'9\" \u2022 170 lbs",
+        "occupation": "Current: Facility Night Guard \u2022 Prior: Security Supervisor",
+        "record": "Record: None \u2022 Official Debt: $5,000",
+        "attire": "Wearing: Dark blue security uniform, black belt, boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "No alarm ever beeped at my desk, Detective.",
+      "stonewallQuestions": [
+        "Did the door-ajar alarm ping your desk?"
+      ],
+      "openingLine": "I worked the front desk all night, Detective. Dr. Aditi Rao signed out at 7:30 PM on camera. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dj5_reed",
+              "text": "Did Freezer #2's door-ajar magnetic reed switch ever ping your security desk between 1:20 AM and 2:15 AM?",
+              "next": "reed_bypass",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_dj5_ignore",
+              "text": "Did you fall asleep and ignore the freezer door-ajar alarm?",
+              "next": "defensive_dj",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "reed_bypass": {
+          "reply": "Not a single beep\u2014because the door-ajar reed switch was put into 'Maintenance Mute' remotely from the QA Server Room panel at 1:22 AM! Only QA Compliance has override access to that panel.",
+          "clueId": "clue_s2c5_reed_silenced",
+          "options": []
+        },
+        "defensive_dj": {
+          "reply": "I never slept on duty! Check the console\u2014somebody muted the door-ajar switch remotely from the QA Server Room at 1:22 AM!",
+          "clueId": "clue_s2c5_reed_silenced",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "rakesh",
+      "sonal"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Bribed by a rival pharmaceutical firm to destroy the \u20b980 Cr vaccine batch and frame Dr. Aditi Rao"
+      },
+      {
+        "id": "m2",
+        "text": "Dr. Aditi Rao sabotaging her own trial to hide a failed 6:00 PM chemical formulation"
+      },
+      {
+        "id": "m3",
+        "text": "Rakesh Nair acting alone out of resentment over being denied a night-shift bonus"
+      },
+      {
+        "id": "m4",
+        "text": "Sonal Deshmukh covering up an earlier QA inspection error she missed"
+      },
+      {
+        "id": "m5",
+        "text": "BioVantage Labs staging an insurance fraud claim on an expired batch"
+      },
+      {
+        "id": "m6",
+        "text": "Sameer Kulkarni sabotaging the freezer to force a lucrative equipment-upgrade contract"
+      },
+      {
+        "id": "m7",
+        "text": "Deepak Joshi accepting a bribe to cut main vault power at 1:25 AM"
+      },
+      {
+        "id": "m8",
+        "text": "Revenge by Rakesh against Dr. Aditi for a formal workplace reprimand"
+      },
+      {
+        "id": "m9",
+        "text": "Stealing the real vaccine vials and replacing them with saline"
+      },
+      {
+        "id": "m10",
+        "text": "Accidental thaw caused by a faulty door seal during a routine 1:20 AM check"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Sonal bypassed the door-ajar reed switch from the QA Server Room (1:22 AM) while Rakesh clipped a battery-powered Peltier cooling patch onto the sensor probe and propped the freezer door open for 45 minutes"
+      },
+      {
+        "id": "p2",
+        "text": "Rakesh cut main power to Freezer #2 at 1:20 AM and edited the -70\u00b0C CSV log afterward"
+      },
+      {
+        "id": "p3",
+        "text": "Dr. Aditi Rao altered the stabilizer at 6:00 PM so the vials degraded even at -70\u00b0C"
+      },
+      {
+        "id": "p4",
+        "text": "Sonal hacked the freezer's firmware remotely to thaw the cabinet while displaying -70\u00b0C"
+      },
+      {
+        "id": "p5",
+        "text": "Rakesh alone propped the door open and taped a magnet over the door-ajar switch"
+      },
+      {
+        "id": "p6",
+        "text": "Sameer Kulkarni diverted compressor coolant at 1:25 AM to ruin the batch"
+      },
+      {
+        "id": "p7",
+        "text": "Rakesh swapped the vials into a warm room for 45 minutes without opening Freezer #2's probe"
+      },
+      {
+        "id": "p8",
+        "text": "Sonal and Deepak unplugged the freezer at 1:20 AM and blamed a grid brownout"
+      },
+      {
+        "id": "p9",
+        "text": "Rakesh injected warm saline into the vials at 1:20 AM to mimic thermal degradation"
+      },
+      {
+        "id": "p10",
+        "text": "A faulty thermistor naturally read -70\u00b0C while the compressor overheated at 1:25 AM"
+      }
+    ],
+    "solutionBreakdown": [
+      "DUAL-LOCATION SABOTAGE \u2014 Dr. Aditi Rao left on gate CCTV at 7:30 PM. Pulling off a zero-alarm thaw required both Rakesh Nair (Vault) and Sonal Deshmukh (QA Server Room).",
+      "1:20\u20131:22 AM \u2014 Rakesh badged into the Cold-Chain Vault with the missing battery-powered Peltier cooling patch while Sonal silenced Freezer #2's magnetic door-ajar reed switch from the QA Server Room.",
+      "1:25\u20132:15 AM \u2014 Rakesh clipped the Peltier patch onto the internal probe (holding it at a flat -70.0\u00b0C) and propped the door open for 45 minutes\u2014betrayed by the 100% compressor amp-draw and the 2:10 AM floor-drain condensation spike."
+    ]
+  }
+}

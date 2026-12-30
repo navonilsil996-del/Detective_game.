@@ -1,0 +1,506 @@
+{
+  "id": "CASE_09_GREY_MARGIN",
+  "number": "09",
+  "title": "The Grey Margin",
+  "subtitle": "Sen Residence Garage \u2014 Zero-Pattern Serial Psychopath",
+  "difficulty": "Extreme",
+  "briefing": {
+    "location": "Sen Residence Garage (11:10 PM Discovery)",
+    "victim": "Vikram Sen (47), municipal land surveyor.",
+    "discovery": "Found dead at 11:10 PM inside his closed home garage from acute carbon monoxide poisoning. Forensic TOD: 9:30 PM \u2013 10:45 PM.",
+    "forensics": "Lethal carboxyhemoglobin saturation; zero external trauma. Toxicology also flags unprescribed lorazepam (sedative) in his bloodstream.",
+    "atmosphere": "Vikram's 2024 hybrid car was found idling continuously with the hood unlatched and the driver's seatbelt buckled behind his back. Motorized garage door logged: '10:05 PM \u2014 Open / Close Cycle.' All male figures wore dark charcoal/black jackets.",
+    "evidence": [
+      {
+        "id": "ev9_smartwatch",
+        "title": "Smartwatch Step Log (0 Steps After 9:40 PM) vs. 10:05 PM Door",
+        "summary": "Vikram's smartwatch logged 0 steps after 9:40 PM (sedated), yet the motorized garage door opened and closed 25 minutes later at 10:05 PM\u2014proving a second person exited.",
+        "clueId": "clue_940_vs_1005"
+      },
+      {
+        "id": "ev9_hybrid_idle",
+        "title": "2024 Hybrid Service-Idle Override (Hood Popped + Belt Buckled)",
+        "summary": "2024 hybrids auto-shutoff after 20 minutes in Park unless placed in mechanic's service-idle mode (hood unlatched + seatbelt buckled). Vikram hated cars and had no idea this existed.",
+        "clueId": "clue_hybrid_override"
+      },
+      {
+        "id": "ev9_lorazepam",
+        "title": "Unprescribed Lorazepam in Bloodstream",
+        "summary": "Toxicology confirmed unprescribed lorazepam (sedative) in Vikram's blood, proving he was sedated in his living room before being moved into the idling garage.",
+        "clueId": "clue_lorazepam"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "siddharth",
+      "name": "Siddharth Roy",
+      "silhouette": "siddharth",
+      "dossier": {
+        "vitals": "26, Male \u2022 5'8\" \u2022 148 lbs",
+        "occupation": "Current: Independent Property & Casualty Adjuster \u2022 Prior: Actuarial Intern",
+        "record": "Record: None \u2022 Official Debt: $11,000 (Student Loan)",
+        "attire": "Wearing: Dark charcoal rain jacket, grey cotton shirt, dark chinos, black sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've filed my inspection report with the insurer, Detective. Nothing else I can add.",
+      "stonewallQuestions": [
+        "Walk me through your roof inspection again.",
+        "Are you sure you left before ten?",
+        "Did you know Vikram Sen personally?"
+      ],
+      "openingLine": "I'm just an independent property claims adjuster, Detective\u2014I inspected Mr. Sen's roof for hail damage earlier tonight. Terrible news.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sr_visit",
+              "text": "Walk me through your inspection visit at Vikram Sen's house tonight.",
+              "next": "visit_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sr_accuse_early",
+              "text": "Did you slip lorazepam into Vikram's water and stage a hybrid CO suicide?",
+              "next": "accuse_bored",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_sr_work",
+              "text": "What kind of properties do you inspect across the district?",
+              "next": "work_bland",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "visit_fuzzy": {
+          "reply": "Standard hail-damage claim. I got there sometime after nine, took photos of the eaves and living-room ceiling, wrapped up the roof check well before ten, and drove home. Mr. Sen seemed a little tired, nothing unusual.",
+          "options": [
+            {
+              "id": "q_sr_work_2",
+              "text": "What other commercial or residential properties have you inspected recently?",
+              "next": "work_bland",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "work_bland": {
+          "reply": "Bit of everything\u2014homeowners' roofs, restaurant kitchen liability checks, apartment HOA stairwell audits. Pretty boring paperwork, Detective.",
+          "clueId": "clue_siddharth_scope",
+          "options": []
+        },
+        "accuse_bored": {
+          "reply": "Why would I murder a random homeowner on my Tuesday route? I don't even know Mr. Sen, Detective.",
+          "options": [
+            {
+              "id": "q_sr_visit_2",
+              "text": "Just walk me through your inspection visit tonight.",
+              "next": "visit_fuzzy",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_siddharth_seminar",
+          "requiredClueIds": [
+            "clue_fake_seminar",
+            "clue_same_adjuster"
+          ],
+          "startNode": "fu_ss_start",
+          "nodes": {
+            "fu_ss_start": {
+              "options": [
+                {
+                  "id": "q_sr_fu_1",
+                  "text": "Five weeks ago you inspected Meera Deshmukh's bistro before her peanut-oil anaphylaxis. Two weeks ago you inspected Karanjit Gill's HOA stairs before his handrail snapped. A month ago you visited Nikhil Verma under a fake 'insurance fraud seminar' pretext to learn 2024 hybrid service-idle overrides. Three unpatterned 'accidents'\u2014all on your inspection route.",
+                  "next": "fu_ss_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_ss_ans1": {
+              "reply": "...That's a very creative statistical correlation, Detective. Three unrelated accidents in a busy district and an actuarial hobbyist asking a mechanic about hybrid cars. Good luck proving intent\u2014I'm calling my lawyer.",
+              "clueId": "clue_siddharth_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nikhil",
+      "name": "Nikhil Verma",
+      "silhouette": "nikhil",
+      "dossier": {
+        "vitals": "38, Male \u2022 5'10\" \u2022 178 lbs",
+        "occupation": "Current: Auto Garage Owner & Hybrid Specialist \u2022 Prior: Master Tech",
+        "record": "Record: 1 Prior Arrest (Bar Brawl, Age 23) \u2022 Official Debt: $30,000",
+        "attire": "Wearing: Black zip-up mechanic jacket, dark grey tee, dark work trousers, black boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Get out of my garage, Detective. I'm done talking without a lawyer.",
+      "stonewallQuestions": [
+        "Where were you between 9:30 and 10:30 PM?",
+        "Tell me again about hybrid service-idle mode.",
+        "Were you hospitalized two weeks ago?"
+      ],
+      "openingLine": "Yeah, Vikram's \u20b945 Lakh lawsuit bankrupted my shop, and yeah, I'm a hybrid specialist. Say what you came to say.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_nv_neutral_tech",
+              "text": "Technical question\u2014how could someone who isn't a mechanic learn the 2024 hybrid service-idle override (hood popped + belt buckled)?",
+              "next": "seminar_memory",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_nv_accuse_early",
+              "text": "You know hybrid service-idle mode, you have a \u20b945L grudge, and no alibi from 9:30 to 10:30 PM. You killed him.",
+              "next": "accuse_hostile",
+              "patienceCost": 3
+            },
+            {
+              "id": "q_nv_2weeks",
+              "text": "Where were you two weeks ago?",
+              "next": "hospital_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "seminar_memory": {
+          "reply": "Honestly? Nobody outside a shop knows that trick\u2014unless someone teaches them. Come to think of it, about a month ago a polite young independent insurance adjuster stopped by my bay claiming he was prepping an 'insurance fraud seminar' and grilled me for twenty minutes on how 2024 hybrid service-idle overrides work!",
+          "clueId": "clue_fake_seminar",
+          "options": [
+            {
+              "id": "q_nv_2weeks_2",
+              "text": "And for the record, where were you two weeks ago?",
+              "next": "hospital_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "hospital_alibi": {
+          "reply": "Two weeks ago? Flat on my back in City General Hospital recovering from an emergency appendectomy\u2014I have the discharge papers right in my office. Tonight I was home alone watching TV, no witnesses, I know how bad that looks.",
+          "clueId": "clue_nikhil_hospital",
+          "options": [
+            {
+              "id": "q_nv_neutral_2",
+              "text": "How could a non-mechanic learn the 2024 hybrid service-idle override?",
+              "next": "seminar_memory",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "accuse_hostile": {
+          "reply": "Of course\u2014blame the guy with grease on his hands and a 15-year-old bar fight! I didn't kill Vikram Sen, and we're done talking.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "devraj",
+      "name": "Devraj Kulkarni",
+      "silhouette": "devraj",
+      "dossier": {
+        "vitals": "49, Male \u2022 5'11\" \u2022 192 lbs",
+        "occupation": "Current: Real Estate Broker \u2022 Prior: Loan Officer",
+        "record": "Record: None \u2022 Official Debt: $85,000 (Mortgage)",
+        "attire": "Wearing: Dark charcoal trench jacket, navy shirt, dark trousers, black leather shoes"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Speak to my lawyer, Detective. I'm not saying another word.",
+      "stonewallQuestions": [
+        "Where were you at 10:00 PM?",
+        "Tell me again about your Pune trip.",
+        "Did you forge Vikram's land deed?"
+      ],
+      "openingLine": "This is a shock to the whole family, Detective. Vikram was my brother-in-law\u2014ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dk_1000",
+              "text": "Where were you around 10:00 PM tonight?",
+              "next": "forger_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_dk_5weeks",
+              "text": "Where were you five weeks ago?",
+              "next": "pune_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "forger_lie": {
+          "reply": "At home going through brokerage listings. I didn't go near Vikram's house tonight.",
+          "options": [
+            {
+              "id": "q_dk_press",
+              "text": "Drop the act, Devraj\u2014Vikram found out yesterday you forged his signature on a \u20b91.8 Cr land deed. You were outside his house at 10:00 PM.",
+              "next": "forger_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_dk_5weeks_2",
+              "text": "Where were you five weeks ago?",
+              "next": "pune_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "forger_crack": {
+          "reply": "...Alright, yes! I forged his signature on the \u20b91.8 Cr deed and he caught me yesterday. At 10:00 PM I drove over to slip a full retraction letter under his front door\u2014I saw the garage light glowing, panicked, and drove straight away. I never went inside!",
+          "clueId": "clue_devraj_1000",
+          "options": [
+            {
+              "id": "q_dk_5weeks_3",
+              "text": "And five weeks ago\u2014where were you?",
+              "next": "pune_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "pune_alibi": {
+          "reply": "Five weeks ago I was on a documented business flight to Pune for a four-day real estate expo\u2014boarding passes and hotel receipts on my phone. Why on earth are you asking about five weeks ago?",
+          "clueId": "clue_devraj_pune",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "kavita",
+      "name": "Dr. Kavita Rao",
+      "silhouette": "kavita",
+      "dossier": {
+        "vitals": "54, Female \u2022 5'5\" \u2022 130 lbs",
+        "occupation": "Current: Deputy Medical Examiner \u2022 Prior: District Pathologist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark olive blazer, cream blouse, grey trousers, silver-rimmed glasses"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I have three autopsies waiting\u2014we're done.",
+      "stonewallQuestions": [
+        "Can we review the two archive files again?",
+        "Tell me again about the lorazepam."
+      ],
+      "openingLine": "The unprescribed lorazepam in Vikram Sen's blood rules out a clean suicide, Detective. Ask carefully\u2014I dislike repeating myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_kr_archives",
+              "text": "Have there been any other recent 'zero-foul-play freak accidents' in this district over the past two months?",
+              "next": "archives_key",
+              "patienceCost": 0,
+              "topic": "archives"
+            },
+            {
+              "id": "q_kr_co",
+              "text": "Walk me through Vikram Sen's carbon monoxide and lorazepam levels.",
+              "next": "co_detail",
+              "patienceCost": 0,
+              "topic": "co"
+            }
+          ]
+        },
+        "archives_key": {
+          "reply": "Actually, two odd ones crossed my desk recently, completely unrelated on paper: (1) Archive File A (5 weeks ago): school principal Meera Deshmukh (53) died of peanut-oil anaphylaxis at a strictly peanut-free bistro\u2014ruled cross-contamination. (2) Archive File B (2 weeks ago): civil draftsman Karanjit Gill (39) fell down wet marble apartment stairs when a top handrail bolt snapped\u2014ruled structural accident.",
+          "clueId": "clue_coroner_archives",
+          "options": [
+            {
+              "id": "q_kr_co_2",
+              "text": "And Vikram's lorazepam levels tonight?",
+              "next": "co_detail",
+              "patienceCost": 0,
+              "topic": "co"
+            }
+          ]
+        },
+        "co_detail": {
+          "reply": "Heavy lorazepam dose ingested around 9:20 PM\u2014enough to knock him completely out by 9:40 PM\u2014followed by sustained carbon monoxide inhalation in the closed garage.",
+          "options": [
+            {
+              "id": "q_kr_archives_2",
+              "text": "Have there been any other recent 'zero-foul-play freak accidents' in the district?",
+              "next": "archives_key",
+              "patienceCost": 0,
+              "topic": "archives"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "rina",
+      "name": "Rina Sen",
+      "silhouette": "rina",
+      "dossier": {
+        "vitals": "43, Female \u2022 5'4\" \u2022 124 lbs",
+        "occupation": "Current: School Administrator \u2022 Prior: Teacher",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Maroon shawl over black kurta, dark leggings, flat sandals"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've told you everything I know, Detective. Please find who did this to my brother.",
+      "stonewallQuestions": [
+        "Who visited Vikram earlier tonight?",
+        "Did Vikram know how to use his hybrid car?"
+      ],
+      "openingLine": "I found Vikram in the garage at 11:10 PM, Detective. He would NEVER take his own life\u2014and he hated cars, he barely knew how to open the hood!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rs_visitors",
+              "text": "Did anyone visit Vikram's house earlier this evening?",
+              "next": "adjuster_link",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rs_watch",
+              "text": "Did Vikram wear his smartwatch all evening?",
+              "next": "watch_habit",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "adjuster_link": {
+          "reply": "Yes\u2014a polite young independent insurance adjuster, Siddharth Roy, came by around 9:20 PM to check Vikram's roof for hail damage. Strange coincidence, too: my friend's sister runs the bistro where Meera Deshmukh died five weeks ago, and Karanjit Gill's apartment HOA used the exact same independent claims adjuster right before their accidents!",
+          "clueId": "clue_same_adjuster",
+          "options": [
+            {
+              "id": "q_rs_watch_2",
+              "text": "And Vikram's smartwatch\u2014he wore it religiously?",
+              "next": "watch_habit",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "watch_habit": {
+          "reply": "Never took it off\u2014not even to sleep. If his watch shows 0 steps after 9:40 PM, he was already unconscious at 9:40, and somebody else opened that garage door at 10:05.",
+          "options": [
+            {
+              "id": "q_rs_visitors_2",
+              "text": "Who visited Vikram's house earlier tonight?",
+              "next": "adjuster_link",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "siddharth",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Psychopathic thrill of engineering three completely unpatterned 'statistical accidents'"
+      },
+      {
+        "id": "m2",
+        "text": "Covering up a \u20b91.8 Cr forged land-transfer deed discovered by Vikram"
+      },
+      {
+        "id": "m3",
+        "text": "Revenge for Vikram's \u20b945 Lakh lawsuit that bankrupted Nikhil's auto garage"
+      },
+      {
+        "id": "m4",
+        "text": "Collecting a fraudulent life-insurance payout on Vikram's estate"
+      },
+      {
+        "id": "m5",
+        "text": "Silencing Vikram over a municipal zoning bribery scheme"
+      },
+      {
+        "id": "m6",
+        "text": "Blackmail over a hit-and-run accident Vikram witnessed last year"
+      },
+      {
+        "id": "m7",
+        "text": "Stealing confidential municipal land-survey maps to sell to developers"
+      },
+      {
+        "id": "m8",
+        "text": "Revenge for a bitter family inheritance dispute over the Sen residence"
+      },
+      {
+        "id": "m9",
+        "text": "Covering up a botched home burglary that turned violent at 10:00 PM"
+      },
+      {
+        "id": "m10",
+        "text": "Contract killing paid by a real estate cartel targeting land surveyors"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Sedated Vikram with lorazepam at 9:20 PM, engaged 2024 hybrid service-idle mode (learned from Nikhil), and exited at 10:05 PM\u2014after engineering 2 unpatterned accidents via inspection access"
+      },
+      {
+        "id": "p2",
+        "text": "Nikhil entered at 9:45 PM, engaged hybrid service-idle mode, and locked the garage door remotely at 10:05 PM"
+      },
+      {
+        "id": "p3",
+        "text": "Devraj confronted Vikram at 10:00 PM, knocked him unconscious, and taped an exhaust hose to the window"
+      },
+      {
+        "id": "p4",
+        "text": "Tampered with Vikram's hybrid exhaust pipe at Nikhil's shop and triggered the remote starter at 10:05 PM"
+      },
+      {
+        "id": "p5",
+        "text": "Bribed the municipal coroner to falsify the lorazepam report and staged a garage suicide at 9:40 PM"
+      },
+      {
+        "id": "p6",
+        "text": "Pumped bottled carbon monoxide through the garage vent at 10:05 PM without entering the house"
+      },
+      {
+        "id": "p7",
+        "text": "Replaced Vikram's blood-pressure pills with lorazepam and jammed the garage door sensor at 9:40 PM"
+      },
+      {
+        "id": "p8",
+        "text": "Strangled Vikram at 9:40 PM and started the hybrid car at 10:05 PM to mask the cause of death"
+      },
+      {
+        "id": "p9",
+        "text": "Hacked Vikram's smartwatch to freeze steps at 9:40 PM while staging a CO leak at 10:30 PM"
+      },
+      {
+        "id": "p10",
+        "text": "Used the exact same sedative + CO method across all three district victims to mimic a serial pattern"
+      }
+    ],
+    "solutionBreakdown": [
+      "5 WEEKS AGO \u2014 Siddharth Roy inspected Meera Deshmukh's peanut-free bistro for kitchen liability and wiped trace peanut oil onto her water glass rim (anaphylaxis). Devraj Kulkarni was documented on a flight to Pune.",
+      "1 MONTH AGO \u2014 Siddharth visited Nikhil Verma's garage under a fake 'insurance fraud seminar' pretext and learned how 2024 hybrid service-idle overrides work (hood popped + seatbelt buckled).",
+      "2 WEEKS AGO \u2014 Siddharth inspected Karanjit Gill's apartment HOA stairs, loosened the top handrail bolt, and sprayed clear silicone on the marble step (stairwell fall). Nikhil Verma was hospitalized for an appendectomy.",
+      "TONIGHT 9:20\u201310:05 PM \u2014 Siddharth arrived at Vikram's house for a hail-damage roof check, slipped lorazepam into Vikram's water (0 smartwatch steps after 9:40 PM), moved him into the garage, engaged 2024 hybrid service-idle mode, and exited via the motorized garage door at 10:05 PM."
+    ]
+  }
+}

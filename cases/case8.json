@@ -1,0 +1,626 @@
+{
+  "id": "CASE_08_COLD_BENCH",
+  "number": "08",
+  "title": "The Cold Bench",
+  "subtitle": "Riverside Promenade & Riverside Club \u2014 Retirement Dinner",
+  "difficulty": "Extreme",
+  "briefing": {
+    "location": "Riverside Promenade (200m from Riverside Club)",
+    "victim": "Ret. Inspector Harish Menon (56), veteran homicide investigator whose upcoming tell-all memoir threatens multiple powerful figures.",
+    "discovery": "Found dead at 8:40 PM slumped on a stone bench overlooking the river during his retirement dinner.",
+    "forensics": "Initial visual check suggested sudden cardiac arrest. Detailed exam revealed a 1 mm needle puncture behind the left ear with rapidly metabolized succinylcholine (paralytic) and trace lens-cleaner isopropyl + black nitrile fiber. Forensic TOD: 7:50 PM \u2013 8:25 PM.",
+    "atmosphere": "Promenade Gate CCTV shows four people walked past the bench between 7:55 PM and 8:15 PM. All male suspects/executors wore dark charcoal/black jackets and dark trousers.",
+    "evidence": [
+      {
+        "id": "ev8_pinhole",
+        "title": "1 mm Pinhole Behind Left Ear + Isopropyl Trace",
+        "summary": "Succinylcholine breaks down fast into natural compounds; only the 1 mm pinhole behind Harish's left ear and microscopic lens-cleaner isopropyl + black nitrile fiber prove a close-range blind injection.",
+        "clueId": "clue_pinhole_iso"
+      },
+      {
+        "id": "ev8_coat_check",
+        "title": "Coat-Check Envelope ('A. Bose' \u2014 7:15 PM)",
+        "summary": "A sealed manila envelope containing Station Locker #19 key (second half of a blind cash contract) was left at the Riverside Club Coat Check at 7:15 PM under alias 'A. Bose' for post-dinner pickup.",
+        "clueId": "clue_coat_check_abose"
+      },
+      {
+        "id": "ev8_112_call",
+        "title": "Anonymous 112 Abort Call (8:08 PM)",
+        "summary": "An anonymous emergency call to 112 was placed from the promenade cell sector at 8:08 PM and hung up after 3 seconds.",
+        "clueId": "clue_112_808"
+      },
+      {
+        "id": "ev8_promenade_cctv",
+        "title": "Promenade Gate CCTV (7:55 PM \u2013 8:15 PM)",
+        "summary": "Harish walked out to the riverside bench at 7:55 PM to feed stray dogs. Three other figures walked past the gate between 8:00 PM and 8:15 PM.",
+        "clueId": "clue_promenade_cctv"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "pratap",
+      "name": "Pratap Sengupta",
+      "silhouette": "pratap",
+      "dossier": {
+        "vitals": "61, Male \u2022 5'10\" \u2022 186 lbs",
+        "occupation": "Current: Chairman, Sengupta Maritime \u2022 Prior: Fleet Director",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal bespoke blazer, black collared shirt, dark tailored trousers, leather loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've paid my respects to Harish and answered your questions, Detective. Speak to my corporate counsel.",
+      "stonewallQuestions": [
+        "Walk me through your evening in the Ballroom again.",
+        "Are you certain you never stepped outside?",
+        "Let's revisit Harish's upcoming memoir."
+      ],
+      "openingLine": "A tragic evening, Detective. Harish and I had our history, certainly, but I came tonight to bury the hatchet and deliver a tribute speech. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ps_evening",
+              "text": "Walk me through your evening at the Riverside Club.",
+              "next": "ballroom_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ps_memoir",
+              "text": "Harish jailed your son six years ago, and his memoir is about to publish. Were you concerned?",
+              "next": "memoir_smooth",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_ps_syndicate_early",
+              "text": "Was Harish's memoir about to name you as the true head of a maritime smuggling syndicate?",
+              "next": "syndicate_cold",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_ps_112",
+              "text": "Do you know anything about an anonymous 112 call from the promenade around 8:08 PM?",
+              "next": "call_dismiss",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "ballroom_alibi": {
+          "reply": "I arrived well before dinner, stayed in the Ballroom and on the South Balcony overlooking the river the entire time, and delivered a warm tribute to Harish on stage. Half the club\u2014waiters, patrons, and the club manager\u2014had eyes on me from before eight straight until security found him.",
+          "options": [
+            {
+              "id": "q_ps_memoir_2",
+              "text": "No hard feelings over Harish jailing your son or publishing his memoir?",
+              "next": "memoir_smooth",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_ps_others",
+              "text": "Did you notice Vikramaditya Rao or Sunita Chatterjee acting strangely tonight?",
+              "next": "others_redirect",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "memoir_smooth": {
+          "reply": "My son made his own mistakes, Detective, and I don't hold grudges against retiring officers. If you're looking for bitter enemies, Vikramaditya Rao was screaming at Harish in the lobby before dinner, and Sunita Chatterjee has sworn revenge on him for years.",
+          "options": [
+            {
+              "id": "q_ps_evening_2",
+              "text": "And you never left the Ballroom or South Balcony all evening?",
+              "next": "ballroom_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "syndicate_cold": {
+          "reply": "That is slander, Detective. Sengupta Maritime is a publicly audited shipping line. And frankly, I was standing in front of a hundred guests in the Ballroom the entire evening\u2014so you're wasting time barking up my tree.",
+          "options": [
+            {
+              "id": "q_ps_others_2",
+              "text": "Who else in the Ballroom had a grudge against Harish?",
+              "next": "others_redirect",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_redirect": {
+          "reply": "Both Vikramaditya and Sunita vanished from the Ballroom right after Harish stepped outside. Check the promenade gate, Detective\u2014I stayed right by the South Balcony glass.",
+          "options": []
+        },
+        "call_dismiss": {
+          "reply": "No idea. Probably someone who walked past the bench and panicked.",
+          "options": [
+            {
+              "id": "q_ps_evening_3",
+              "text": "Walk me through your evening in the Ballroom.",
+              "next": "ballroom_alibi",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_pratap_vlan",
+          "requiredClueIds": [
+            "clue_vlan_801",
+            "clue_coat_check_abose"
+          ],
+          "startNode": "fu_pv_start",
+          "nodes": {
+            "fu_pv_start": {
+              "options": [
+                {
+                  "id": "q_ps_fu_1",
+                  "text": "At 8:01 PM, your secondary tablet on the MAC-bound Executive Patron VLAN sent an encrypted 'Bench Clear' ping to a Dockyard burner SIM\u2014three minutes before Farhan Qureshi injected Harish on the bench below your South Balcony. And Locker #19's key was dropped at Coat Check under 'A. Bose' at 7:15 PM.",
+                  "next": "fu_pv_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_pv_ans1": {
+              "reply": "...I have never met or spoken to that photographer in my life, Detective. A random Wi-Fi log and a coat-check envelope under someone else's name won't hold up for five minutes in court. We are finished\u2014call my solicitor.",
+              "clueId": "clue_pratap_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "farhan",
+      "name": "Farhan Qureshi",
+      "silhouette": "farhan",
+      "dossier": {
+        "vitals": "29, Male \u2022 5'9\" \u2022 160 lbs",
+        "occupation": "Current: Freelance Event Photographer \u2022 Prior: Pharmacy Courier",
+        "record": "Record: None \u2022 Official Debt: $18,000",
+        "attire": "Wearing: Charcoal utility blazer, black cotton tee, dark trousers, black sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm just the hired photographer, sir. I don't even know Inspector Menon.",
+      "stonewallQuestions": [
+        "Walk me through your photo route again.",
+        "Are you sure you didn't speak to Harish?",
+        "What lens cleaner do you carry?"
+      ],
+      "openingLine": "Tough break, Detective. The club hired me to shoot the retirement dinner\u2014I don't even know Inspector Menon personally. Happy to help if I can.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_fq_route",
+              "text": "Where were you shooting photos between 7:55 PM and 8:15 PM?",
+              "next": "route_smooth",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_fq_accuse_early",
+              "text": "You used to be a pharmacy courier\u2014did you inject Harish Menon with succinylcholine?",
+              "next": "accuse_confused",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_fq_kit",
+              "text": "What gear do you keep in your camera bag?",
+              "next": "kit_casual",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "route_smooth": {
+          "reply": "Mostly inside the Ballroom shooting the speeches and tables. I stepped out onto the promenade for a couple minutes just after eight to grab a few riverside atmosphere shots, saw nobody on the main path, and came right back inside.",
+          "options": [
+            {
+              "id": "q_fq_kit_2",
+              "text": "What gear do you carry in your camera bag?",
+              "next": "kit_casual",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "kit_casual": {
+          "reply": "Just my DSLR, a 50mm prime lens, spare batteries, isopropyl lens-cleaner wipes, and thin black nitrile gloves for handling sensor glass. Standard photographer stuff.",
+          "clueId": "clue_farhan_kit",
+          "options": [
+            {
+              "id": "q_fq_route_2",
+              "text": "And you only stepped out onto the promenade for a couple minutes?",
+              "next": "route_smooth",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "accuse_confused": {
+          "reply": "Whoa\u2014what? Why on earth would I kill a retired cop I've never met in my life? I'm a freelance photographer, Detective. Check my background\u2014zero connection to him.",
+          "options": [
+            {
+              "id": "q_fq_kit_3",
+              "text": "Calm down. Just tell me what gear you carry in your camera bag.",
+              "next": "kit_casual",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_farhan_audio",
+          "requiredClueIds": [
+            "clue_audio_804",
+            "clue_pinhole_iso"
+          ],
+          "startNode": "fu_fa_start",
+          "nodes": {
+            "fu_fa_start": {
+              "options": [
+                {
+                  "id": "q_fq_fu_1",
+                  "text": "Harish's pocket recorder caught a mechanical camera shutter click and 'Excuse me, sir, your collar' at 8:04 PM\u2014followed by 90 seconds of labored breathing. Forensics found a 1 mm pinhole behind his left ear with lens-cleaner isopropyl and black nitrile fiber. Drop the act, Farhan.",
+                  "next": "fu_fa_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_fa_ans1": {
+              "reply": "...Damn it. He was recording. Alright\u2014I'll talk for a deal, Detective, but I swear I don't even know who hired me! Four days ago I accepted a blind \u20b930 Lakh supari via an encrypted Dockyard dead-drop. All I got was a burner SIM and instructions: wait for a 'Bench Clear' ping, step out, inject behind the left ear, toss the micro-pen in the river, and pick up the Locker #19 key at Coat Check under 'A. Bose.'",
+              "clueId": "clue_farhan_cutout_confess",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vikramaditya",
+      "name": "Vikramaditya Rao",
+      "silhouette": "vikramaditya",
+      "dossier": {
+        "vitals": "54, Male \u2022 6'0\" \u2022 194 lbs",
+        "occupation": "Current: Retired Police Officer (Dismissed) \u2022 Prior: Commissioner",
+        "record": "Record: 1 Conviction (Corruption, Served 4 Yrs) \u2022 Official Debt: $42,000",
+        "attire": "Wearing: Dark charcoal jacket, grey shirt, dark slacks, black oxfords"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've done my four years, Detective. Pin this on someone else.",
+      "stonewallQuestions": [
+        "Where were you between 8:00 PM and 8:20 PM?",
+        "Tell me again about your argument with Harish.",
+        "Are you sure you didn't touch him?"
+      ],
+      "openingLine": "Save the lecture, Detective. Yes, Harish's inquiry ruined my career and put me in prison for four years, and yes, we argued in the lobby at 7:45. I didn't kill him.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_vr_argument",
+              "text": "Why did you come to Harish's retirement dinner and argue with him in the lobby at 7:45 PM?",
+              "next": "beg_family",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vr_promenade",
+              "text": "You were witness-free on the promenade from 8:00 PM to 8:20 PM. Where were you?",
+              "next": "promenade_walk",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_vr_others",
+              "text": "Who else in that Ballroom was terrified of Harish's memoir?",
+              "next": "memoir_targets",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "beg_family": {
+          "reply": "To beg him, Detective\u2014not to kill him! I've already served my sentence, but Harish's memoir drags my wife and daughter's names back through the mud. He told me to go to hell, so I walked out to the north promenade rail from 8:00 to 8:20 PM to cool off. I never went near his bench.",
+          "options": [
+            {
+              "id": "q_vr_others_2",
+              "text": "Who else in the Ballroom was Harish's memoir about to destroy?",
+              "next": "memoir_targets",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "promenade_walk": {
+          "reply": "Standing alone by the north river rail smoking and cooling off. No witnesses, I know how it looks\u2014and I don't even have access to the Club's Executive Patron Wi-Fi or any paralytic drugs.",
+          "options": [
+            {
+              "id": "q_vr_others_3",
+              "text": "Who else in that Ballroom had a lethal grudge against Harish?",
+              "next": "memoir_targets",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "memoir_targets": {
+          "reply": "Pratap Sengupta. Harish jailed Pratap's son six years ago, and Harish told me in the lobby that his final chapter finally proves Pratap is the true head of the maritime smuggling syndicate\u2014a life sentence. Sunita Chatterjee also swore revenge after Harish jailed her brother for twelve years.",
+          "clueId": "clue_pratap_motive",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "sunita",
+      "name": "Sunita Chatterjee",
+      "silhouette": "sunita",
+      "dossier": {
+        "vitals": "46, Female \u2022 5'6\" \u2022 132 lbs",
+        "occupation": "Current: Managing Director, Apex Capital \u2022 Prior: Investment Banker",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black tailored evening coat, charcoal dress, dark heels, silver watch"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm done answering questions without my attorney, Detective.",
+      "stonewallQuestions": [
+        "Where were you between 7:55 PM and 8:15 PM?",
+        "Did you place the 8:08 PM 112 call?",
+        "Tell me again about your brother."
+      ],
+      "openingLine": "I won't pretend I'm mourning Harish Menon, Detective\u2014he put my younger brother away for twelve years. That doesn't mean I murdered him.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sc_where",
+              "text": "You were witness-free between 7:55 PM and 8:15 PM. Were you on the riverside promenade?",
+              "next": "promenade_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_sc_112",
+              "text": "Someone dialed 112 from the promenade at 8:08 PM and hung up after 3 seconds. Was that you?",
+              "next": "call_crack",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "promenade_lie": {
+          "reply": "I stepped into the ladies' powder room to freshen up and take a breath. I didn't go near the river.",
+          "options": [
+            {
+              "id": "q_sc_112_2",
+              "text": "Drop the powder-room story, Sunita\u2014someone dialed 112 from the promenade at 8:08 PM and hung up after 3 seconds.",
+              "next": "call_crack",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "call_crack": {
+          "reply": "...Alright, yes\u2014that was me at 8:08 PM! I walked out onto the promenade to get air, saw Harish slumped motionless on the stone bench, and dialed 112 on instinct. Then I realized everyone in that Ballroom heard me swear revenge on him\u2014so I panicked after three seconds, hung up, and hurried back inside. He was already dead when I got there at 8:08!",
+          "clueId": "clue_sunita_808",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "nitin",
+      "name": "Nitin Das",
+      "silhouette": "nitin",
+      "dossier": {
+        "vitals": "31, Male \u2022 5'8\" \u2022 154 lbs",
+        "occupation": "Current: Riverside Club AV & Network Technician \u2022 Prior: IT Support",
+        "record": "Record: None \u2022 Official Debt: $9,000",
+        "attire": "Wearing: Navy club vest, white dress shirt, dark trousers, lanyard"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I've got a Ballroom AV rack to shut down\u2014we're done.",
+      "stonewallQuestions": [
+        "Can we review the VLAN logs again?",
+        "Tell me again which devices were logged in.",
+        "What about the Ballroom microphones?"
+      ],
+      "openingLine": "I run the Ballroom PA and the Club's Wi-Fi network, Detective. Ask clean technical questions\u2014I don't like repeating myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_nd_vlan",
+              "text": "Check the outbound traffic on the Club's segregated Executive Patron Wi-Fi VLAN between 7:55 PM and 8:10 PM.",
+              "next": "vlan_key",
+              "patienceCost": 0,
+              "topic": "vlan"
+            },
+            {
+              "id": "q_nd_audio",
+              "text": "Did the Ballroom PA microphones pick up anything unusual around 8:00 PM?",
+              "next": "audio_noise",
+              "patienceCost": 0,
+              "topic": "audio"
+            }
+          ]
+        },
+        "vlan_key": {
+          "reply": "Got a huge hit right here, Detective. At exactly 8:01 PM, an encrypted packet burst ('Bench Clear') routed through our MAC-bound Executive Patron VLAN straight to an unregistered Dockyard burner SIM! Only TWO devices were authenticated on that VLAN tonight: the Club Manager's iPad (locked in his safe) and Pratap Sengupta's secondary tablet.",
+          "clueId": "clue_vlan_801",
+          "options": []
+        },
+        "audio_noise": {
+          "reply": "Just clinking glasses and Pratap Sengupta's tribute speech. Nothing from outside the Ballroom. If you want real telemetry, ask about the Club's network logs.",
+          "options": [
+            {
+              "id": "q_nd_vlan_2",
+              "text": "Check the outbound traffic on the segregated Executive Patron VLAN around 8:00 PM.",
+              "next": "vlan_key",
+              "patienceCost": 0,
+              "topic": "vlan"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "meera",
+      "name": "Dr. Meera Nair",
+      "silhouette": "meera",
+      "dossier": {
+        "vitals": "49, Female \u2022 5'5\" \u2022 128 lbs",
+        "occupation": "Current: Senior Forensic Examiner \u2022 Prior: Police Pathologist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark green wool coat, cream blouse, grey trousers, reading glasses"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've given you everything from the exam and Harish's effects, Detective. Catch whoever did this.",
+      "stonewallQuestions": [
+        "Tell me again about the voice recorder.",
+        "What did the autopsy find?"
+      ],
+      "openingLine": "I worked beside Harish for fifteen years, Detective. Whoever did this tried to make it look like a quiet heart attack\u2014ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mn_habits",
+              "text": "You knew Harish for 15 years\u2014did he have any personal habits or precautions at public events like this?",
+              "next": "recorder_key",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mn_autopsy",
+              "text": "Walk me through the 1 mm pinhole behind his left ear.",
+              "next": "autopsy_detail",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "recorder_key": {
+          "reply": "Yes! Harish never trusted powerful rooms\u2014he ALWAYS kept a micro voice-recorder switched on inside his breast pocket! I just pulled the file from his jacket: at exactly 8:04 PM, it captures a crisp mechanical camera shutter click, a quiet voice saying 'Excuse me, sir, your collar,' followed by 90 seconds of labored breathing, and then silence.",
+          "clueId": "clue_audio_804",
+          "options": [
+            {
+              "id": "q_mn_autopsy_2",
+              "text": "And the forensic trace around the 1 mm pinhole behind his left ear?",
+              "next": "autopsy_detail",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "autopsy_detail": {
+          "reply": "A micro-pen injection of succinylcholine\u2014it paralyzes the diaphragm in under two minutes and breaks down rapidly. The killer wiped the needle with isopropyl lens cleaner and wore black nitrile gloves.",
+          "options": [
+            {
+              "id": "q_mn_habits_2",
+              "text": "Did Harish have any personal habits or precautions at public events?",
+              "next": "recorder_key",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "pratap",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Stopping Harish's memoir from exposing Pratap as the true head of a maritime smuggling syndicate"
+      },
+      {
+        "id": "m2",
+        "text": "Revenge for Harish's corruption inquiry that dismissed Vikramaditya and jailed him"
+      },
+      {
+        "id": "m3",
+        "text": "Revenge for Harish jailing Sunita Chatterjee's younger brother for 12 years"
+      },
+      {
+        "id": "m4",
+        "text": "Personal debt owed by Farhan Qureshi to Harish Menon from an old case"
+      },
+      {
+        "id": "m5",
+        "text": "Covering up an illicit embezzlement ring inside the Riverside Club"
+      },
+      {
+        "id": "m6",
+        "text": "Silencing Harish over a suppressed police brutality report from 10 years ago"
+      },
+      {
+        "id": "m7",
+        "text": "Collecting a high-value retirement beneficiary payout"
+      },
+      {
+        "id": "m8",
+        "text": "Retaliation by a local street gang unrelated to anyone in the ballroom"
+      },
+      {
+        "id": "m9",
+        "text": "Covering up a botched burglary at Harish's residence earlier that evening"
+      },
+      {
+        "id": "m10",
+        "text": "Blackmail over a secret affair between Harish and a club patron"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Hired Farhan Qureshi via blind Dockyard supari, sent the 8:01 PM VLAN green-light from the South Balcony, and Farhan executed the 8:04 PM collar-fix succinylcholine injection"
+      },
+      {
+        "id": "p2",
+        "text": "Vikramaditya injected Harish at 8:05 PM during a promenade confrontation and tossed the syringe in the river"
+      },
+      {
+        "id": "p3",
+        "text": "Sunita poisoned Harish's dinner drink inside the ballroom and followed him to the bench at 8:08 PM"
+      },
+      {
+        "id": "p4",
+        "text": "Farhan acted alone out of a personal grudge and faked the 8:01 PM VLAN ping from the lobby"
+      },
+      {
+        "id": "p5",
+        "text": "Pratap slipped out of the Ballroom at 8:00 PM via the service stairs and injected Harish personally"
+      },
+      {
+        "id": "p6",
+        "text": "Bribed the Club IT steward to cut promenade CCTV and strangled Harish at 8:10 PM"
+      },
+      {
+        "id": "p7",
+        "text": "Used a concealed dart fired from the South Balcony at 8:04 PM during the tribute speech"
+      },
+      {
+        "id": "p8",
+        "text": "Laced the stray-dog treats with contact toxin and staged the 8:08 PM anonymous 112 call"
+      },
+      {
+        "id": "p9",
+        "text": "Vikramaditya and Sunita conspired to inject Harish at 8:08 PM and split the Coat-Check cash"
+      },
+      {
+        "id": "p10",
+        "text": "Induced a fatal heart attack using a tampered pacemaker transmitter from the Ballroom"
+      }
+    ],
+    "solutionBreakdown": [
+      "7:15 PM \u2014 Sealed envelope containing Station Locker #19 key (second half of a blind \u20b930 Lakh supari contract) left at Coat Check under alias 'A. Bose.'",
+      "7:40\u20138:45 PM \u2014 Pratap Sengupta maintained a 100% witness-verified onstage alibi in the Ballroom / South Balcony with direct line-of-sight to the riverside bench.",
+      "8:01 PM \u2014 Pratap sent the encrypted 'Bench Clear' ping to a Dockyard burner SIM from his secondary tablet over the Club's MAC-bound Executive Patron VLAN.",
+      "8:04 PM \u2014 Blind contract executor Farhan Qureshi stepped onto the promenade, snapped a test shot (shutter click on Harish's pocket recorder), faked fixing Harish's collar, injected succinylcholine behind his left ear (leaving lens-cleaner isopropyl + nitrile fiber), and tossed the micro-pen in the river.",
+      "8:08 PM \u2014 Sunita Chatterjee walked past, found Harish already dead, dialed 112, panicked after 3 seconds, and fled."
+    ]
+  }
+}

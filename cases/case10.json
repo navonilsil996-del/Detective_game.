@@ -1,0 +1,627 @@
+{
+  "id": "CASE_10_LOST_MYSTERY",
+  "number": "10",
+  "title": "The Lost Mystery",
+  "subtitle": "Calcutta 1976 \u2192 2026 \u2014 The Strand Road John Doe (50-Year Cold Case)",
+  "difficulty": "Monumental",
+  "briefing": {
+    "location": "Outram Ghat Pier, Calcutta \u2014 Closed Archive (October 8, 1976)",
+    "victim": "Unidentified 'Strand Road John Doe' (male, mid-30s). Found dead at 7:45 AM on a rain-slicked stone bench at Outram Ghat pier. All clothing labels neatly snipped out; pale watch tan-line on his RIGHT wrist (no watch found).",
+    "discovery": "Ten days later (Oct 18, 1976), police arrested real serial killer Gopal Halder ('The Ghat Strangler,' 2 prior stranglings) carrying John Doe's watch. Gopal rambled about 'ferrying the sinner with Stanza 14' and died in Alipore Jail in 1981.",
+    "forensics": "1976 Official Autopsy Summary: Acute cardiac arrest induced by concentrated digitalis (foxglove glycoside). Zero ligature marks, zero defensive wounds. Upper-left 1st molar (UL-6) missing. ACP Satyajit Sen ruled it an 'unidentified foreign smuggler suicide, robbed by Gopal.'",
+    "atmosphere": "You voluntarily reopened this 50-year-old file in 2026. Nobody wants you poking at a 1976 ghost\u2014the precinct mocks you, there are zero helpful allies, and every surviving witness is now in their seventies.",
+    "evidence": [
+      {
+        "id": "ev10_ghat_photo",
+        "title": "1976 Ghat Discovery Photograph (7:45 AM)",
+        "summary": "Beat-constable photo taken at Outram Ghat at 7:45 AM: John Doe's lips and chin are completely clean (zero blood), zero strangulation marks, and a strip of red cloth (Gopal Halder's real calling card) lies beside the bench.",
+        "clueId": "clue_clean_lips_photo"
+      },
+      {
+        "id": "ev10_missing_ledger",
+        "title": "1976 Missing Persons Ledger (Oct 9, 1976)",
+        "summary": "Lists Subimal Bose (34), municipal auditor\u2014strictly left-handed (wore his watch on his RIGHT wrist) with a distinctive upper-left gold-capped molar (UL-6). His briefcase was found on Diamond Harbour jetty and lazily filed as 'presumed drowned in monsoon tide.'",
+        "clueId": "clue_subimal_identity"
+      },
+      {
+        "id": "ev10_rubaiyat_scrap",
+        "title": "1976 Rubaiyat Scrap ('K.B. \u2014 14' + Red Ink Dot)",
+        "summary": "Recovered from John Doe's secret trouser fob pocket: a torn corner of a 1924 Bengali translation of The Rubaiyat (Stanza 14, Khayyam Bengal edition) bearing a faint red-ink dot and penciled margin code 'K.B. \u2014 14.'",
+        "clueId": "clue_rubaiyat_14"
+      },
+      {
+        "id": "ev10_watch_tanline",
+        "title": "Right-Wrist Watch Tan-Line & Missing UL-6 Molar",
+        "summary": "John Doe's pale watch tan-line sat on his RIGHT wrist (matching the watch later found on Gopal Halder) and his upper-left 1st molar (UL-6) was missing.",
+        "clueId": "clue_right_wrist_ul6"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "pranabesh",
+      "name": "Dr. Pranabesh Dutta",
+      "silhouette": "pranabesh",
+      "dossier": {
+        "vitals": "76, Male \u2022 5'7\" \u2022 144 lbs",
+        "occupation": "Current: Retired Chief Pathologist \u2022 Prior: Junior Morgue Pathologist (1976, age 26)",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Muted grey Nehru vest over off-white cotton kurta, dark trousers, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "At seventy-six, Detective, my memory is not a filing cabinet. Kindly let an old man enjoy his tea.",
+      "stonewallQuestions": [
+        "Are you certain you don't recall the Oct 8 John Doe?",
+        "Let's revisit the charity ward pharmacy.",
+        "Did you ever treat Gopal Halder?"
+      ],
+      "openingLine": "Goodness\u2014a young detective chasing a 1976 Strand Road ghost fifty years later? Forgive my amusement, Detective. I handled hundreds of unclaimed bodies at the Municipal Morgue back then, but ask away.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_pd_morgue",
+              "text": "You were the junior pathologist on duty at the Municipal Morgue in October 1976. What do you remember about the Strand Road John Doe?",
+              "next": "morgue_foggy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pd_charity",
+              "text": "Did you also cover night shifts at the Municipal Charity Ward clinic in 1976?",
+              "next": "charity_bland",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pd_accuse_early",
+              "text": "Did you poison municipal auditor Subimal Bose with digitalis and extract his gold molar in the morgue?",
+              "next": "accuse_amused",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_pd_others",
+              "text": "Do you remember ACP Satyajit Sen or Prof. Indranil Chatterjee from that case?",
+              "next": "others_mild",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "morgue_foggy": {
+          "reply": "Fifty years is a long fog, Detective. One unclaimed body from Outram Ghat blurs into a hundred others from that monsoon. ACP Sen handled the file, closed it as a digitalis suicide, and that was the end of it.",
+          "options": [
+            {
+              "id": "q_pd_charity_2",
+              "text": "Did you also pull night duty at the Municipal Charity Ward clinic back then?",
+              "next": "charity_bland",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pd_others_2",
+              "text": "What did you think of ACP Sen and Prof. Indranil Chatterjee's involvement?",
+              "next": "others_mild",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "charity_bland": {
+          "reply": "All of us junior doctors rotated through the charity ward in the seventies\u2014stitching dockhands, bandaging boatmen, signing off routine ward stock. Unclaimed terminal patients passed through every week; nothing memorable after half a century.",
+          "options": [
+            {
+              "id": "q_pd_others_3",
+              "text": "Do you remember Prof. Indranil Chatterjee or ACP Sen from 1976?",
+              "next": "others_mild",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_mild": {
+          "reply": "Satyajit Sen was fiercely protective of his career medal, and young Professor Chatterjee made his whole reputation writing books about Gopal Halder and Persian poetry. Curious men, both of them.",
+          "options": []
+        },
+        "accuse_amused": {
+          "reply": "Good heavens, Detective. A fifty-year-old drowned auditor and a dead boatman? You've been reading too many crime novels. Bring something better than fairy tales if you want to disturb my retirement.",
+          "options": [
+            {
+              "id": "q_pd_morgue_2",
+              "text": "Then simply tell me what you recall of the Municipal Morgue in October 1976.",
+              "next": "morgue_foggy",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_pranabesh_final",
+          "requiredClueIds": [
+            "clue_clinic_oct4",
+            "clue_malati_doctor",
+            "clue_dry_socket"
+          ],
+          "startNode": "fu_pf_start",
+          "nodes": {
+            "fu_pf_start": {
+              "options": [
+                {
+                  "id": "q_pd_fu_1",
+                  "text": "The Oct 4 Charity Clinic Register proves YOU bandaged an unidentified boatman's infected right hand four days before the murder. In 1978, Gopal Halder told Malati Devi that 'the quiet doctor who bandaged my hand told me where the Stanza 14 sinner would sit.' And Subimal Bose had just audited your missing charity-ward digitalis ampoules.",
+                  "next": "fu_pf_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_pf_ans1": {
+              "reply": "...Remarkable. Fifty years of dust, and you still dug out a charity-ward register and a dead lunatic's prison ravings. You have a very sharp mind, Detective\u2014and not a single living eyewitness left from Outram Ghat. Call your Deputy Commissioner and see if a court will entertain a 1976 ghost.",
+              "clueId": "clue_pranabesh_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "indranil",
+      "name": "Prof. Indranil Chatterjee",
+      "silhouette": "indranil",
+      "dossier": {
+        "vitals": "75, Male \u2022 5'9\" \u2022 156 lbs",
+        "occupation": "Current: Retired Criminology Professor & Rare-Book Collector \u2022 Prior: Criminal Psychologist (1976, age 25)",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark charcoal wool cardigan, beige linen shirt, dark slacks, leather sandals"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "A detective who chases metaphors instead of dates will always arrest the wrong ghost. Good evening.",
+      "stonewallQuestions": [
+        "Tell me again about your 1924 Rubaiyat.",
+        "When did you return from Oxford?",
+        "What did Gopal tell you in jail?"
+      ],
+      "openingLine": "Ah\u2014the prodigy with nine straight solves, come to dissect Calcutta's finest unsolved poem. Sit down, Detective. Let's see if you're actually observant, or merely theatrical.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ic_rubaiyat",
+              "text": "You own a 1924 Bengali Rubaiyat and wrote the definitive book on Gopal Halder. Tell me about 'K.B. \u2014 14.'",
+              "next": "poetic_bait",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ic_dates",
+              "text": "Skip the poetry, Professor. Where were you on October 8, 1976?",
+              "next": "oxford_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ic_accuse_early",
+              "text": "You used Stanza 14 to puppet Gopal Halder into killing John Doe as a living criminology experiment.",
+              "next": "accuse_mock",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "poetic_bait": {
+          "reply": "\u2018K.B. \u2014 14\u2019 is no spy cipher, Detective\u2014it is Stanza 14 of the 1924 Khayyam Bengal edition. To craft a truly perfect crime, one does not merely kill; one feeds a real monster a verse he already worships and lets him swallow the blame. Fascinating, isn't it? Of course, you'd be a fool to arrest the poet without checking his passport.",
+          "clueId": "clue_rubaiyat_decoded",
+          "options": [
+            {
+              "id": "q_ic_dates_2",
+              "text": "Then let's check your passport\u2014where were you on October 8, 1976?",
+              "next": "oxford_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "oxford_alibi": {
+          "reply": "Halfway across the world. University archives and my 1976 passport stamps confirm I was completing my fellowship at Oxford University until NOVEMBER 9, 1976\u2014returning to Calcutta thirty-two days AFTER the October 8 murder. Police only hired me in late November to interview Gopal Halder in custody.",
+          "clueId": "clue_indranil_oxford",
+          "options": [
+            {
+              "id": "q_ic_rubaiyat_2",
+              "text": "And what did you learn about 'K.B. \u2014 14' when you interviewed Gopal?",
+              "next": "poetic_bait",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "accuse_mock": {
+          "reply": "Oh, how wonderfully Baishe Srabon of you! Arrest the brooding criminologist who collects rare books. Check my Oxford return stamp\u2014November 9, 1976\u2014before embarrassing yourself further.",
+          "clueId": "clue_indranil_oxford",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "anirban",
+      "name": "Anirban Mukherjee",
+      "silhouette": "anirban",
+      "dossier": {
+        "vitals": "74, Male \u2022 5'10\" \u2022 168 lbs",
+        "occupation": "Current: Retired Municipal Land Commissioner \u2022 Prior: Co-Auditor (1976, age 24)",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal safarisuit jacket, dark trousers, gold-rimmed spectacles, leather loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Subimal Bose drowned fifty years ago, Detective. Leave my family out of your vanity project.",
+      "stonewallQuestions": [
+        "Why did you visit Diamond Harbour in October 1976?",
+        "What was Subimal auditing before he vanished?",
+        "Did you ever visit the Municipal Morgue?"
+      ],
+      "openingLine": "Fifty years, Detective! You come barging into my home dragging up Subimal Bose's name after half a century? Say what you want and get out.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_am_subimal",
+              "text": "What was Subimal Bose auditing in late September 1976 right before he vanished?",
+              "next": "audit_reluctant",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_am_jetty",
+              "text": "You inherited Subimal's promotion, married his fianc\u00e9e in 1978, and were spotted at Diamond Harbour jetty in October 1976. Explain that.",
+              "next": "jetty_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_am_accuse_early",
+              "text": "You poisoned Subimal at Outram Ghat and staged his drowning at Diamond Harbour.",
+              "next": "accuse_furious",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "audit_reluctant": {
+          "reply": "Subimal was a fanatic about municipal accounts. On September 28, 1976, he audited the Municipal Charity Ward pharmacy ledgers and was furious about missing digitalis ampoules\u2014he told me he was giving the ward doctor seven days to explain before filing a criminal report. He was also auditing my land-registry files, which terrified me.",
+          "clueId": "clue_subimal_pharmacy_audit",
+          "options": [
+            {
+              "id": "q_am_jetty_2",
+              "text": "Is that why you were seen at Diamond Harbour jetty in October 1976?",
+              "next": "jetty_lie",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "jetty_lie": {
+          "reply": "I never went near Diamond Harbour in October 1976! Whatever gossip you heard is fifty years old and rotten.",
+          "options": [
+            {
+              "id": "q_am_jetty_press",
+              "text": "Drop the lie, Anirban\u2014Subimal caught your \u20b94,000 land kickback, and you went to Diamond Harbour in panic.",
+              "next": "jetty_crack",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "jetty_crack": {
+          "reply": "...Fine! Yes, I took a petty \u20b94,000 land-registry kickback in 1976, and when I heard Subimal's briefcase turned up on Diamond Harbour jetty on October 9, I panicked and rushed down there to see if my audit file was still inside it! I didn't kill him, I never knew Gopal Halder, and I certainly had zero access to the Municipal Morgue!",
+          "clueId": "clue_anirban_kickback",
+          "options": []
+        },
+        "accuse_furious": {
+          "reply": "Ridiculous! I was a 24-year-old clerk\u2014I had zero access to the Municipal Morgue, zero medical training, and never met a Hooghly boatman in my life. Get out!",
+          "options": [
+            {
+              "id": "q_am_subimal_2",
+              "text": "Before I leave\u2014what else was Subimal auditing in late September 1976?",
+              "next": "audit_reluctant",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "satyajit",
+      "name": "Ret. ACP Satyajit Sen",
+      "silhouette": "satyajit",
+      "dossier": {
+        "vitals": "79, Male \u2022 5'11\" \u2022 172 lbs",
+        "occupation": "Current: Retired ACP (President's Medal 1977) \u2022 Prior: Lead Investigator (1976, age 29)",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark navy tweed jacket, grey collared shirt, dark trousers, walking cane"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I earned the President's Medal closing that case, young man. Stop wasting my breath.",
+      "stonewallQuestions": [
+        "Why did you close the John Doe file?",
+        "Who had access to the morgue at 8:30 AM?",
+        "Let's review the 1976 autopsy report."
+      ],
+      "openingLine": "So you're the amateur trying to rewrite my 1976 Strand Road case? I caught Gopal Halder with the dead man's watch and closed the file cleanly. Make it brief.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ss_ruling",
+              "text": "Walk me through why you ruled the Strand Road John Doe an unidentified suicide merely robbed by Gopal Halder.",
+              "next": "ruling_arrogant",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ss_accuse_early",
+              "text": "You deliberately covered up Subimal Bose's murder in 1976.",
+              "next": "accuse_slam",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "ruling_arrogant": {
+          "reply": "Simple police work. No strangulation marks, digitalis in the stomach, no clothing labels, no ID. Ten days later we arrest Gopal Halder carrying the watch. An unidentified foreign smuggler took poison on a bench and a boatman robbed him. Case closed, medal awarded.",
+          "options": [
+            {
+              "id": "q_ss_morgue_time",
+              "text": "When did the body reach the Municipal Morgue on October 8, 1976?",
+              "next": "morgue_timing",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "morgue_timing": {
+          "reply": "The beat constable photographed the body at 7:45 AM and delivered it to the Municipal Morgue at 8:30 AM. I didn't arrive at the morgue until nearly ten\u2014only the duty junior pathologist was alone with the body before I got there.",
+          "clueId": "clue_morgue_solo_830",
+          "options": []
+        },
+        "accuse_slam": {
+          "reply": "Outrageous insolence! I have forty years of decorated service. Get off my porch!",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_sen_raw_sheet",
+          "requiredClueId": "clue_dry_socket",
+          "startNode": "fu_sr_start",
+          "nodes": {
+            "fu_sr_start": {
+              "options": [
+                {
+                  "id": "q_ss_fu_1",
+                  "text": "I pulled the Senior Morgue Technician's Raw Intake Sheet from the basement box: 'UL-6 molar socket empty\u2014sharp alveolar margin, dry bone, ZERO vital blood clot.' Why did you erase that line from your final 1976 report?",
+                  "next": "fu_sr_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_sr_ans1": {
+              "reply": "...Damn that basement box. Fine\u2014listen closely, Detective. I buried that line out of pure bureaucratic vanity! My 1977 President's Medal nomination was already on the Governor's desk. Admitting that someone pulled a gold molar post-mortem INSIDE my own morgue\u2014and that I'd missed a missing municipal auditor\u2014would have destroyed my career! Only Dr. Pranabesh Dutta was alone in that morgue room with the corpse at 8:30 AM before I arrived!",
+              "clueId": "clue_sen_vanity_admit",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rajarshi",
+      "name": "DCP Rajarshi Mitra",
+      "silhouette": "rajarshi",
+      "dossier": {
+        "vitals": "45, Male \u2022 5'10\" \u2022 184 lbs",
+        "occupation": "Current: Deputy Commissioner of Police (Calcutta Police) \u2022 Prior: Joint CP Crime",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Crisp khaki police uniform, brass insignia, black leather belt, dark boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I've given you the dusty box, Detective. Don't come back until you have an airtight case.",
+      "stonewallQuestions": [
+        "Let's review the 1976 Evidence Box again."
+      ],
+      "openingLine": "Solving nine fresh cases went straight to your head, didn't it? You're voluntarily chasing a 1976 John Doe while real files pile up. What do you want?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rm_demand_early",
+              "text": "Unseal the 1976 basement Evidence Box for the Strand Road John Doe right now.",
+              "next": "mock_refuse",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_rm_contradict",
+              "text": "The 1976 ruling doesn't hold up: John Doe's 7:45 AM photo shows clean lips and Gopal's red cloth, yet no strangulation\u2014and his RIGHT-wrist tan-line + missing UL-6 molar match 'drowned' auditor Subimal Bose.",
+              "next": "box_unsealed",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "mock_refuse": {
+          "reply": "Unseal a 50-year-old closed file on a hunch? Give me one hard forensic contradiction in the public summary, Detective, or get out of my office.",
+          "options": [
+            {
+              "id": "q_rm_contradict_2",
+              "text": "Look at the 7:45 AM clean-lips photo and red cloth versus the 'suicide' ruling\u2014plus John Doe's right-wrist tan-line and missing UL-6 molar match auditor Subimal Bose.",
+              "next": "box_unsealed",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "box_unsealed": {
+          "reply": "...Alright, fine\u2014take the damned basement box and get out of my hair. Two unindexed sheets were stuffed at the bottom: first, the Senior Morgue Technician's Raw Intake Sheet noting 'UL-6 molar socket empty\u2014sharp alveolar margin, dry bone, ZERO vital blood clot' (pulled post-mortem with forceps!). Second, the 1976 Charity Clinic Night-Duty Register from Oct 4.",
+          "clueId": "clue_dry_socket",
+          "options": [
+            {
+              "id": "q_rm_clinic_sheet",
+              "text": "Read me the exact entry from the Oct 4, 1976 Charity Clinic Night-Duty Register and any pharmacy audit sheet inside that box.",
+              "next": "clinic_register_read",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "clinic_register_read": {
+          "reply": "Here it is, buried four days before the murder\u2014Oct 4, 1976: 'Unidentified boatman, infected right hand, dressed & bandaged \u2014 Attending: Dr. P. Dutta.' Clipped right behind it is a 1976 Municipal Charity Ward pharmacy audit fragment showing missing digitalis ampoules signed out under Dr. Pranabesh Dutta\u2014flagged by auditor Subimal Bose on Sept 28, noting Pranabesh was timing cardiac-arrest intervals on unclaimed terminal ward patients!",
+          "clueId": "clue_clinic_oct4",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "malati",
+      "name": "Malati Devi",
+      "silhouette": "malati",
+      "dossier": {
+        "vitals": "78, Female \u2022 5'2\" \u2022 118 lbs",
+        "occupation": "Current: Retired Prison Medical Orderly \u2022 Prior: Alipore Jail Ward Orderly (1976\u201381)",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Simple muted grey cotton saree, faded dark shawl, worn spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that! Fifty years later you bother an old woman just to go in circles. Leave me in peace.",
+      "stonewallQuestions": [
+        "Tell me again what Gopal Halder said in 1978.",
+        "Did you know Dr. Pranabesh Dutta?"
+      ],
+      "openingLine": "Police knocking on my door after fifty years? Nobody cared what that mad boatman muttered in 1978, and I don't have the patience to repeat myself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_md10_ramblings",
+              "text": "I'm sorry to disturb you, Ma'am. Quietly\u2014what exact words did Gopal Halder ramble about in the Alipore Jail sickbay in 1978?",
+              "next": "malati_key",
+              "patienceCost": 0,
+              "topic": "ramblings"
+            },
+            {
+              "id": "q_md10_names",
+              "text": "Did Gopal ever mention Dr. Pranabesh Dutta or Prof. Indranil Chatterjee by name?",
+              "next": "names_irritated",
+              "patienceCost": 0,
+              "topic": "names"
+            }
+          ]
+        },
+        "malati_key": {
+          "reply": "I wrote it in the 1978 orderly log and the wardens laughed it off as prison psychosis. Gopal gripped my wrist and whispered: 'The quiet doctor who bandaged my hand told me where the Stanza 14 sinner would sit before dawn.' They all thought he meant the jail medic\u2014nobody ever checked who bandaged his hand BEFORE he was arrested.",
+          "clueId": "clue_malati_doctor",
+          "options": []
+        },
+        "names_irritated": {
+          "reply": "How would I know your fancy Calcutta doctors and professors? I worked in a prison sickbay, not a university! If you want to know what Gopal actually said, ask about his ramblings.",
+          "options": [
+            {
+              "id": "q_md10_ramblings_2",
+              "text": "Understood\u2014what exact words did Gopal Halder ramble about in the sickbay in 1978?",
+              "next": "malati_key",
+              "patienceCost": 0,
+              "topic": "ramblings"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "pranabesh",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Silencing Subimal after his pharmacy audit exposed missing digitalis used in Pranabesh's secret psychopathic cardiac-timing experiments on terminal ward patients"
+      },
+      {
+        "id": "m2",
+        "text": "Silencing Subimal after his pharmacy audit exposed Pranabesh selling stolen charity-ward digitalis ampoules on the Calcutta black market"
+      },
+      {
+        "id": "m3",
+        "text": "Silencing Subimal after his morgue audit exposed Pranabesh trafficking unclaimed John Doe cadavers and bones to foreign medical schools"
+      },
+      {
+        "id": "m4",
+        "text": "Silencing Subimal after his municipal audit exposed Pranabesh falsifying post-mortem reports for bribes from local dockyard syndicates"
+      },
+      {
+        "id": "m5",
+        "text": "Pure intellectual sadism\u2014testing whether a pathologist could frame a serial killer on a random auditor with zero prior connection to Subimal"
+      },
+      {
+        "id": "m6",
+        "text": "Silencing Subimal after he threatened to expose Anirban Mukherjee's \u20b94,000 land-registry kickback and block Anirban's promotion"
+      },
+      {
+        "id": "m7",
+        "text": "Silencing Subimal so Anirban Mukherjee could inherit Subimal's senior auditor post and marry Subimal's fianc\u00e9e without interference"
+      },
+      {
+        "id": "m8",
+        "text": "Protecting ACP Satyajit Sen's 1977 President's Police Medal after Sen botched the identification of an earlier Ghat Strangler victim"
+      },
+      {
+        "id": "m9",
+        "text": "Prof. Indranil Chatterjee orchestrating a living criminology thesis by feeding a real serial killer a hand-picked victim with a Rubaiyat verse"
+      },
+      {
+        "id": "m10",
+        "text": "Silencing Subimal after he uncovered a Cold War smuggling ledger linking the municipal port authority to foreign agents at Outram Ghat"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Learned Gopal's Stanza 14 mania while bandaging his hand (Oct 4), lured Subimal to Outram Ghat (Oct 8), planted Stanza 14 & poisoned tea with digitalis, let Gopal steal his right-wrist watch, faked jetty drowning, and cut labels & pulled UL-6 molar post-mortem in the morgue"
+      },
+      {
+        "id": "p2",
+        "text": "Learned Gopal's Stanza 14 mania while bandaging his hand (Oct 4), lured Subimal to Outram Ghat & let Gopal strangle him, injected digitalis post-mortem in the morgue to mask strangulation, and pulled UL-6 molar post-mortem"
+      },
+      {
+        "id": "p3",
+        "text": "Poisoned Subimal with digitalis inside the charity ward on Oct 7, extracted his UL-6 molar ante-mortem while sedated, dumped body at Outram Ghat at dawn with a Stanza 14 slip, and paid Gopal Halder to steal the watch"
+      },
+      {
+        "id": "p4",
+        "text": "Lured Subimal to Outram Ghat on Oct 8 & poisoned his tea with digitalis, planted Stanza 14 & red cloth personally to mimic Gopal, bribed ACP Sen to plant Subimal's watch on Gopal during the Oct 18 arrest, and cut labels in the morgue"
+      },
+      {
+        "id": "p5",
+        "text": "Learned Gopal's Stanza 14 mania during jail interviews, mailed Subimal a poisoned Rubaiyat page laced with contact digitalis, waited for Gopal to rob the body at Outram Ghat, and erased dental records from the police archive"
+      },
+      {
+        "id": "p6",
+        "text": "Intercepted Subimal at Diamond Harbour jetty on Oct 8, poisoned him with digitalis, transported corpse by boat to Outram Ghat, pulled UL-6 molar on the jetty with pliers, and left briefcase behind to stage a drowning"
+      },
+      {
+        "id": "p7",
+        "text": "Primed Gopal Halder at the clinic (Oct 4) to kill Subimal; Gopal poisoned Subimal's tea with digitalis stolen from the charity ward, and Pranabesh merely covered up the botched autopsy in the morgue after recognizing his own ampoule"
+      },
+      {
+        "id": "p8",
+        "text": "Anirban Mukherjee poisoned Subimal's tea at Outram Ghat with stolen ward digitalis, snipped clothing labels & knocked out UL-6 molar at the pier, dropped briefcase at Diamond Harbour, and Gopal randomly robbed the corpse"
+      },
+      {
+        "id": "p9",
+        "text": "ACP Satyajit Sen discovered Subimal dead from an accidental digitalis overdose, pulled UL-6 molar post-mortem & cut labels in the morgue, and planted Stanza 14 & gave the watch to Gopal to close the Ghat Strangler spree cleanly"
+      },
+      {
+        "id": "p10",
+        "text": "Prof. Indranil Chatterjee primed Gopal with Stanza 14 from his 1924 Rubaiyat, lured Subimal to Outram Ghat & poisoned him with digitalis, and bribed the Senior Morgue Technician to pull UL-6 post-mortem before flying to Oxford"
+      }
+    ],
+    "solutionBreakdown": [
+      "SEPT 28, 1976 \u2014 Municipal auditor Subimal Bose audited the Charity Ward pharmacy, caught missing digitalis ampoules used in Dr. Pranabesh Dutta's secret psychopathic cardiac-timing experiments on unclaimed terminal patients, and gave Pranabesh 7 days.",
+      "OCT 4, 1976 \u2014 While bandaging real serial killer Gopal Halder's infected right hand at the Charity Clinic, Pranabesh learned Gopal's paranoid compulsion around Stanza 14 of the 1924 Rubaiyat and primed him to visit Outram Ghat before dawn on Oct 8.",
+      "OCT 8, 1976 (5:15\u20135:30 AM) \u2014 Pranabesh lured Subimal to Outram Ghat, slipped 'K.B. \u2014 14' into his fob pocket, and poisoned his tea with digitalis. Minutes later, Gopal arrived, saw Stanza 14, stole Subimal's watch from his right wrist, and left his red cloth\u2014believing his curse killed the 'sinner.'",
+      "OCT 8, 1976 (8:30 AM) & OCT 9 \u2014 Alone in the Municipal Morgue before ACP Sen arrived, Pranabesh snipped all clothing labels and extracted Subimal's gold-capped UL-6 molar post-mortem with forceps (dry socket, zero clot\u2014suppressed by Sen for his 1977 medal), while a paid coolie dropped Subimal's briefcase at Diamond Harbour jetty.",
+      "1978 \u2192 2026 \u2014 Prof. Indranil Chatterjee was cleared by his Nov 9, 1976 Oxford return; Malati Devi's dismissed 1978 orderly log ('the quiet doctor who bandaged my hand') fused with the Oct 4 Charity Clinic Register to unmask Dr. Pranabesh Dutta after 50 years."
+    ]
+  }
+}

@@ -1,0 +1,1000 @@
+{
+  "id": "CASE_02_DEAD_HOUR",
+  "number": "02",
+  "title": "The Dead Hour",
+  "subtitle": "Kestrel Penthouse (18th Floor) \u2014 Quarterly Compliance Dinner",
+  "difficulty": "Brutal",
+  "briefing": {
+    "location": "Kestrel Penthouse (18th Floor)",
+    "victim": "Martin Kestrel (59), Managing Partner of Kestrel Risk & Audit.",
+    "discovery": "Found dead at 10:30 PM inside his soundproofed 18th-floor penthouse study during a closed-door quarterly compliance dinner.",
+    "forensics": "Ligature strangulation using thin braided steel wire (zero blood splatter). Forensic Time of Death window: 9:30 PM \u2013 10:30 PM.",
+    "atmosphere": "All executives were required to wear charcoal evening jackets for the board dinner. Martin retired to his study at 9:15 PM to finalize the compliance audit and call federal counsel.",
+    "evidence": [
+      {
+        "id": "ev_email_1012",
+        "title": "10:12 PM Sent Email",
+        "summary": "Dispatched from Martin's corporate email account to federal counsel at 10:12 PM: 'Compliance audit finalized. Calling you now.'",
+        "clueId": "clue_email_1012"
+      },
+      {
+        "id": "ev_maglock_1012",
+        "title": "10:12 PM Mag-Lock Log & Clack",
+        "summary": "Door telemetry logs '10:12 PM \u2014 Mag-Lock Disengaged (Local).' Guests in the adjacent lounge simultaneously heard a loud metallic clack from the study door.",
+        "clueId": "clue_maglock_1012"
+      },
+      {
+        "id": "ev_autolock_959",
+        "title": "9:59 PM Laptop Auto-Lock",
+        "summary": "Workstation audit log on Martin's study laptop reads: 'Auto-Lock Engaged: 9:59 PM (10-min inactivity timeout).' No manual unlock occurred afterward.",
+        "clueId": "clue_autolock_959"
+      },
+      {
+        "id": "ev_steel_wire",
+        "title": "Braided Steel Wire (Missing Frame Wire)",
+        "summary": "Thin braided steel ligature recovered at the scene with zero blood splatter. Matched to the empty backing of a wall frame inside the soundproofed study.",
+        "clueId": "clue_steel_wire"
+      },
+      {
+        "id": "ev_cufflink",
+        "title": "Silver Cufflink Under Study Sofa",
+        "summary": "A single brushed-silver cufflink found beneath the leather sofa near the study doorway. No initials or maker's mark.",
+        "clueId": "clue_cufflink"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "nadia",
+      "name": "Nadia Chen",
+      "silhouette": "nadia",
+      "dossier": {
+        "vitals": "41, Female \u2022 5'5\" \u2022 122 lbs",
+        "occupation": "Current: CFO, Kestrel Risk & Audit \u2022 Prior: Senior Auditor",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal evening jacket, ivory silk blouse"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've been completely transparent with you, Detective. Speak to corporate counsel if you want to repeat yourself.",
+      "stonewallQuestions": [
+        "Walk me through your evening again.",
+        "Are you sure you didn't return to the study?",
+        "Let's revisit the compliance audit."
+      ],
+      "openingLine": "This is a catastrophe for the firm, Detective. I'd rather get the awkward truths out of the way early so you can focus on whoever killed Martin at 10:12.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_nc_timeline",
+              "text": "Walk me through your exact movements between 9:30 PM and 10:30 PM.",
+              "next": "timeline_confess",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_nc_audit",
+              "text": "What was Martin finalizing in the quarterly compliance audit tonight?",
+              "next": "audit_calm",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_nc_embezzle_early",
+              "text": "Did Martin flag $4.2M in shell-vendor embezzlement tied to your office?",
+              "next": "embezzle_deflect",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_nc_cufflink",
+              "text": "We found a silver cufflink under Martin's study sofa. Recognize it?",
+              "next": "cufflink_waste",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "timeline_confess": {
+          "reply": "I'll save you the trouble of catching me in a small lie, Detective. At 9:40 PM I slipped into Martin's study while he stepped into his private washroom and photographed a confidential merger bid on his desk. I was out by 9:45 PM. By 9:55 PM I was in the main lounge with three board guests, and I never left their sight until the body was found at 10:30\u2014including when that door clacked at 10:12.",
+          "clueId": "clue_nadia_940_confess",
+          "options": [
+            {
+              "id": "q_nc_laptop",
+              "text": "While you were in the study at 9:40 PM, did you touch Martin's laptop?",
+              "next": "laptop_deny",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_nc_others",
+              "text": "Did you notice Victor Morales or Dr. Thorne acting strangely tonight?",
+              "next": "others_redirect",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_nc_lounge",
+              "text": "You're certain you were in the lounge from 9:55 PM straight through 10:30 PM?",
+              "next": "lounge_solid",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "audit_calm": {
+          "reply": "Martin kept the final compliance dossier locked to himself, which made half the executive floor nervous. Victor handles regulatory sign-offs, and Aris oversees data security\u2014both of them had private meetings with Martin this week that ended loudly.",
+          "options": [
+            {
+              "id": "q_nc_timeline_2",
+              "text": "Where were you between 9:30 PM and 10:30 PM?",
+              "next": "timeline_confess",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_nc_others_2",
+              "text": "Did you see where Victor or Aris went around 10:10 PM?",
+              "next": "others_redirect",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "embezzle_deflect": {
+          "reply": "That's a reckless accusation, Detective\u2014and a pointless one. Even if Martin and I disagreed on vendor accounting, I was standing in the lounge in front of four witnesses from 9:55 PM through 10:30 PM. Martin emailed federal counsel at 10:12. Check your clock before throwing around indictments.",
+          "options": [
+            {
+              "id": "q_nc_timeline_3",
+              "text": "Then account for your time before 9:55 PM.",
+              "next": "timeline_confess",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_nc_lounge_2",
+              "text": "Who exactly can vouch for you in the lounge at 10:12 PM?",
+              "next": "lounge_solid",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "laptop_deny": {
+          "reply": "Not a single key. I snapped two photos of the paper merger sheet on my phone, heard the washroom faucet shut off, and left immediately at 9:45. I wouldn't know Martin's workstation password even if I wanted to.",
+          "clueId": "clue_nadia_no_laptop",
+          "options": [
+            {
+              "id": "q_nc_others_3",
+              "text": "Who else had a reason to dread Martin's 10:12 PM call to federal counsel?",
+              "next": "others_redirect",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "others_redirect": {
+          "reply": "Victor vanished completely after 10:00 PM\u2014nobody saw him until 10:20, and he came back sweating. And Aris built that soundproofed room and its magnetic lock; if anyone knows how to bypass it at 10:12, it's him.",
+          "options": [
+            {
+              "id": "q_nc_lounge_3",
+              "text": "And your own alibi from 9:55 PM onward?",
+              "next": "lounge_solid",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "lounge_solid": {
+          "reply": "Three visiting board directors and Sonia saw me by the lounge fireplace from 9:55 PM straight to 10:30 PM. We all turned our heads together when the study lock clacked at 10:12. Fire me for photographing a merger bid if you want, Detective\u2014I couldn't have killed Martin.",
+          "options": []
+        },
+        "cufflink_waste": {
+          "reply": "No. A client from Zurich dropped a cufflink in there three days ago during a contract signing. Hardly relevant to tonight.",
+          "options": [
+            {
+              "id": "q_nc_timeline_4",
+              "text": "Fair enough. Walk me through your movements between 9:30 PM and 10:30 PM.",
+              "next": "timeline_confess",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_nadia_949",
+          "requiredClueId": "clue_last_input_949",
+          "startNode": "fu_949_start",
+          "nodes": {
+            "fu_949_start": {
+              "options": [
+                {
+                  "id": "q_nc_fu_1",
+                  "text": "The 10:12 PM email was scheduled server-side at 9:49 PM\u2014the last keyboard input before auto-lock. If you left at 9:45 PM, who typed at 9:49?",
+                  "next": "fu_949_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_949_ans1": {
+              "reply": "...Martin himself, obviously. He came out of the washroom, typed his email, scheduled it for 10:12 for whatever eccentric reason, and walked away. You can't prove I was still in that room at 9:49, Detective.",
+              "options": [
+                {
+                  "id": "q_nc_fu_2",
+                  "text": "Why would Martin schedule an email saying 'Calling you now' for 23 minutes later\u2014timed to the exact minute of the monthly generator test you sign off on as CFO?",
+                  "next": "fu_949_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_949_ans2": {
+              "reply": "That's pure speculation. Yes, finance signs off on the building maintenance calendar, and yes, Martin raised questions yesterday about three offshore vendor invoices totaling four point two million. Accounting discrepancies happen\u2014they don't prove murder. This conversation is over.",
+              "clueId": "clue_nadia_embezzle_slip",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "victor",
+      "name": "Victor Morales",
+      "silhouette": "victor",
+      "dossier": {
+        "vitals": "52, Male \u2022 5'11\" \u2022 190 lbs",
+        "occupation": "Current: General Counsel \u2022 Prior: Defense Attorney",
+        "record": "Record: None \u2022 Official Debt: $45,000 (Mortgage)",
+        "attire": "Wearing: Charcoal evening jacket, crisp white shirt, slate tie"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm an attorney, Detective, and I know when an interrogation is fishing. Nothing further.",
+      "stonewallQuestions": [
+        "Tell me again where you were at 10:12 PM.",
+        "Are you sure nobody saw you on the balcony?",
+        "Let's go over the compliance audit again."
+      ],
+      "openingLine": "Make it brief, Detective. Martin's death puts the entire firm under a federal microscope, and I have fires to put out.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_vm_where_1012",
+              "text": "Nobody can account for you between 10:05 PM and 10:20 PM. Where were you?",
+              "next": "balcony_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_vm_dining",
+              "text": "Who were you with right after the board dinner ended at 9:15 PM?",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vm_audit",
+              "text": "Was there anything in Martin's compliance audit that threatened you personally?",
+              "next": "audit_hostile",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_vm_cufflink",
+              "text": "Does this silver cufflink from under Martin's study sofa belong to you?",
+              "next": "cufflink_snap",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "dining_alibi": {
+          "reply": "I stayed right at the main dining table from 9:20 PM until 10:00 PM sharp\u2014arguing over quarterly liability clauses with two outside directors and the catering captain. Check with all three of them; I didn't leave that dining room for a single second before ten.",
+          "clueId": "clue_victor_dining_alibi",
+          "options": [
+            {
+              "id": "q_vm_after_10",
+              "text": "And after 10:00 PM\u2014where did you disappear to until 10:20?",
+              "next": "balcony_lie",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_vm_nadia_audit",
+              "text": "Did you hear anything about the other executives being flagged in Martin's audit?",
+              "next": "exec_dirt",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "balcony_lie": {
+          "reply": "I stepped into the west washroom because the scallops disagreed with me. No, nobody held my hand in there. Is having a bad stomach a felony now?",
+          "options": [
+            {
+              "id": "q_vm_balcony_press",
+              "text": "Drop the washroom story, Victor. You were out on the 18th-floor balcony from 10:05 to 10:20 PM.",
+              "next": "balcony_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_vm_dining_2",
+              "text": "Where were you before 10:00 PM?",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "balcony_crack": {
+          "reply": "Fine\u2014keep it off the record until my lawyer gets here. I took $600,000 to bury a toxic-waste compliance failure last year, and Martin found the paper trail. At 10:05 PM I used the balcony keycode to slip outside and call my offshore broker to liquidate my accounts before federal counsel arrived. I was freezing on that ledge until 10:20\u2014I never touched Martin's study door.",
+          "clueId": "clue_victor_bribe",
+          "options": [
+            {
+              "id": "q_vm_exec_dirt_2",
+              "text": "Who else on this floor was facing prison if Martin sent that audit?",
+              "next": "exec_dirt",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "audit_hostile": {
+          "reply": "Careful, Detective. You're speaking to General Counsel. Martin audited everyone on this floor\u2014me, Nadia, Aris. If you think I strangled my own partner over a compliance memo, bring a warrant.",
+          "options": [
+            {
+              "id": "q_vm_dining_3",
+              "text": "Just give me your verified timeline from 9:20 PM onward.",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vm_balcony_press_2",
+              "text": "Then explain why you vanished from 10:05 PM to 10:20 PM.",
+              "next": "balcony_lie",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "exec_dirt": {
+          "reply": "Every single one of us had a guillotine hanging overhead. Martin told me yesterday he'd caught $4.2 million routed to shell vendors under Nadia's CFO ledger\u2014and he'd also flagged Aris for leaking proprietary encryption specs to a competitor. Take your pick, Detective.",
+          "clueId": "clue_motive_parity",
+          "options": []
+        },
+        "cufflink_snap": {
+          "reply": "I'm wearing button cuffs, Detective. Look at my wrists before wasting my time.",
+          "options": [
+            {
+              "id": "q_vm_dining_4",
+              "text": "Fair enough. Who were you with between 9:20 PM and 10:00 PM?",
+              "next": "dining_alibi",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "aris",
+      "name": "Dr. Aris Thorne",
+      "silhouette": "aris",
+      "dossier": {
+        "vitals": "46, Male \u2022 6'2\" \u2022 205 lbs",
+        "occupation": "Current: Security Architect \u2022 Prior: Naval Engineer",
+        "record": "Record: 1 Prior Arrest (Assault, Age 24, Dismissed) \u2022 Official Debt: $18,000",
+        "attire": "Wearing: Charcoal evening jacket, dark mock-neck sweater"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've given you the engineering facts and my badge logs. I have nothing else to say.",
+      "stonewallQuestions": [
+        "Walk me through the study mag-lock again.",
+        "Why were you in the corridor at 10:10 PM?",
+        "Are you certain you didn't enter the study?"
+      ],
+      "openingLine": "I designed the security architecture for this entire penthouse, Detective. Ask precise questions and I'll give you precise answers.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_at_timeline",
+              "text": "Where were you between 9:30 PM and 10:15 PM?",
+              "next": "server_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_at_corridor_early",
+              "text": "A witness saw someone matching your jacket enter the study corridor at 10:10 PM.",
+              "next": "corridor_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_at_security",
+              "text": "Explain how the study's soundproofing and magnetic lock work.",
+              "next": "security_specs",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_at_cufflink",
+              "text": "Does this silver cufflink found under the study sofa belong to you?",
+              "next": "cufflink_dry",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "server_alibi": {
+          "reply": "From 9:30 PM until 10:02 PM I was down in the 4th-floor server room running diagnostic patches. My encrypted keycard badge logged me in at 9:30 and logged me out at 10:02, backed up by the elevator camera. After that, I came back up to the 18th floor.",
+          "clueId": "clue_aris_server_alibi",
+          "options": [
+            {
+              "id": "q_at_after_1002",
+              "text": "And after you returned to the 18th floor\u2014were you in the study corridor at 10:10 PM?",
+              "next": "corridor_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_at_security_2",
+              "text": "Can the study's magnetic lock be triggered remotely from the server room?",
+              "next": "security_specs",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "corridor_crack": {
+          "reply": "Yes\u2014that was me at 10:10 PM, and I panicked when the lock clacked at 10:12 and ran back out. Here's why: I sold Kestrel's proprietary encryption keys to a rival firm last month, and I knew Martin's audit had caught it. Earlier at 8:30 PM I'd badged into the study corridor to check a junction box, and at 10:10 I crept back to wipe that 8:30 badge log before Martin could use it against me. I never opened the study door.",
+          "clueId": "clue_aris_confess_1010",
+          "options": [
+            {
+              "id": "q_at_timeline_2",
+              "text": "And where were you between 9:30 PM and 10:02 PM?",
+              "next": "server_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_at_clack",
+              "text": "If you didn't touch the study door at 10:12 PM, why did the mag-lock disengage?",
+              "next": "clack_baffled",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "security_specs": {
+          "reply": "The study is acoustically sealed\u2014triple-pane glass and insulated oak\u2014so nobody in the lounge could hear a struggle inside. The door uses a heavy electromagnetic lock with a local release button inside. It cannot be opened remotely from the 4th-floor server room; any release logs either a badge swipe or 'Disengaged (Local).'",
+          "options": [
+            {
+              "id": "q_at_corridor_2",
+              "text": "Then why were you in the study corridor at 10:10 PM?",
+              "next": "corridor_crack",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_at_timeline_3",
+              "text": "Where were you between 9:30 PM and 10:02 PM?",
+              "next": "server_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "clack_baffled": {
+          "reply": "I assumed Martin hit the inside button right after sending his 10:12 email\u2014that's why I bolted down the corridor before he could see me at the panel. I swear I never set foot inside that room.",
+          "options": []
+        },
+        "cufflink_dry": {
+          "reply": "I wear a mock-neck sweater, Detective. No cuffs, no cufflinks.",
+          "options": [
+            {
+              "id": "q_at_timeline_4",
+              "text": "Where were you between 9:30 PM and 10:02 PM?",
+              "next": "server_alibi",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_aris_power",
+          "requiredClueId": "clue_microwave_1012",
+          "startNode": "fu_power_start",
+          "nodes": {
+            "fu_power_start": {
+              "options": [
+                {
+                  "id": "q_at_fu_power1",
+                  "text": "The kitchen microwave clock blinked at 10:12 PM. What happens to the study mag-lock during a power transfer?",
+                  "next": "fu_power_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_power_ans1": {
+              "reply": "...Wait a second. The building's automated monthly backup generator transfer test runs at 10:12 PM! For two seconds during switchover, main power drops\u2014and by fire code, fail-safe mag-locks automatically release with a loud metallic clack and log 'Disengaged (Local)' without anyone touching the door!",
+              "clueId": "clue_failsafe_drop",
+              "options": [
+                {
+                  "id": "q_at_fu_power2",
+                  "text": "So nobody was exiting the study at 10:12 PM at all?",
+                  "next": "fu_power_ans2",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_power_ans2": {
+              "reply": "Nobody! The clack that scared me out of the corridor at 10:12 was just the generator test dropping the magnet. Whoever killed Martin didn't leave at 10:12\u2014they staged the whole timestamp around the monthly test.",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonia",
+      "name": "Sonia Kapoor",
+      "silhouette": "sonia",
+      "dossier": {
+        "vitals": "33, Female \u2022 5'4\" \u2022 118 lbs",
+        "occupation": "Current: Executive Assistant \u2022 Prior: Systems Administrator",
+        "record": "Record: None \u2022 Official Debt: $28,000 (Student)",
+        "attire": "Wearing: Slate blazer, dark trousers, staff lanyard"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I'm trying to help you sort out the technical logs, not repeat myself in circles. We're done.",
+      "stonewallQuestions": [
+        "Can you explain the IT logs again?",
+        "Tell me again about Victor's whereabouts.",
+        "Let's go over the penthouse systems one more time."
+      ],
+      "openingLine": "I manage Martin's schedule and the penthouse IT systems, Detective. Ask me whatever you need\u2014just please listen closely so we don't repeat topics.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sk_it",
+              "text": "As former SysAdmin, how are Martin's study laptop and corporate email configured?",
+              "next": "it_open",
+              "patienceCost": 0,
+              "topic": "it_systems"
+            },
+            {
+              "id": "q_sk_victor_early",
+              "text": "How did Victor Morales get the private keycode to the 18th-floor balcony?",
+              "next": "victor_defensive",
+              "patienceCost": 0,
+              "topic": "victor_balcony"
+            },
+            {
+              "id": "q_sk_lounge",
+              "text": "You were in the main lounge after dinner\u2014who did you see there?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            },
+            {
+              "id": "q_sk_cufflink",
+              "text": "Any idea whose silver cufflink was under Martin's study sofa?",
+              "next": "cufflink_sk",
+              "patienceCost": 0,
+              "topic": "cufflink"
+            }
+          ]
+        },
+        "it_open": {
+          "reply": "Martin's study workstation enforces a strict 10-minute inactivity auto-lock\u2014once locked, nobody can touch his desktop without his biometric thumbprint. Our corporate mail server, however, runs an enterprise Exchange queue that supports server-side scheduled delivery even if the workstation is asleep or locked.",
+          "clueId": "clue_sonia_it_basics",
+          "options": [
+            {
+              "id": "q_sk_lounge_2",
+              "text": "Who did you see in the main lounge between 9:55 PM and 10:30 PM?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            },
+            {
+              "id": "q_sk_building",
+              "text": "Are there any automated building systems or maintenance schedules on this floor?",
+              "next": "building_cal",
+              "patienceCost": 0,
+              "topic": "building"
+            },
+            {
+              "id": "q_sk_victor_2",
+              "text": "Did Victor Morales ask you for the balcony keycode tonight?",
+              "next": "victor_honest",
+              "patienceCost": 0,
+              "topic": "victor_balcony"
+            }
+          ]
+        },
+        "victor_defensive": {
+          "reply": "Why are you interrogating me about Victor's private life? Fine\u2014we've been seeing each other quietly for six months, and I gave him the balcony code so he could take private calls away from the board. That doesn't make him a killer, and I don't appreciate the insinuation.",
+          "options": [
+            {
+              "id": "q_sk_it_guarded",
+              "text": "Fair enough. Tell me about Martin's study laptop and email setup.",
+              "next": "it_guarded",
+              "patienceCost": 0,
+              "topic": "it_systems"
+            },
+            {
+              "id": "q_sk_lounge_3",
+              "text": "Who was in the main lounge around 10:00 PM?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            }
+          ]
+        },
+        "it_guarded": {
+          "reply": "Standard enterprise security. Ten-minute inactivity auto-lock on the laptop, standard corporate Exchange mail server. Check the IT logs yourself if you want more.",
+          "options": [
+            {
+              "id": "q_sk_building_2",
+              "text": "Any automated building schedules or power tests on the penthouse floor?",
+              "next": "building_cal",
+              "patienceCost": 0,
+              "topic": "building"
+            },
+            {
+              "id": "q_sk_lounge_4",
+              "text": "Who was in the main lounge with you?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            }
+          ]
+        },
+        "victor_honest": {
+          "reply": "Look, please keep this discreet\u2014Victor and I have been quietly dating. He asked me for the balcony code earlier so he could step out for an urgent personal call. He was in the dining room with witnesses right up until 10:00 PM.",
+          "options": [
+            {
+              "id": "q_sk_lounge_5",
+              "text": "And who was in the main lounge from 9:55 PM onward?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            },
+            {
+              "id": "q_sk_building_3",
+              "text": "Who oversees the penthouse building maintenance calendar?",
+              "next": "building_cal",
+              "patienceCost": 0,
+              "topic": "building"
+            }
+          ]
+        },
+        "lounge_obs": {
+          "reply": "Nadia Chen joined the board guests in the lounge at 9:55 PM sharp and stayed right beside the fireplace until 10:30 PM. We all heard the study mag-lock clack at 10:12 PM\u2014she was holding a cup of tea right next to me when it happened.",
+          "clueId": "clue_nadia_lounge_verified",
+          "options": [
+            {
+              "id": "q_sk_it_after_l",
+              "text": "How are Martin's study laptop and corporate email configured?",
+              "next": "it_open",
+              "patienceCost": 0,
+              "topic": "it_systems"
+            },
+            {
+              "id": "q_sk_building_4",
+              "text": "Who manages the building maintenance and power-test schedules?",
+              "next": "building_cal",
+              "patienceCost": 0,
+              "topic": "building"
+            }
+          ]
+        },
+        "building_cal": {
+          "reply": "Building ops sends the monthly maintenance and generator-test calendar directly to the CFO's office for budget sign-off\u2014Nadia Chen approves it every month. Why?",
+          "clueId": "clue_nadia_maint_cal",
+          "options": [
+            {
+              "id": "q_sk_it_after_b",
+              "text": "Tell me about Martin's study laptop and corporate email configuration.",
+              "next": "it_open",
+              "patienceCost": 0,
+              "topic": "it_systems"
+            },
+            {
+              "id": "q_sk_lounge_6",
+              "text": "Who was in the main lounge with you after 9:55 PM?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            }
+          ]
+        },
+        "cufflink_sk": {
+          "reply": "A visiting client from Zurich lost a silver cufflink in the study three days ago. I meant to courier it back to him tomorrow.",
+          "options": [
+            {
+              "id": "q_sk_it_after_c",
+              "text": "How are Martin's study laptop and corporate email configured?",
+              "next": "it_open",
+              "patienceCost": 0,
+              "topic": "it_systems"
+            },
+            {
+              "id": "q_sk_lounge_7",
+              "text": "Who did you see in the main lounge after dinner?",
+              "next": "lounge_obs",
+              "patienceCost": 0,
+              "topic": "lounge"
+            }
+          ]
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_sonia_email",
+          "requiredClueIds": [
+            "clue_autolock_959",
+            "clue_email_1012"
+          ],
+          "startNode": "fu_em_start",
+          "nodes": {
+            "fu_em_start": {
+              "options": [
+                {
+                  "id": "q_sk_fu_em1",
+                  "text": "Martin's laptop auto-locked at 9:59 PM (10-min timeout), yet an email went out at 10:12 PM. Can corporate emails fire while a workstation is locked?",
+                  "next": "fu_em_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_em_ans1": {
+              "reply": "Yes\u2014if someone used server-side Scheduled Send! Think about the math, Detective: if a 10-minute inactivity auto-lock fired at 9:59 PM with no unlock afterward, the absolute last keyboard input on Martin's laptop happened at 9:49 PM. Nobody typed that 10:12 PM email live\u2014it was queued at 9:49 PM!",
+              "clueId": "clue_last_input_949",
+              "options": []
+            }
+          }
+        },
+        {
+          "id": "fu_sonia_power",
+          "requiredClueId": "clue_microwave_1012",
+          "startNode": "fu_pw_start",
+          "nodes": {
+            "fu_pw_start": {
+              "options": [
+                {
+                  "id": "q_sk_fu_pw1",
+                  "text": "The kitchen microwave clock blinked at 10:12 PM. What happens to the study mag-lock during a power transfer?",
+                  "next": "fu_pw_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_pw_ans1": {
+              "reply": "Oh! Tonight is the last Wednesday of the month\u2014the building runs its automated backup generator transfer test at 10:12 PM! For two seconds while power switches over, kitchen clocks blink and our fire-code fail-safe mag-locks drop open with a loud clack, logging 'Disengaged (Local).' Nobody was at that door at 10:12 PM\u2014and Nadia Chen signs off on that exact generator test schedule!",
+              "clueId": "clue_failsafe_drop",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "toby",
+      "name": "Toby Lind",
+      "silhouette": "toby",
+      "dossier": {
+        "vitals": "19, Male \u2022 5'9\" \u2022 150 lbs",
+        "occupation": "Current: Part-Time Catering Server & Engineering Student \u2022 Prior: None",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black catering vest, white rolled-sleeve shirt"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I'm just a part-time server, sir. I already told you everything I saw.",
+      "stonewallQuestions": [
+        "Are you sure you didn't recognize the person in the corridor?",
+        "Tell me again what happened in the kitchen.",
+        "Did you see anything else near the study?"
+      ],
+      "openingLine": "Uh, hi Detective. I'm just working catering for the night\u2014I didn't go anywhere near Mr. Kestrel's office, I swear.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_tl_kitchen",
+              "text": "Relax, you're not a suspect. Did anything weird happen in the kitchen or hallway\u2014power flickers, odd noises?",
+              "next": "kitchen_open",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tl_corridor",
+              "text": "Did you see anyone walking near the study wing between 9:40 PM and 10:15 PM?",
+              "next": "corridor_shy",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_tl_whisky_early",
+              "text": "A $1,200 bottle of Japanese whisky is missing from the bar. Were you hiding in the service alcove with it?",
+              "next": "whisky_panic",
+              "patienceCost": 3
+            },
+            {
+              "id": "q_tl_cufflink",
+              "text": "Did you see anyone drop a silver cufflink tonight?",
+              "next": "cufflink_toby",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "kitchen_open": {
+          "reply": "Actually, yeah\u2014as an engineering student it caught my eye right away. At exactly 10:12 PM, right when everyone heard that loud metallic clack down the hall, the kitchen microwave clock blinked out and reset to flashing 12:00. Like a quick two-second power hiccup.",
+          "clueId": "clue_microwave_1012",
+          "options": [
+            {
+              "id": "q_tl_alcove_gentle",
+              "text": "Good catch. Earlier, around 9:45 to 10:10 PM, did you see anyone near the study wing?",
+              "next": "alcove_sightings",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tl_jackets",
+              "text": "Could you tell which executive was walking near the study?",
+              "next": "alcove_sightings",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "corridor_shy": {
+          "reply": "I mean... I was taking a five-minute break in the service alcove near the study wing around 9:45 PM. Please don't tell the catering manager\u2014I wasn't supposed to be back there.",
+          "options": [
+            {
+              "id": "q_tl_alcove_2",
+              "text": "Your break is safe with me. Who did you see from that alcove?",
+              "next": "alcove_sightings",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tl_kitchen_2",
+              "text": "Did you notice any power flickers or odd things in the kitchen around 10:12 PM?",
+              "next": "kitchen_open",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "alcove_sightings": {
+          "reply": "Okay, promise not to bust me for sneaking a break? From the service alcove, I saw someone in a charcoal evening jacket slip OUT of the study at exactly 9:50 PM, briskly wiping their hands on a cloth napkin. Then at 10:10 PM, I saw someone in a charcoal evening jacket hurry INTO the study corridor\u2014couldn't see either face from that angle, and all three executives wear the exact same charcoal jackets.",
+          "clueId": "clue_toby_sightings",
+          "options": [
+            {
+              "id": "q_tl_kitchen_3",
+              "text": "And back in the kitchen at 10:12 PM\u2014did anything unusual happen?",
+              "next": "kitchen_open",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tl_napkin",
+              "text": "You're sure the 9:50 PM person was wiping their hands on a napkin as they came out?",
+              "next": "napkin_confirm",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "napkin_confirm": {
+          "reply": "Yeah, positive\u2014rubbing their palms and fingers with a white napkin like they'd just handled something dusty or tight, then tossing it in the linen chute before walking calmly toward the lounge.",
+          "options": []
+        },
+        "whisky_panic": {
+          "reply": "Whoa\u2014what?! No! I didn't steal any whisky! Look, if you're going to blame the catering kid for missing booze, I'm not saying another word until my supervisor gets here.",
+          "options": [
+            {
+              "id": "q_tl_calm_down",
+              "text": "Forget the bottle\u2014I'm investigating a murder. Did anything weird happen in the kitchen around 10:12 PM?",
+              "next": "kitchen_open",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_tl_press_whisky",
+              "text": "Don't lie to me, Toby. Empty your locker.",
+              "next": "whisky_lock",
+              "patienceCost": 2
+            }
+          ]
+        },
+        "whisky_lock": {
+          "reply": "I'm done talking to you, sir. Call my manager.",
+          "options": []
+        },
+        "cufflink_toby": {
+          "reply": "No sir, haven't seen any cufflinks. Just plates and glasses.",
+          "options": [
+            {
+              "id": "q_tl_kitchen_4",
+              "text": "Did you notice any power flickers or odd things in the kitchen tonight?",
+              "next": "kitchen_open",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritId": "nadia",
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Covering up $4.2M in shell-vendor embezzlement flagged in Martin's compliance audit"
+      },
+      {
+        "id": "m2",
+        "text": "Covering up $600k in toxic-waste compliance bribes"
+      },
+      {
+        "id": "m3",
+        "text": "Covering up the sale of proprietary encryption keys to a rival firm"
+      },
+      {
+        "id": "m4",
+        "text": "Sabotaging a rival corporate merger bid"
+      },
+      {
+        "id": "m5",
+        "text": "Silencing blackmail over a secret office affair"
+      },
+      {
+        "id": "m6",
+        "text": "Executing a hostile takeover of Kestrel Risk & Audit"
+      },
+      {
+        "id": "m7",
+        "text": "Revenge for a past dismissal or blocked promotion"
+      },
+      {
+        "id": "m8",
+        "text": "Collecting a key-man corporate life insurance payout"
+      },
+      {
+        "id": "m9",
+        "text": "Covering up the theft of rare penthouse spirits"
+      },
+      {
+        "id": "m10",
+        "text": "Retaliating against an internal whistleblower report"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Strangled Martin with picture wire at 9:46 PM, scheduled the 10:12 PM email at 9:49 PM, exited at 9:50 PM, and exploited the 10:12 PM generator-test fail-safe mag-lock drop"
+      },
+      {
+        "id": "p2",
+        "text": "Strangled Martin at 10:12 PM and escaped onto the 18th-floor balcony using a stolen keycode"
+      },
+      {
+        "id": "p3",
+        "text": "Strangled Martin at 10:10 PM, manually disengaged the mag-lock, and wiped corridor keycard logs"
+      },
+      {
+        "id": "p4",
+        "text": "Remote-hacked the study mag-lock from the 4th-floor server room and poisoned his drink"
+      },
+      {
+        "id": "p5",
+        "text": "Bribed catering staff to unlock the study at 10:12 PM and stage the wire ligature"
+      },
+      {
+        "id": "p6",
+        "text": "Struck Martin with a heavy object (dropping a silver cufflink) and sent the 10:12 PM email live"
+      },
+      {
+        "id": "p7",
+        "text": "Bribed IT to spoof the 10:12 PM email header and suffocated Martin at 10:15 PM"
+      },
+      {
+        "id": "p8",
+        "text": "Strangled Martin at 9:40 PM and hid inside the study until the 10:12 PM lock release"
+      },
+      {
+        "id": "p9",
+        "text": "Laced Martin's dinner wine with a paralytic and staged ligature marks at 10:12 PM"
+      },
+      {
+        "id": "p10",
+        "text": "Staged a suicide using study drapery cord after locking the door from the inside"
+      }
+    ],
+    "solutionBreakdown": [
+      "9:20\u201310:02 PM \u2014 Both red herrings are airtight during the true murder window: Victor Morales was with witnesses in the dining room until 10:00 PM, and Dr. Aris Thorne was badge-logged inside the 4th-floor server room until 10:02 PM.",
+      "9:40\u20139:46 PM \u2014 During her 'confessed' merger-bid visit, Nadia Chen strangled Martin Kestrel at 9:46 PM inside the soundproofed study using braided picture-hanging wire from a wall frame (zero blood splatter).",
+      "9:49 PM \u2014 Using Martin's unlocked laptop, Nadia queued a server-side scheduled email ('Calling you now') for 10:12 PM\u2014timed to the monthly backup generator test she approves as CFO. Ten minutes of inactivity triggered the 9:59 PM Auto-Lock.",
+      "9:50\u20139:55 PM \u2014 Nadia exited wiping her hands on a napkin (seen by Toby Lind as a charcoal jacket) and joined board witnesses in the lounge by 9:55 PM.",
+      "10:12 PM \u2014 The 2-second backup generator transfer flickered the kitchen microwave, dropped the fail-safe mag-lock with a loud clack ('Disengaged (Local)'), and coincided with the scheduled email\u2014fabricating a murder window while Nadia stood in front of witnesses."
+    ]
+  }
+}

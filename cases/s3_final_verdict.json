@@ -10,7 +10,7 @@
   "nightConfig": {
     "startMinutes": 1410,
     "curfewMinutes": 1710,
-    "travelStepMinutes": 30,
+    "travelStepMinutes": 45,
     "hubLocationId": "loc_1_lockup",
     "deadDropName": "Howrah Bookstall Locker #7 (Safe Dead-Drop)"
   },
@@ -201,7 +201,23 @@
       "npcIds": [
         "s3_nirmal",
         "s3_harish"
-      ]
+      ],
+      "torchedBriefing": {
+        "location": "Kidderpore Dockyard \u2014 Shed 9 (GUTTED OVERNIGHT)",
+        "victim": "Shed 9 was destroyed overnight by a sudden petrol-free flash blast during the monsoon downpour.",
+        "discovery": "Every unbacked shipping manifest and original Ward C courier slip inside the shed was reduced to ash. Halder beat you to it.",
+        "forensics": "Directly beneath the rusted skylight leak sits a mound of wet white chalky powder with a sharp garlic-like odor\u2014zero petrol or bomb residue.",
+        "atmosphere": "Harbour fire tape flutters in the wind. Call Capt. Arjun Nair on your Burner Phone to ID the blast, and talk to Nirmal Sen\u2014he may have kept a pocket carbon copy.",
+        "evidence": [
+          {
+            "id": "s3_ev_shed9_ash",
+            "title": "Charred Shed 9 Ruins (White Chalky Powder & Garlic Odor)",
+            "summary": "Shed 9 was gutted overnight by a petrol-free flash blast during the rain, leaving wet white chalky residue and a garlic odor beneath the skylight leak.",
+            "clueId": "s3_clue_shed9_carbide",
+            "critical": false
+          }
+        ]
+      }
     },
     {
       "id": "loc_5_archive",
@@ -209,10 +225,8 @@
       "name": "Alipore Medical Archive",
       "area": "Alipore \u2022 Off-Site Night Annex",
       "startsUnlocked": false,
-      "requiredClueIds": [
-        "s3_clue_wardc_receipt"
-      ],
-      "unlockHint": "Requires: Alipore Jail Ward C Courier Receipt from Shed 9.",
+      "requiredClueIds": [],
+      "unlockHint": "Requires: Alipore Jail Ward C Courier Receipt (or Nirmal's pocket carbon copy if Shed 9 was burned).",
       "patrolWindow": [
         1560,
         1620
@@ -244,6 +258,10 @@
       "npcIds": [
         "s3_alok",
         "s3_dipak"
+      ],
+      "requiredAnyClueIds": [
+        "s3_clue_wardc_receipt",
+        "s3_clue_wardc_backup"
       ]
     },
     {
@@ -381,9 +399,10 @@
       "startsUnlocked": false,
       "requiredClueIds": [
         "s3_clue_cloned_sim",
-        "s3_clue_transfer_order"
+        "s3_clue_transfer_order",
+        "s3_clue_daylight_ready"
       ],
-      "unlockHint": "Requires: Cloned SIM Diagnostic + 3:00 PM Black-Site Transfer Warning from Act 8.",
+      "unlockHint": "Requires: Cloned SIM Trace + 3:00 PM Transfer Warning, THEN tap 'Return to Cell 4' to plant the decoy ping for 2:15 PM.",
       "isDaylight": true,
       "daylightLabel": "2:15 PM \u2014 BROAD DAYLIGHT",
       "patrolWindow": null,
@@ -681,7 +700,7 @@
           ]
         },
         "tarun_schedule": {
-          "reply": "Good. Keep your eyes on the clock\u2014every travel hop across the city takes 30 minutes, and you MUST be back in Cell 4 before 4:30 AM. I've marked the active Police Patrol Windows on your City Map, plus a safe abandoned locker at Howrah Bookstall #7 where you should back up critical evidence before dawn.",
+          "reply": "Good. Keep your eyes on the clock\u2014every travel hop across the city takes 45 minutes, and you MUST be back in Cell 4 before 4:30 AM. I've marked the active Police Patrol Windows on your City Map, plus a safe abandoned locker at Howrah Bookstall #7 where you MUST stash copies of critical evidence before returning to Cell 4\u2014otherwise Halder will find and burn whatever you left unbacked.",
           "clueId": "s3_clue_patrol_schedule",
           "options": []
         }
@@ -952,7 +971,30 @@
           "options": []
         }
       },
-      "followUpTrees": []
+      "followUpTrees": [
+        {
+          "id": "fu_nirmal_burned_backup",
+          "requiredClueId": "s3_clue_shed9_carbide",
+          "startNode": "fu_nb_start",
+          "nodes": {
+            "fu_nb_start": {
+              "options": [
+                {
+                  "id": "q_ns_burned_copy",
+                  "text": "Halder torched Shed 9 overnight with a rainwater flash blast and burned the original manifests! Please tell me you kept a secondary copy of the Ward C courier receipt.",
+                  "next": "fu_nb_reply",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_nb_reply": {
+              "reply": "*Shaking, pulls a crumpled carbon sheet from his windbreaker* Thank God I pocketed my shift carbon-copy before leaving! Here\u2014this is the duplicate Alipore Central Jail Ward C courier receipt and customs seal number. Stash it at your Dead-Drop right now before Halder comes for me too!",
+              "clueId": "s3_clue_wardc_backup",
+              "options": []
+            }
+          }
+        }
+      ]
     },
     {
       "id": "s3_harish",

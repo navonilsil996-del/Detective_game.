@@ -416,7 +416,6 @@
       "area": "B.B.D. Bagh \u2022 3:30 PM Live Hearing",
       "startsUnlocked": false,
       "requiredClueIds": [
-        "s3_clue_star_ruby",
         "s3_clue_cleaner_packet"
       ],
       "unlockHint": "Requires: Recovered Sovereign Star Ruby + Cleaner's Coded Packet from Act 9.",

@@ -1,0 +1,1996 @@
+{
+  "id": "SEASON_03_FINAL_VERDICT",
+  "season": 3,
+  "number": "S3-FINALE",
+  "title": "The Final Verdict",
+  "subtitle": "Presidency Lockup \u2192 Calcutta High Court (10-Act Interactive Novel)",
+  "difficulty": "Unsolvable",
+  "novelMode": true,
+  "verdictMode": "GRAND_VERDICT",
+  "nightConfig": {
+    "startMinutes": 1410,
+    "curfewMinutes": 1710,
+    "travelStepMinutes": 30,
+    "hubLocationId": "loc_1_lockup",
+    "deadDropName": "Howrah Bookstall Locker #7 (Safe Dead-Drop)"
+  },
+  "locations": [
+    {
+      "id": "loc_1_lockup",
+      "act": 1,
+      "name": "Presidency Lockup (Cell 4)",
+      "area": "Alipore \u2022 Central Lockup",
+      "startsUnlocked": true,
+      "unlockHint": "Starting Hub & Night Curfew Anchor (Return before 4:30 AM).",
+      "isHub": true,
+      "patrolWindow": null,
+      "briefing": {
+        "location": "Presidency Lockup \u2014 Cell 4 (7:00 AM Raid \u2192 11:30 PM)",
+        "victim": "Accused: YOU. Arrested at dawn for stealing the \u20b9180 Crore Sovereign Star Ruby from the National Heritage Vault.",
+        "discovery": "Police raided your flat at 7:00 AM with a signed warrant and a latent fingerprint card supposedly lifted from the vault glass. You have zero memory of ever touching that case.",
+        "forensics": "The arrest warrant carries a digital court-clerk timestamp from 7:00 PM last night\u2014twelve hours BEFORE the museum even reported the ruby missing.",
+        "atmosphere": "Your cell bars are cold. Keep your voice level: arguing with brass puts you in solitary, and arrogant demands will close the only door out of here tonight.",
+        "evidence": [
+          {
+            "id": "s3_ev_warrant",
+            "title": "Arrest Warrant (7:00 PM Timestamp)",
+            "summary": "Signed by DCP Rajarshi Mitra. The clerk's time-stamp reads 7:00 PM yesterday\u201412 full hours before the National Heritage Vault reported any theft.",
+            "clueId": "s3_clue_warrant_anomaly",
+            "critical": true
+          },
+          {
+            "id": "s3_ev_print",
+            "title": "Latent Fingerprint Card (Vault Glass)",
+            "summary": "Your right thumbprint lifted from the ruby display case\u2014yet the outer ridge rim carries an unnatural uniform oval smear.",
+            "clueId": "s3_clue_smudged_print",
+            "critical": false
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_mitra",
+        "s3_devraj",
+        "s3_tarun"
+      ]
+    },
+    {
+      "id": "loc_2_vault",
+      "act": 2,
+      "name": "National Heritage Vault",
+      "area": "Park Street \u2022 Museum Service Yard",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_warrant_anomaly",
+        "s3_clue_night_pass"
+      ],
+      "unlockHint": "Requires: Warrant Timestamp Anomaly + Midnight Night-Pass from Lockup.",
+      "patrolWindow": [
+        1470,
+        1515
+      ],
+      "patrolLabel": "12:30 AM \u2013 1:15 AM",
+      "recognitionEvent": {
+        "id": "rec_loc2_passerby",
+        "triggerOnVisit": true,
+        "speaker": "Late Passerby (Local Journalist)",
+        "text": "A man in a rain jacket pauses under the sodium lamp beside the loading bay, squinting at your face: 'Wait a second... aren't you the detective from the morning news?!'",
+        "seconds": 10
+      },
+      "briefing": {
+        "location": "National Heritage Vault \u2014 Service Yard & Loading Bay",
+        "victim": "Missing Asset: The \u20b9180 Crore Sovereign Star Ruby (vanished overnight from the sealed glass plinth).",
+        "discovery": "Zero forced entry on the main steel doors. High above the plinth sits a 1920s brass air-duct flange.",
+        "forensics": "A faint, translucent, slightly sticky polymer film coats the inner lip of the air-duct hatch. Beside the plinth glass lies a faint circular silicone lifting-cup halo.",
+        "atmosphere": "Sodium lamps buzz over wet cobblestones. Keep your tone gentle with the night staff\u2014if anyone panics and bolts for the front gate, you're finished.",
+        "evidence": [
+          {
+            "id": "s3_ev_duct_film",
+            "title": "Translucent Polymer Film (1920s Air-Duct Hatch)",
+            "summary": "A faint, slightly damp translucent polymer residue clings to the interior lip of the overhead air-duct hatch above the ruby plinth. Zero tool scratches.",
+            "clueId": "s3_clue_duct_film",
+            "critical": true
+          },
+          {
+            "id": "s3_ev_silicone",
+            "title": "Circular Silicone Halo (Plinth Glass)",
+            "summary": "A faint ring around your latent print suggests a gel/silicone transfer stamp lifted from a porcelain cup rather than direct finger contact.",
+            "clueId": "s3_clue_silicone_stamp",
+            "critical": false
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_ratan",
+        "s3_suresh_h"
+      ]
+    },
+    {
+      "id": "loc_3_tenement",
+      "act": 3,
+      "name": "Howrah Tenement #14",
+      "area": "Howrah \u2022 2nd Floor Flat",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_bikram_address"
+      ],
+      "unlockHint": "Requires: Missing Vault Guard Bikram Pal's Tenement Address.",
+      "patrolWindow": [
+        1530,
+        1575
+      ],
+      "patrolLabel": "1:30 AM \u2013 2:15 AM",
+      "recognitionEvent": {
+        "id": "rec_loc3_stairwell",
+        "triggerOnVisit": true,
+        "speaker": "Heavy Footsteps on the Stairwell",
+        "text": "Minutes after your burner phone connects, heavy wet boots pound up the narrow concrete stairwell\u2014and a door bolt clicks upstairs. Someone just tracked you to Tenement #14!",
+        "seconds": 10,
+        "requireBurnerPing": true
+      },
+      "briefing": {
+        "location": "Howrah Tenement #14 \u2014 Bikram Pal's 2nd-Floor Flat",
+        "victim": "Bikram Pal (41), resigned Heritage Vault night-guard. Found slumped dead beside a low table inside his unlocked flat.",
+        "discovery": "Zero bruises, zero struggle, zero odor of poison. A half-drunk mug of lukewarm tea sits beside his elbow.",
+        "forensics": "Sudden fatal bradycardia / cardiac collapse; preliminary field strip shows zero common narcotics or cyanides. Inside his coat pocket sits a damp, torn coat-check stub.",
+        "atmosphere": "Rain drips down the stairwell. A nosy neighbor watches through a cracked latch\u2014do not linger or pick a fight.",
+        "evidence": [
+          {
+            "id": "s3_ev_bikram_tea",
+            "title": "Lukewarm Tea Mug & Clean Field Screen",
+            "summary": "Bikram collapsed beside his tea with sudden severe heart-rate drop (bradycardia), zero external marks, and a clean standard field tox strip.",
+            "clueId": "s3_clue_bikram_tea",
+            "critical": true
+          },
+          {
+            "id": "s3_ev_coat_stub",
+            "title": "Torn Coat-Check Stub (Kidderpore \u2014 Shed 9)",
+            "summary": "Found deep in Bikram's wet coat pocket: a heavy cardstock claim stub stamped 'KIDDERPORE DOCKS \u2014 BERTH SHED 9.'",
+            "clueId": "s3_clue_shed9_stub",
+            "critical": true
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_gita",
+        "s3_subhash"
+      ]
+    },
+    {
+      "id": "loc_4_dockyard",
+      "act": 4,
+      "name": "Kidderpore Dockyard (Shed 9)",
+      "area": "Kidderpore \u2022 Riverfront Quay",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_shed9_stub"
+      ],
+      "unlockHint": "Requires: Torn Coat-Check Stub (Shed 9, Kidderpore).",
+      "patrolWindow": [
+        1590,
+        1650
+      ],
+      "patrolLabel": "2:30 AM \u2013 3:30 AM",
+      "tamperOnNextNight": {
+        "protectedByClueId": "s3_clue_wardc_receipt",
+        "torchedNote": "Shed 9 was gutted overnight by a sudden petrol-free flash blast during the rain\u2014leaving only wet white chalky powder and a faint garlic odor beside the roof leak.",
+        "torchedClueId": "s3_clue_shed9_carbide"
+      },
+      "briefing": {
+        "location": "Kidderpore Dockyard \u2014 Shed 9",
+        "victim": "Leased corrugated-iron customs warehouse on the quiet southern quay.",
+        "discovery": "Inside sit crates of custom brass canisters registered to an old maritime shell firm\u2014and a stack of strange laundry/courier slips stamped with a State Home Ministry port-clearance seal.",
+        "forensics": "Notice the weather: heavy monsoon rain leaks through a rusted skylight panel. Back up critical manifests at your Safe Dead-Drop before ending the night, or they may not survive till tomorrow.",
+        "atmosphere": "Harbour searchlights sweep the pier. Keep the night manifest clerk calm; arguing with the gate watchman brings Harbour Police fast.",
+        "evidence": [
+          {
+            "id": "s3_ev_manifest",
+            "title": "Shed 9 Maritime Shell Manifest (Port Seal)",
+            "summary": "Custom brass transit canisters leased under 'Hooghly Marine Logistics'\u2014a dormant shell firm previously linked to old riverfront port-clearance files, stamped with a State Home Ministry seal.",
+            "clueId": "s3_clue_shell_manifest",
+            "critical": true
+          },
+          {
+            "id": "s3_ev_wardc_slip",
+            "title": "Alipore Central Jail \u2014 Ward C Courier Receipt",
+            "summary": "Stuck beneath the shipping ledger: a recurring Thursday courier receipt routing sealed medical-wing laundry packets straight out of Alipore Central Jail, Ward C.",
+            "clueId": "s3_clue_wardc_receipt",
+            "critical": true
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_nirmal",
+        "s3_harish"
+      ]
+    },
+    {
+      "id": "loc_5_archive",
+      "act": 5,
+      "name": "Alipore Medical Archive",
+      "area": "Alipore \u2022 Off-Site Night Annex",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_wardc_receipt"
+      ],
+      "unlockHint": "Requires: Alipore Jail Ward C Courier Receipt from Shed 9.",
+      "patrolWindow": [
+        1560,
+        1620
+      ],
+      "patrolLabel": "2:00 AM \u2013 3:00 AM",
+      "briefing": {
+        "location": "Alipore Medical Archive \u2014 Night Records Annex",
+        "victim": "Off-site prison infirmary records vault storing six-month Ward C transfer sheets and pharmacy carbon copies.",
+        "discovery": "Names on the Ward C transfer sheet are redacted to six numeric case-docket codes: INM-108, INM-107, INM-209, INM-208, INM-206, and INM-210\u2014all rotated into Ward C on overlapping Thursdays under a Home Ministry signature.",
+        "forensics": "Several carbon-copy medical prescriptions carry strange non-clinical margin shorthand and share the exact same rare watermark paper stock (Ink-Lot #44B) as your forged arrest warrant.",
+        "atmosphere": "The night clerk has never seen your face, but he listens to crime radio\u2014keep your questions brief and clinical.",
+        "evidence": [
+          {
+            "id": "s3_ev_wardc_ledger",
+            "title": "Redacted Ward C Transfer Sheet (6 Docket Codes)",
+            "summary": "Six inmates\u2014coded only as INM-108, INM-107, INM-209, INM-208, INM-206, and INM-210\u2014were transferred to Ward C on overlapping Thursdays under a direct State Home Ministry authorization stamp.",
+            "clueId": "s3_clue_wardc_codes",
+            "critical": true
+          },
+          {
+            "id": "s3_ev_coded_rx",
+            "title": "Coded Ward C Prescription Slips & Ink-Lot #44B",
+            "summary": "Carbon-copy prescriptions filled with cryptic dosage abbreviations ('PVA-14s / TETRA-0 / H2SO4-2.5h / CaC2-RAIN'). Paper stock matches Ink-Lot #44B\u2014supplied solely to a 24-hour basement print shop in Salt Lake.",
+            "clueId": "s3_clue_inklot_44b",
+            "critical": true
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_alok",
+        "s3_dipak"
+      ]
+    },
+    {
+      "id": "loc_6_printshop",
+      "act": 6,
+      "name": "Salt Lake Print Shop",
+      "area": "Salt Lake \u2022 Sector V Basement",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_inklot_44b"
+      ],
+      "unlockHint": "Requires: Coded Ink-Lot #44B Paper Stock Trace from Archive.",
+      "patrolWindow": [
+        1620,
+        1665
+      ],
+      "patrolLabel": "3:00 AM \u2013 3:45 AM",
+      "midActDeath": {
+        "triggerOnTalkNpcId": "s3_subir",
+        "killNpcId": "s3_subir",
+        "modalBadge": "MID-ACT ACCIDENT \u2014 BASEMENT PRESS",
+        "modalTitle": "Counterweight Snap \u2014 Subir Das Crushed",
+        "modalBody": "Before Subir Das can finish naming his client, a sharp snap cracks overhead! The braided hemp strap holding the 60 kg iron press counterweight parts cleanly\u2014crushing Subir instantly. Seconds later, police sirens wail down Sector V! Grab what you can from his apprentice and inspect the frayed strap.",
+        "grantClueId": "s3_clue_subir_strap"
+      },
+      "briefing": {
+        "location": "Salt Lake Print Shop \u2014 24-Hour Basement Press",
+        "victim": "Subir Das (50), commercial printer who stocks Ink-Lot #44B watermark paper.",
+        "discovery": "Metal offset plates in the wash basin match the exact forged \u20b94 Crore offshore bank statements entered into evidence against you.",
+        "forensics": "If the counterweight strap snaps, examine its frayed ends closely\u2014dark, powdery fibers with zero knife or saw marks.",
+        "atmosphere": "Ink fumes hang heavy in the basement. Every time you get close to a witness, disaster strikes minutes later.",
+        "evidence": [
+          {
+            "id": "s3_ev_plate",
+            "title": "Forged \u20b94 Cr Offshore Statement Offset Plate",
+            "summary": "Freshly washed zinc plate used to print the fake \u20b94 Crore offshore wire statements pinning the ruby heist on you.",
+            "clueId": "s3_clue_forged_plate",
+            "critical": true
+          },
+          {
+            "id": "s3_ev_strap",
+            "title": "Frayed Press Counterweight Strap (Dark Powdery Ends)",
+            "summary": "The heavy braided hemp strap snapped cleanly ten feet up with zero knife or saw marks; frayed ends look dark and powdery.",
+            "clueId": "s3_clue_press_strap",
+            "critical": true
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_subir",
+        "s3_raju"
+      ]
+    },
+    {
+      "id": "loc_7_estate",
+      "act": 7,
+      "name": "Riverfront Estate",
+      "area": "Ballygunge \u2022 Minister's Bungalow",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_torn_stub"
+      ],
+      "unlockHint": "Requires: Torn Bank Routing Stub rescued from Salt Lake Print Shop.",
+      "patrolWindow": [
+        1500,
+        1560
+      ],
+      "patrolLabel": "1:00 AM \u2013 2:00 AM",
+      "recognitionEvent": {
+        "id": "rec_loc7_caterer",
+        "triggerOnVisit": true,
+        "speaker": "Gala Caterer (Service Corridor)",
+        "text": "A waiter carrying silver trays freezes dead in the service pantry, staring straight at your face: 'Wait\u2014that's the fugitive detective from the front page! Security!!'",
+        "seconds": 10
+      },
+      "briefing": {
+        "location": "Riverfront Estate \u2014 Service Terrace & Boathouse",
+        "victim": "Private bungalow of State Home Minister Subhashish Banerjee during a closed-door political gala.",
+        "discovery": "The torn bank routing stub from Salt Lake traces directly to a private disbursement account managed from this estate's back office.",
+        "forensics": "High security and heavy press presence on the main lawn. Slip into the service wing and approach the Minister's Private Secretary without triggering the boathouse guard.",
+        "atmosphere": "Chandeliers glow beyond the garden hedges. One loud word here brings an armed escort down on your head.",
+        "evidence": [
+          {
+            "id": "s3_ev_estate_gate",
+            "title": "Boathouse Shift Roster (1:00\u20132:00 AM Sweep)",
+            "summary": "Private estate guards sweep the terrace and boathouse jetty strictly between 1:00 AM and 2:00 AM.",
+            "clueId": "s3_clue_estate_roster",
+            "critical": false
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_sanjay_k",
+        "s3_boathouse_guard"
+      ]
+    },
+    {
+      "id": "loc_8_telecom",
+      "act": 8,
+      "name": "Park Street Telecom Hub",
+      "area": "Park Street \u2022 Switching Relay",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_voice_memo"
+      ],
+      "unlockHint": "Requires: Minister's Voice Memo ('Midnight Desk Leash') from Riverfront Estate.",
+      "patrolWindow": null,
+      "patrolLabel": "No Street Patrol (Watch Dawn Raid)",
+      "briefing": {
+        "location": "Park Street Telecom Hub \u2014 Retired Engineer's Workshop",
+        "victim": "Your own Burner Phone sits warm in your palm. Every single ambush happened right after you used it.",
+        "discovery": "Retired switching engineer Biman Roy runs an offline IMEI/IMSI diagnostic bench that can detect silent tower-level SIM mirror-cloning.",
+        "forensics": "Remember: the voice memo only named 'our man on the midnight lockup desk.' Both SI Devraj Sen and HC Tarun Ghosh work that midnight desk\u2014trust no one until the hardware speaks.",
+        "atmosphere": "Rain hammers the tin awning. Whatever Biman finds on this SIM card will decide whether you survive tomorrow afternoon.",
+        "evidence": [
+          {
+            "id": "s3_ev_burner_sim",
+            "title": "Your Burner Phone SIM Card (Live Diagnostic)",
+            "summary": "Handed to you inside Presidency Lockup on Night 1. Every specialist call and text routed through this SIM.",
+            "clueId": "s3_clue_sim_inspected",
+            "critical": false
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_biman",
+        "s3_tarun_act8"
+      ]
+    },
+    {
+      "id": "loc_9_esplanade",
+      "act": 9,
+      "name": "Esplanade Tram Depot (2:15 PM)",
+      "area": "Esplanade \u2022 Broad Daylight",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_cloned_sim",
+        "s3_clue_transfer_order"
+      ],
+      "unlockHint": "Requires: Cloned SIM Diagnostic + 3:00 PM Black-Site Transfer Warning from Act 8.",
+      "isDaylight": true,
+      "daylightLabel": "2:15 PM \u2014 BROAD DAYLIGHT",
+      "patrolWindow": null,
+      "briefing": {
+        "location": "Presidency Jail Yard \u2192 Esplanade Tram Depot (2:15 PM BROAD DAYLIGHT)",
+        "victim": "THE DAYLIGHT FLIP: You left a fake ping on the cloned Burner Phone sending the traitor and the cleaner racing to Kidderpore\u2014while HC Tarun Ghosh jams the 2:15 PM afternoon yard log.",
+        "discovery": "Wearing a borrowed court-clerk coat and spectacles, you must cut through Esplanade in broad daylight, reach Tram Depot Locker #14, and intercept the final drop before the 3:00 PM cell check exposes your empty cell.",
+        "forensics": "Stay off the main Chowringhee avenue\u2014DCP Mitra's daytime patrol vans sit at every signal. Take the tram-yard cut-through and keep your head down.",
+        "atmosphere": "Tram bells clang in bright afternoon sun. One wrong street turn or one loud scene at the locker counter ends everything.",
+        "evidence": [
+          {
+            "id": "s3_ev_decoy_ping",
+            "title": "Decoy Midnight Ping Log (Kidderpore Pier)",
+            "summary": "Your decoy text successfully lured the cloned-SIM receiver and outside courier away from Esplanade until 2:45 PM.",
+            "clueId": "s3_clue_decoy_active",
+            "critical": false
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_tarun_act9",
+        "s3_depot_clerk",
+        "s3_halder"
+      ]
+    },
+    {
+      "id": "loc_10_court",
+      "act": 10,
+      "name": "Calcutta High Court (Courtroom 1)",
+      "area": "B.B.D. Bagh \u2022 3:30 PM Live Hearing",
+      "startsUnlocked": false,
+      "requiredClueIds": [
+        "s3_clue_star_ruby",
+        "s3_clue_cleaner_packet"
+      ],
+      "unlockHint": "Requires: Recovered Sovereign Star Ruby + Cleaner's Coded Packet from Act 9.",
+      "isDaylight": true,
+      "daylightLabel": "3:30 PM \u2014 COURTROOM 1 (LIVE PRESS)",
+      "patrolWindow": null,
+      "briefing": {
+        "location": "Calcutta High Court \u2014 Courtroom 1 (3:30 PM Televised Bail Hearing)",
+        "victim": "At 3:00 PM sirens tore across Kolkata when DCP Mitra opened Cell 4 and found you gone. At 3:30 PM you push open the heavy oak doors of Courtroom 1 in front of live television cameras\u2014and place the \u20b9180 Crore Sovereign Star Ruby directly onto the Chief Justice's bench.",
+        "discovery": "With press lenses locked on the bench, DCP Mitra cannot shoot or silence you. Home Minister Subhashish Banerjee, DCP Mitra, SI Devraj Sen, and the Alipore Ward C video-link docket are all present.",
+        "forensics": "No one here will confess. They will deny every charge to the bitter end. Present your backed-up evidence and open the Verdict tab to submit the 4-Block Grand Courtroom Verdict.",
+        "atmosphere": "Every eye in Calcutta is watching. One single wrong pick in the Grand Verdict lets Minister Banerjee's counsel bury the hearing forever.",
+        "evidence": [
+          {
+            "id": "s3_ev_bench_ruby",
+            "title": "The Sovereign Star Ruby (\u20b9180 Cr \u2014 Placed on Bench)",
+            "summary": "Recovered red-handed from Esplanade Tram Depot Locker #14 at 2:35 PM, destroying the prosecution's entire framing.",
+            "clueId": "s3_clue_court_ruby",
+            "critical": true
+          }
+        ]
+      },
+      "npcIds": [
+        "s3_chief_justice",
+        "s3_banerjee",
+        "s3_mitra_court",
+        "s3_devraj_court",
+        "s3_pratap_court",
+        "s3_meera_court",
+        "s3_noah_court"
+      ]
+    }
+  ],
+  "doctors": [
+    {
+      "id": "doc_meera",
+      "name": "Dr. Meera Nair",
+      "specialty": "Forensic Pathologist (Season 1)",
+      "requiredClueId": "s3_clue_bikram_tea",
+      "goodPrompt": "Consult on Bikram Pal's lukewarm tea mug, sudden fatal bradycardia, and clean field tox screen.",
+      "badPrompt": "Ask for a general opinion without a clinical tox report.",
+      "goodReply": "Sudden fatal bradycardia with zero external trauma and a clean standard field tox strip? That's classic OTC tetrahydrozoline (redness-relief eye drops) slipped into a hot drink\u2014the exact signature from the Alderbrook Crescent case (S1-07). Whoever killed Bikram copied that playbook word for word.",
+      "goodClueId": "s3_clue_doc_tetra",
+      "badReply": "You called me on a burner line at midnight without even examining a body or tox summary? Don't waste my time, Detective."
+    },
+    {
+      "id": "doc_indrajit",
+      "name": "Dr. Indrajit Bose",
+      "specialty": "Industrial Toxicologist (S2-07)",
+      "requiredClueId": "s3_clue_press_strap",
+      "goodPrompt": "Consult on Subir Das's snapped braided hemp counterweight strap (dark powdery ends, zero cut marks).",
+      "badPrompt": "Ask about blunt trauma from the press counterweight.",
+      "goodReply": "Dark, powdery hemp ends with zero knife marks? Swab it\u2014I'll bet my license it reads around pH 1.8. Concentrated sulfuric acid hydrolyzes hemp cellulose in roughly 2.5 hours, mimicking dry rot so the killer can be miles away when it snaps. That's the exact Banyan House chandelier trick (S2-06)!",
+      "goodClueId": "s3_clue_doc_acid",
+      "badReply": "I'm an industrial toxicologist, not an ER trauma surgeon. Call me when you actually have a chemical residue."
+    },
+    {
+      "id": "doc_subrata",
+      "name": "Dr. Subrata Roy",
+      "specialty": "Clinical & Forensic Consultant (S2-06)",
+      "requiredClueId": "s3_clue_inklot_44b",
+      "goodPrompt": "Decode the cryptic Ward C prescription shorthand ('PVA-14s / TETRA-0 / H2SO4-2.5h / CaC2-RAIN').",
+      "badPrompt": "Ask generally about Alipore Jail medical wing procedures.",
+      "goodReply": "Those aren't prescriptions, Detective\u2014they're execution blueprints! 'PVA-14s' is water-soluble PVA tape timing (S2-08), 'TETRA-0' is clean-tox tetrahydrozoline eye drops (S1-07), 'H2SO4-2.5h' is sulfuric acid rope hydrolysis (S2-06), and 'CaC2-RAIN' is rainwater calcium carbide flash ignition (S2-10). Someone inside Ward C collected methods from your past convicts and smuggled them out!",
+      "goodClueId": "s3_clue_doc_decoded",
+      "badReply": "I can't decode thin air, Detective. Clip the actual Ward C prescription slips first and stop burning this line."
+    },
+    {
+      "id": "doc_subramanian",
+      "name": "Dr. S. Subramanian",
+      "specialty": "Materials Physicist (S2-01)",
+      "requiredClueId": "s3_clue_duct_film",
+      "goodPrompt": "Identify the damp, translucent sticky polymer film on the Heritage Vault's 1920s air-duct hatch.",
+      "badPrompt": "Ask how glass display cases can be cut.",
+      "goodReply": "Translucent, damp, sticky polymer film on a 1920s brass hatch with zero tool marks? That is dissolved water-soluble PVA (polyvinyl alcohol) tape\u2014used with a slow-wicking damp sponge to hold a release mechanism until the thief is already outside the building. Remember the Sterling Heritage Bank heist (S2-08)?",
+      "goodClueId": "s3_clue_doc_pva",
+      "badReply": "Don't wake a physicist without inspecting the actual surface residue first, Detective."
+    },
+    {
+      "id": "doc_arjun",
+      "name": "Capt. Arjun Nair",
+      "specialty": "Retired Marine Fire Marshal (S2-10)",
+      "requiredClueId": "s3_clue_shed9_carbide",
+      "goodPrompt": "Identify the petrol-free rainy-night flash blast in Shed 9 leaving wet white chalky powder and a garlic odor.",
+      "badPrompt": "Ask about dockyard shipping manifests.",
+      "goodReply": "Petrol-free flash blast during a downpour with wet white slaked-lime powder and a garlic odor? Rainwater dripping onto hidden calcium carbide pellets\u2014releasing explosive acetylene gas! That's the exact Monsoon Pier yacht trick (S2-10) used to wipe Shed 9 clean.",
+      "goodClueId": "s3_clue_doc_carbide",
+      "badReply": "I investigate marine fires, not customs paperwork. Call me if something actually burns on the docks."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "s3_mitra",
+      "name": "DCP Rajarshi Mitra",
+      "silhouette": "rajarshi",
+      "locationId": "loc_1_lockup",
+      "dossier": {
+        "vitals": "45, Male \u2022 5'10\" \u2022 184 lbs",
+        "occupation": "Current: Deputy Commissioner of Police \u2022 Prior: Crime Branch",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Crisp khaki uniform, brass insignia, black leather belt"
+      },
+      "behavior": "patience",
+      "maxPatience": 2,
+      "quarrelTriggers": true,
+      "stonewallLine": "Enjoy Cell 4, Detective. Your 20-case streak ends at 3:00 PM.",
+      "stonewallQuestions": [
+        "Why was the warrant signed 12 hours before the theft?"
+      ],
+      "openingLine": "Twenty headline cases went straight to your head, Detective. Your thumbprint is on the vault glass and \u20b94 Crore sits in an offshore account in your name. Rot in Cell 4.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_m1_calm",
+              "text": "I'm not arguing, sir. Just note for the record that my remand warrant is timestamped 7:00 PM yesterday\u201412 hours before the vault reported anything missing.",
+              "next": "mitra_cold",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_m1_quarrel",
+              "text": "You're still bitter about how I embarrassed you on the 1976 Strand Road cold case, Mitra! You took a bribe to frame me!",
+              "next": "mitra_rage",
+              "patienceCost": 2,
+              "quarrelCost": 2
+            }
+          ]
+        },
+        "mitra_cold": {
+          "reply": "Clerical timezone glitch on the e-court terminal. Save your fairy tales for the Magistrate\u2014I have better things to do.",
+          "options": []
+        },
+        "mitra_rage": {
+          "reply": "Guards! Put this loudmouth in solitary lockdown immediately! Hearing revoked!",
+          "gameOver": "You quarreled with DCP Rajarshi Mitra inside Cell 4. He ordered immediate solitary lockdown, cutting off every chance to clear your name.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_devraj",
+      "name": "SI Devraj Sen",
+      "silhouette": "devraj",
+      "locationId": "loc_1_lockup",
+      "dossier": {
+        "vitals": "31, Male \u2022 5'9\" \u2022 164 lbs",
+        "occupation": "Current: Sub-Inspector, Presidency Lockup (Midnight Desk) \u2022 Prior: Patrol SI",
+        "record": "Record: None \u2022 Official Debt: $18,000",
+        "attire": "Wearing: Khaki SI uniform, wristwatch, lanyard (Badge ending -31)"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Keep your head down and be back in Cell 4 before 4:30 AM, Detective. Don't get us both fired.",
+      "stonewallQuestions": [
+        "How long is my night window?"
+      ],
+      "openingLine": "Look, Detective... I've followed your cases since the academy. I saw the 7:00 PM warrant timestamp too, and something smells rotten. Why should I risk my badge for you?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "I'm not asking you to break the law for my ego, Devraj. Look at the 7:00 PM warrant timestamp\u2014give me until 4:30 AM to check the vault loading bay, and I'll walk back into Cell 4 myself.",
+                "Stay strictly off the record, Sub-Inspector. That warrant was signed 12 hours before the theft; let me slip out after 11:30 PM and I promise I'm back behind these bars before 4:30 AM.",
+                "You saw the timestamp anomaly yourself, Devraj. Give me one quiet night window to verify the museum duct\u2014if I find nothing, I lock myself back in Cell 4 before dawn."
+              ],
+              "next": "devraj_pass"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Do you know who I am? I solved twenty cases while you were stamping forms\u2014open this gate right now!",
+                "You owe me this, rookie. Unlock Cell 4 before I drag your name into the press briefing tomorrow.",
+                "Stop acting scared and hand me the keys\u2014DCP Mitra is obviously corrupt and you know it!"
+              ],
+              "next": "devraj_pushback"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Please, I'm begging you, just let me run\u2014I'll disappear to Howrah and never come back!",
+                "Name your price, Devraj\u2014I know you have debts, just look the other way for two hours."
+              ],
+              "next": "devraj_pushback"
+            }
+          ]
+        },
+        "devraj_pushback": {
+          "reply": "Lower your voice! Talk to me like that again and I'll walk straight back to the desk and double-lock your gate. Give me a calm, factual reason\u2014not arrogance or panic.",
+          "options": [
+            {
+              "id": "q_ds_retry",
+              "text": "Apologies, Devraj. Look strictly at the facts: the warrant was signed 12 hours early. Give me a quiet night window until 4:30 AM, and I'll return to Cell 4 before morning roll call.",
+              "next": "devraj_pass",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "devraj_pass": {
+          "reply": "...Alright. At 11:30 PM I'll leave the rear yard latch unbolted. Take this clean burner phone with a fresh SIM so you can reach your trusted doctors without precinct taps. Be back in Cell 4 before 4:30 AM sharp, and check the City Map.",
+          "clueId": "s3_clue_night_pass",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_tarun",
+      "name": "HC Tarun Ghosh",
+      "silhouette": "walter",
+      "locationId": "loc_1_lockup",
+      "dossier": {
+        "vitals": "52, Male \u2022 5'7\" \u2022 170 lbs",
+        "occupation": "Current: Head Constable (28 yrs service, Midnight Desk) \u2022 Prior: Beat Constable",
+        "record": "Record: None \u2022 Official Debt: $4,000",
+        "attire": "Wearing: Faded khaki uniform, spectacles, heavy brass keyring"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Memorize those patrol windows, Detective. Walk into a sweep and I can't save you.",
+      "stonewallQuestions": [
+        "Repeat the patrol advice."
+      ],
+      "openingLine": "Twenty-eight years on this lockup desk, Detective. Seen honest men framed before. You want something from an old constable, ask properly.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "With respect, Ghosh-da\u2014twenty-eight years means you know every patrol route in Calcutta. I only want the truth about this frame-up; can you share tonight's sweep times?",
+                "I've always respected the constables who actually run this city, sir. If I'm walking out at midnight to prove my innocence, I need the night patrol schedule so I don't walk into a trap."
+              ],
+              "next": "tarun_schedule"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Hand over the patrol roster, old man\u2014Devraj already cleared me.",
+                "Are you on Mitra's payroll too, or are you going to help me?"
+              ],
+              "next": "tarun_cold"
+            }
+          ]
+        },
+        "tarun_cold": {
+          "reply": "Mind your manners in my cellblock, Detective. Respect costs nothing.",
+          "options": [
+            {
+              "id": "q_tg_sorry",
+              "text": "My apologies, sir. Twenty-eight years of service deserves respect. Could you share the night patrol schedule so I don't walk into a sweep?",
+              "next": "tarun_schedule",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "tarun_schedule": {
+          "reply": "Good. Keep your eyes on the clock\u2014every travel hop across the city takes 30 minutes, and you MUST be back in Cell 4 before 4:30 AM. I've marked the active Police Patrol Windows on your City Map, plus a safe abandoned locker at Howrah Bookstall #7 where you should back up critical evidence before dawn.",
+          "clueId": "s3_clue_patrol_schedule",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_ratan",
+      "name": "Ratan Das",
+      "silhouette": "nitin",
+      "locationId": "loc_2_vault",
+      "dossier": {
+        "vitals": "56, Male \u2022 5'6\" \u2022 140 lbs",
+        "occupation": "Current: Museum Night-Sweeper \u2022 Prior: Caretaker",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Grey cotton shirt, dark trousers, rubber sandals"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Please, babu, I have a family\u2014I told you everything I saw!",
+      "stonewallQuestions": [
+        "Where did Bikram Pal go?"
+      ],
+      "openingLine": "Don't\u2014don't hurt me, babu! I'm just the night-sweeper! I didn't see who took the stone!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "Breathe easy, Ratan-da\u2014I'm not here to blame you. Just tell me quietly what you saw near the vault last night.",
+                "You're safe, friend. Keep your voice down and tell me if anything unusual happened with the night guards."
+              ],
+              "next": "ratan_truth"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Stop shaking and talk! You were on duty\u2014who paid you to look away?!",
+                "Tell me who opened that vault right now or I'll drag you to the gate!"
+              ],
+              "next": "ratan_panic"
+            }
+          ]
+        },
+        "ratan_panic": {
+          "reply": "Leave me alone! I'll call the front gate guard if you shout at me!",
+          "options": [
+            {
+              "id": "q_rd_calm",
+              "text": "I'm sorry\u2014I'll lower my voice. Please, just tell me what happened with the night guard.",
+              "next": "ratan_truth",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "ratan_truth": {
+          "reply": "Around nine last night, I saw a silhouette drop a slim brass tube down the 1920s air-duct hatch\u2014and then Night-Guard Bikram Pal took a fat brown envelope from a man in a grey rain jacket! This morning Bikram handed in his sudden resignation slip and bolted back to his flat: Howrah Tenement #14, 2nd Floor.",
+          "clueId": "s3_clue_bikram_address",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_suresh_h",
+      "name": "Suresh Halder",
+      "silhouette": "suresh",
+      "locationId": "loc_2_vault",
+      "dossier": {
+        "vitals": "40, Male \u2022 5'9\" \u2022 172 lbs",
+        "occupation": "Current: HVAC & Duct Technician \u2022 Prior: Maintenance Mechanic",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Navy coveralls, tool pouch, boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "That's all I know about the ductwork, sir.",
+      "stonewallQuestions": [
+        "When was the air-duct hatch last checked?"
+      ],
+      "openingLine": "I checked the museum's 1920s air-duct hatch at 5:00 PM sharp\u2014bolts were intact and the flange was bone dry.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sh_film",
+              "text": "There's a damp, translucent sticky film on the inner lip of that hatch now. Do you use any adhesive like that?",
+              "next": "sh_film_reply",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "sh_film_reply": {
+          "reply": "Not a drop\u2014we only use dry rubber gaskets. Whatever dissolved onto that brass flange was brought in after 5:00 PM. You'll need a materials specialist to tell you what polymer leaves a damp film like that.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_gita",
+      "name": "Gita Devi",
+      "silhouette": "malati",
+      "locationId": "loc_3_tenement",
+      "dossier": {
+        "vitals": "62, Female \u2022 5'2\" \u2022 128 lbs",
+        "occupation": "Current: Tenement Landlady \u2022 Prior: Homemaker",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Printed cotton saree, dark shawl, slippers"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "God rest poor Bikram. Please leave before the police cordon this lane.",
+      "stonewallQuestions": [
+        "Who brought Bikram the tea flask?"
+      ],
+      "openingLine": "Who are you, creeping up my stairs past midnight? Bikram locked himself in all evening\u2014wait, why is his door open?!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "Please stay calm, Mashima\u2014Bikram has collapsed inside. Did anyone visit him or deliver anything earlier tonight?",
+                "Keep your voice low, ma'am\u2014I'm trying to find out who harmed Bikram. Did you see anyone come up these stairs around dinner?"
+              ],
+              "next": "gita_visitor"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Step aside, lady\u2014this is a murder scene, tell me who came in!",
+                "You're hiding something\u2014who paid you to let a killer upstairs?"
+              ],
+              "next": "gita_snap"
+            }
+          ]
+        },
+        "gita_snap": {
+          "reply": "How dare you bark at me in my own house! One more word and I'll wake the whole building!",
+          "options": [
+            {
+              "id": "q_gd_apologize",
+              "text": "My apologies, Mashima. Please, did anyone bring Bikram food or tea tonight?",
+              "next": "gita_visitor",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "gita_visitor": {
+          "reply": "Around 9:30 PM, a polite, lean man in a grey rain jacket came up carrying a hot steel tea flask\u2014said he was a courier from the docks checking on Bikram. He left five minutes later, and Bikram never came out again.",
+          "clueId": "s3_clue_tea_delivery",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_subhash",
+      "name": "Subhash Roy",
+      "silhouette": "anirban",
+      "locationId": "loc_3_tenement",
+      "dossier": {
+        "vitals": "47, Male \u2022 5'8\" \u2022 165 lbs",
+        "occupation": "Current: Railway Clerk (Neighbor) \u2022 Prior: Ticket Inspector",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Striped cotton vest, lungi, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 2,
+      "stonewallLine": "I'm calling Lalbazar control room if you stay on this landing!",
+      "stonewallQuestions": [
+        "Did you see the man in the grey rain jacket?"
+      ],
+      "openingLine": "Hey! What's all the whispering outside Bikram's flat? Wait a minute... let me put my spectacles on, I know your face from somewhere...",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sr_deflect",
+              "text": "Just a railway parcel mix-up, dada\u2014sorry to wake you. Go back inside, it's pouring.",
+              "next": "sr_back_in",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sr_argue",
+              "text": "Shut your door and mind your own business, clerk!",
+              "next": "sr_alarm",
+              "patienceCost": 2,
+              "quarrelCost": 2
+            }
+          ]
+        },
+        "sr_back_in": {
+          "reply": "Hmph. Tell Bikram to stop getting dockyard couriers knocking at 9:30 PM too. Goodnight.",
+          "options": []
+        },
+        "sr_alarm": {
+          "reply": "Wait\u2014I DO know you! You're the detective who escaped lockup! Police!! Police!!",
+          "gameOver": "You quarreled with Subhash Roy in the stairwell. He recognized your face and alerted the Howrah patrol van outside.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_nirmal",
+      "name": "Nirmal Sen",
+      "silhouette": "farhan",
+      "locationId": "loc_4_dockyard",
+      "dossier": {
+        "vitals": "35, Male \u2022 5'7\" \u2022 148 lbs",
+        "occupation": "Current: Night Manifest Clerk \u2022 Prior: Customs Tallyman",
+        "record": "Record: None \u2022 Official Debt: $12,000",
+        "attire": "Wearing: Faded navy windbreaker, grey shirt, dark trousers"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Don't leave those originals lying around\u2014the contractor who leases Shed 9 doesn't leave loose ends.",
+      "stonewallQuestions": [
+        "Who signed the port-clearance seal?"
+      ],
+      "openingLine": "Who's there?! Shed 9 is private customs storage\u2014if you're with that dockyard contractor Halder, tell him I didn't open the laundry bags!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "I'm not with Halder, Nirmal. Stay calm\u2014I just need to see who's routing prison laundry packets through a private maritime shed.",
+                "Easy, friend\u2014I'm not going to report you. Quietly tell me what comes through Shed 9 on Thursdays."
+              ],
+              "next": "nirmal_confide"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Hand over the manifest now or I'll turn you in to Harbour Police!",
+                "Stop lying\u2014you're smuggling for prison gangsters, admit it!"
+              ],
+              "next": "nirmal_scared"
+            }
+          ]
+        },
+        "nirmal_scared": {
+          "reply": "Keep your voice down! Harish is patrolling the quay right outside\u2014lower your tone or I'm bolting!",
+          "options": [
+            {
+              "id": "q_ns_calm",
+              "text": "Lowered. I'm not turning you in, Nirmal\u2014just tell me what passes through Shed 9.",
+              "next": "nirmal_confide",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "nirmal_confide": {
+          "reply": "Every Thursday night a freelance contractor\u2014Rohan Halder, wears a grey rain jacket\u2014collects sealed medical-wing packets brought straight from Alipore Jail Ward C, stamped with a Home Ministry port-clearance seal. Take copies and hide them somewhere safe; I saw Halder poking near the leaky roof skylight earlier with a dry pouch.",
+          "clueId": "s3_clue_halder_name",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_harish",
+      "name": "Harish Yadav",
+      "silhouette": "marcus",
+      "locationId": "loc_4_dockyard",
+      "dossier": {
+        "vitals": "49, Male \u2022 5'11\" \u2022 190 lbs",
+        "occupation": "Current: Night Gate Watchman \u2022 Prior: Port Security",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Khaki security jacket, whistle, baton, rubber boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 2,
+      "stonewallLine": "Move along from the quay before the 2:30 AM Harbour Police launch sweeps by.",
+      "stonewallQuestions": [
+        "When is the Harbour Police sweep?"
+      ],
+      "openingLine": "Hold it! Authorized customs personnel only past Berth 8. State your business.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_hy_polite",
+              "text": "Night tally check on Shed 9's roof leak, brother\u2014just checking the tarpaulin before the 2:30 AM patrol launch.",
+              "next": "hy_pass",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_hy_push",
+              "text": "Step out of my way, guard\u2014I'm investigating a syndicate!",
+              "next": "hy_whistle",
+              "patienceCost": 2,
+              "quarrelCost": 2
+            }
+          ]
+        },
+        "hy_pass": {
+          "reply": "Hmph. Tell the lessees to fix that skylight already\u2014rain's pouring straight into the crates. Five minutes, then clear out before 2:30 AM.",
+          "options": []
+        },
+        "hy_whistle": {
+          "reply": "Unauthorized intruder on Shed 9! *SHARP WHISTLE BLAST*",
+          "gameOver": "Harish Yadav blew his harbour whistle and locked down the quay gates. Harbour Police intercepted you on the pier.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_alok",
+      "name": "Alok Chatterjee",
+      "silhouette": "pranabesh",
+      "locationId": "loc_5_archive",
+      "dossier": {
+        "vitals": "51, Male \u2022 5'8\" \u2022 160 lbs",
+        "occupation": "Current: Archival Records Clerk \u2022 Prior: Health Dept Clerk",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Grey sweater vest, white shirt, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "I've pulled the redacted Ward C sheets. Please keep your voice down\u2014you sound remarkably like someone I heard on radio news.",
+      "stonewallQuestions": [
+        "Where does the Ink-Lot #44B paper stock come from?"
+      ],
+      "openingLine": "Night Annex closes at 2:00 AM for patrol sweep. State the folder code briefly\u2014I don't have time for speeches.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ac_brief",
+              "text": "Ward C six-month transfer sheet and pharmacy carbon copies, please. Brief audit.",
+              "next": "ac_handover",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ac_ramble",
+              "text": "Listen closely, I'm investigating a massive conspiracy involving Alipore Central Jail and a forged warrant\u2014I need every unredacted name!",
+              "next": "ac_voice_spot",
+              "patienceCost": 2,
+              "quarrelCost": 2
+            }
+          ]
+        },
+        "ac_handover": {
+          "reply": "Here\u2014redacted to docket numbers only (INM-108, 107, 209, 208, 206, 210) per Home Ministry directive. Oddly, the carbon slips use our custom watermark stock\u2014Ink-Lot #44B\u2014which we only buy from a 24-hour basement print shop in Salt Lake Sector V.",
+          "clueId": "s3_clue_inklot_44b",
+          "options": []
+        },
+        "ac_voice_spot": {
+          "reply": "Wait a second... I know that voice from every television press conference this year! Security!!",
+          "gameOver": "You spoke too much and raised your voice. Alok Chatterjee recognized your voice from TV crime interviews and summoned the Alipore patrol.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_dipak",
+      "name": "Dipak Mondal",
+      "silhouette": "deepak",
+      "locationId": "loc_5_archive",
+      "dossier": {
+        "vitals": "38, Male \u2022 5'9\" \u2022 168 lbs",
+        "occupation": "Current: Off-Duty Ward C Orderly \u2022 Prior: Ward Attendant",
+        "record": "Record: None \u2022 Official Debt: $9,000",
+        "attire": "Wearing: Charcoal zip jacket, dark jeans, sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "I never heard their full plans\u2014just keep my name out of it!",
+      "stonewallQuestions": [
+        "Who whispered together in Ward C on Thursdays?"
+      ],
+      "openingLine": "I'm off duty, sir\u2014just dropping off shift slips. I don't know anything about inmate transfers.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "I don't care about your overtime side-hustle, Dipak. Just tell me quietly what happens in Ward C on Thursday nights.",
+                "Your job is safe with me, friend. Tell me which inmates meet during the Thursday medical rotations."
+              ],
+              "next": "dipak_truth"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "You're smuggling notes out of Ward C for bribes\u2014confess right now!",
+                "Tell me who paid you or I'll report you to the Jail Superintendent!"
+              ],
+              "next": "dipak_deny"
+            }
+          ]
+        },
+        "dipak_deny": {
+          "reply": "I don't take bribes! Leave me alone before I call the gate sergeant!",
+          "options": [
+            {
+              "id": "q_dm_calm",
+              "text": "Easy\u2014I'm not reporting you. Just tell me what you noticed on Thursday rotations.",
+              "next": "dipak_truth",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "dipak_truth": {
+          "reply": "Three inmates run Ward C every Thursday like a boardroom: the rich shipping tycoon from Case 08 (INM-108), the quiet accountant woman from the Cedar estate (INM-209), and that creepy 19-year-old courier from Alderbrook (INM-107). The kid pumps the other rotated inmates\u2014the bank archivist, the architect, the boatwright\u2014for their old tricks, scribbles coded pharmacy slips, and an outside courier collects them with the laundry.",
+          "clueId": "s3_clue_wardc_trio",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_subir",
+      "name": "Subir Das",
+      "silhouette": "gopal",
+      "locationId": "loc_6_printshop",
+      "dossier": {
+        "vitals": "50, Male \u2022 5'8\" \u2022 170 lbs",
+        "occupation": "Current: Commercial Printer (Sector V) \u2022 Prior: Typesetter",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Ink-stained apron, grey shirt, dark trousers"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Stay clear of the press.",
+      "stonewallQuestions": [
+        "Who ordered the Ink-Lot #44B job?"
+      ],
+      "openingLine": "Who\u2014oh, a night walk-in? Keep back from the iron press, the old counterweight strap's been creaking all night.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sd_order",
+              "text": "Who hired you to print forged \u20b94 Crore offshore bank statements on Ink-Lot #44B stock?",
+              "next": "subir_last_words",
+              "patienceCost": 0,
+              "triggerMidActDeath": true
+            }
+          ]
+        },
+        "subir_last_words": {
+          "reply": "Wait\u2014those were fake?! The masked buyer paid cash up front and wired the rest from a Riverfront account\u2014Raju, grab my hidden ledger page before I\u2014*CRACK!*",
+          "clueId": "s3_clue_subir_killed",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_raju",
+      "name": "Raju Saha",
+      "silhouette": "toby",
+      "locationId": "loc_6_printshop",
+      "dossier": {
+        "vitals": "21, Male \u2022 5'6\" \u2022 138 lbs",
+        "occupation": "Current: Night Press Apprentice \u2022 Prior: Helper",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black tee, dark jeans, sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Take the torn stub and run through the storm drain\u2014sirens are right outside!",
+      "stonewallQuestions": [
+        "Give me the ledger page!"
+      ],
+      "openingLine": "Dada's dead\u2014the strap just snapped right over his head! And\u2014and police sirens are already turning into Sector V! How did they get here in sixty seconds?!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "Breathe, Raju\u2014hand me Subir's ledger page gently and get yourself safely out the back steps.",
+                "I'm not going to hurt you, kid\u2014pass me the page Subir pointed to before the cops burst in."
+              ],
+              "next": "raju_stub"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Give me that page right now, kid, or you're going down with them!",
+                "Stop crying and hand it over!"
+              ],
+              "next": "raju_drop"
+            }
+          ]
+        },
+        "raju_drop": {
+          "reply": "Don't shout at me! Wait\u2014half the page tore when I pulled it from the roller!",
+          "options": [
+            {
+              "id": "q_rs_calm",
+              "text": "I'm sorry, Raju\u2014just hand me whatever piece you saved and run.",
+              "next": "raju_stub",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "raju_stub": {
+          "reply": "Here\u2014the top half with the payer's name tore off in the ink roller, all that's left is the bank routing code for the Ballygunge Riverfront Estate private bungalow and an offshore shell suffix! Run through the storm drain\u2014sirens are at the gate!",
+          "clueId": "s3_clue_torn_stub",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_sanjay_k",
+      "name": "Sanjay Kulkarni",
+      "silhouette": "victor",
+      "locationId": "loc_7_estate",
+      "dossier": {
+        "vitals": "42, Male \u2022 5'9\" \u2022 158 lbs",
+        "occupation": "Current: Private Secretary to Home Minister \u2022 Prior: Civil Services Aide",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal bandhgala, dark trousers, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Keep that folder safe\u2014if the Minister finds out I copied it, I'm dead.",
+      "stonewallQuestions": [
+        "Who is 'our man on the midnight desk'?"
+      ],
+      "openingLine": "Good God\u2014how did you get into the service wing during a cabinet dinner?! If I shout, ten guards will shoot first and ask later.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "Lower your voice, Sanjay. You didn't sign the Ward C transfers\u2014you kept an insurance folder because you knew Banerjee would throw you to the wolves. Give it to me and I'll put you under High Court whistleblower immunity.",
+                "I know you're not the killer, Secretary. Hand over the routing records and I'll guarantee you formal whistleblower protection before the Chief Justice."
+              ],
+              "next": "sanjay_folder"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "You're just as dirty as Minister Banerjee\u2014hand over the files or I'll expose you first!",
+                "Open that safe right now or I'll drag you out onto the gala lawn!"
+              ],
+              "next": "sanjay_freeze"
+            }
+          ]
+        },
+        "sanjay_freeze": {
+          "reply": "Threaten me and I'll hit the panic buzzer under this desk! Promise me real whistleblower protection or walk out empty-handed.",
+          "options": [
+            {
+              "id": "q_sk_promise",
+              "text": "You have my word\u2014formal whistleblower immunity in High Court. Hand over the insurance folder.",
+              "next": "sanjay_folder",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "sanjay_folder": {
+          "reply": "Take both and get out through the boathouse! First: the tri-party bribe wire linking Pratap Sengupta's maritime trust, Meera Varma's shell company, Minister Banerjee, and DCP Mitra. Second: a voice memo I recorded of the Minister laughing last night\u2014'Our man on the midnight lockup desk has the leash tight; every signal goes straight to Halder.' I don't know WHICH midnight cop it is\u2014check your own phone!",
+          "clueId": "s3_clue_voice_memo",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_boathouse_guard",
+      "name": "Boathouse Guard",
+      "silhouette": "aris",
+      "locationId": "loc_7_estate",
+      "dossier": {
+        "vitals": "44, Male \u2022 5'11\" \u2022 188 lbs",
+        "occupation": "Current: Private Estate Security \u2022 Prior: Ex-Paramilitary",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark tactical polo, cargo pants, flashlight"
+      },
+      "behavior": "patience",
+      "maxPatience": 2,
+      "stonewallLine": "Jetty's clear until the 1:00 AM sweep.",
+      "stonewallQuestions": [
+        "When does the jetty sweep start?"
+      ],
+      "openingLine": "Who's down by the boathouse steps? Catering staff aren't allowed past the hedge.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_bg_slip",
+              "text": "Wrong turn looking for the service ice locker, boss\u2014heading right back up.",
+              "next": "bg_clear",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bg_fight",
+              "text": "Get out of my way\u2014I'm here for the Minister!",
+              "next": "bg_lockdown",
+              "patienceCost": 2,
+              "quarrelCost": 2
+            }
+          ]
+        },
+        "bg_clear": {
+          "reply": "Keep moving. Gate locks down at 1:00 AM sharp.",
+          "options": []
+        },
+        "bg_lockdown": {
+          "reply": "Perimeter breach at the boathouse! Lock all gates!",
+          "gameOver": "You quarreled with the Riverfront Estate guard. Armed security sealed the bungalow and handed you over to DCP Mitra.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_biman",
+      "name": "Biman Roy",
+      "silhouette": "indrajit",
+      "locationId": "loc_8_telecom",
+      "dossier": {
+        "vitals": "64, Male \u2022 5'7\" \u2022 152 lbs",
+        "occupation": "Current: Retired Telecom Switching Engineer \u2022 Prior: BSNL Relay Chief",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Grey cardigan, flannel shirt, thick glasses"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Stop using that SIM immediately\u2014unless you want to feed them a fake location.",
+      "stonewallQuestions": [
+        "Repeat the cloned SIM receiver details."
+      ],
+      "openingLine": "Three in the morning and someone bangs on my shutter with a cheap burner phone. Why should an old engineer fire up his oscilloscope for you?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "Because nobody else in Calcutta still owns an offline IMSI diagnostic bench, Roy-da. Every time I make a call on this SIM, a killer shows up ten minutes later.",
+                "With respect, sir\u2014you're the only switching engineer who can read a live SIM mirror-clone off the grid. Please run a trace on this card."
+              ],
+              "next": "biman_trace"
+            },
+            {
+              "correct": false,
+              "quarrelCost": 1,
+              "variants": [
+                "Just plug it in and stop grumbling, old man!",
+                "I don't have time for politeness\u2014run the trace right now!"
+              ],
+              "next": "biman_grump"
+            }
+          ]
+        },
+        "biman_grump": {
+          "reply": "Speak to me with respect or take your toy phone back out into the rain.",
+          "options": [
+            {
+              "id": "q_br_respect",
+              "text": "My apologies, Roy-da. Please\u2014only your offline bench can tell me who cloned this SIM.",
+              "next": "biman_trace",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "biman_trace": {
+          "reply": "Well, well... look at that dual-IMSI handshake. Your burner SIM has a live tower-level mirror-clone feeding your GPS coordinates straight to a precinct badge receiver ending in '-31'\u2014active strictly on the 11:00 PM to 4:30 AM shift! And look at the return relay ping from the outside courier's handset: Esplanade Tram Depot, Locker #14. No name on the hardware\u2014you figure out which midnight-desk officer wears badge '-31'!",
+          "clueId": "s3_clue_cloned_sim",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_tarun_act8",
+      "name": "HC Tarun Ghosh",
+      "silhouette": "walter",
+      "locationId": "loc_8_telecom",
+      "dossier": {
+        "vitals": "52, Male \u2022 5'7\" \u2022 170 lbs",
+        "occupation": "Current: Head Constable, Presidency Lockup \u2022 Prior: Beat Constable",
+        "record": "Record: None \u2022 Official Debt: $4,000",
+        "attire": "Wearing: Civilian dark windbreaker over khaki trousers"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "Be ready at 2:15 PM sharp. Don't look back once the yard gate opens.",
+      "stonewallQuestions": [
+        "Repeat the 2:15 PM plan."
+      ],
+      "openingLine": "*Out of breath* Thank God I caught you before dawn, Detective! Don't make another real call on that burner\u2014I caught midnight clone-pings lighting up Devraj's desk terminal every time you texted!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ta8_warn",
+              "text": "What's happening tomorrow, Ghosh-da?",
+              "next": "tarun_transfer",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "tarun_transfer": {
+          "reply": "DCP Mitra just signed a secret 3:00 PM transfer order moving you to an unmarked black-site van\u2014they're going to stage you 'shot resisting transfer.' Listen carefully: send ONE fake ping on that cloned phone to lure Devraj and Halder to Kidderpore Pier. Then return to Cell 4 as normal. At 2:15 PM tomorrow in BROAD DAYLIGHT\u2014while they think you're sitting quietly waiting for 3:00 PM\u2014I'll jam the afternoon yard gate log and hand you a court-clerk coat. Hit Esplanade Tram Depot Locker #14, grab the ruby, and walk into Courtroom 1 at 3:30 PM!",
+          "clueId": "s3_clue_transfer_order",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_tarun_act9",
+      "name": "HC Tarun Ghosh",
+      "silhouette": "walter",
+      "locationId": "loc_9_esplanade",
+      "dossier": {
+        "vitals": "52, Male \u2022 5'7\" \u2022 170 lbs",
+        "occupation": "Current: Head Constable (Yard Gate) \u2022 Prior: Beat Constable",
+        "record": "Record: None \u2022 Official Debt: $4,000",
+        "attire": "Wearing: Khaki uniform, clipboard"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "Keep your spectacles on and stick to the tram-yard cut-through!",
+      "stonewallQuestions": [
+        "Which route through Esplanade is safe?"
+      ],
+      "openingLine": "2:15 PM sharp\u2014yard gate log is jammed for 45 minutes. Slip on this court-clerk coat and spectacles. Choose your street route through Esplanade carefully!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "persuasionPool": [
+            {
+              "correct": true,
+              "variants": [
+                "Take the narrow tram-yard service cut-through behind the shed\u2014staying completely off Chowringhee Main Avenue.",
+                "Cut through the shaded Esplanade tram-repair alley to reach Locker #14 unseen by street patrol vans."
+              ],
+              "next": "route_safe"
+            },
+            {
+              "correct": false,
+              "variants": [
+                "Walk briskly straight down Chowringhee Main Avenue in the crowd so you blend in.",
+                "Flag a yellow taxi right outside the main Esplanade traffic signal."
+              ],
+              "next": "route_arrest"
+            }
+          ]
+        },
+        "route_safe": {
+          "reply": "Clean exit! You slip unseen behind the clanging trams straight into the Esplanade Depot locker hall. Talk to the depot clerk calmly.",
+          "clueId": "s3_clue_esplanade_safe",
+          "options": []
+        },
+        "route_arrest": {
+          "reply": "A patrol van at the Chowringhee signal locks eyes on you through the windshield\u2014sirens scream!",
+          "gameOver": "You took the exposed main avenue in broad daylight. DCP Mitra's patrol unit recognized you instantly at the Esplanade signal.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_depot_clerk",
+      "name": "Depot Locker Attendant",
+      "silhouette": "subramanian",
+      "locationId": "loc_9_esplanade",
+      "dossier": {
+        "vitals": "58, Male \u2022 5'8\" \u2022 162 lbs",
+        "occupation": "Current: Esplanade Tram Depot Clerk \u2022 Prior: Yard Master",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Khaki depot shirt, dark trousers, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Locker #14 is right down the end of Row B, sir.",
+      "stonewallQuestions": [
+        "Who used Locker #14?"
+      ],
+      "openingLine": "Afternoon, court-clerk sahib. Looking for a locker?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dc_locker",
+              "text": "Quietly\u2014did a man in a grey rain jacket drop a parcel in Locker #14 about an hour ago?",
+              "next": "dc_confirm",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "dc_confirm": {
+          "reply": "Yes, sahib\u2014dropped a heavy velvet-wrapped box in Locker #14 an hour ago and said he'd be right back from the docks. Wait\u2014that's him walking through the side archway right now!",
+          "clueId": "s3_clue_halder_spotted",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_halder",
+      "name": "Rohan 'Viper' Halder",
+      "silhouette": "kabir_s",
+      "locationId": "loc_9_esplanade",
+      "dossier": {
+        "vitals": "36, Male \u2022 5'10\" \u2022 176 lbs",
+        "occupation": "Current: Freelance Dockyard Contractor \u2022 Prior: Marine Salvage",
+        "record": "Record: 1 Prior (Harbour Assault) \u2022 Official Debt: None",
+        "attire": "Wearing: Grey rain jacket, dark jeans, heavy boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "I'm not saying a word without a lawyer.",
+      "stonewallQuestions": [
+        "Who hired you?"
+      ],
+      "openingLine": "You?! How the hell are you out of Cell 4 at two in the afternoon?! Your phone pinged Kidderpore Pier ten minutes ago!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rh_trap",
+              "text": "The Kidderpore ping was a decoy, Halder. And there are two High Court marshals right behind you\u2014drop the velvet box and the coded Ward C packet!",
+              "next": "rh_caught",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "rh_caught": {
+          "reply": "...Smart move, Detective. Take the velvet box\u2014the real \u20b9180 Crore Sovereign Star Ruby\u2014and the coded packet. You won't get a single name out of my mouth. Good luck surviving Courtroom 1.",
+          "clueId": "s3_clue_star_ruby",
+          "extraClueId": "s3_clue_cleaner_packet",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_chief_justice",
+      "name": "Chief Justice A. K. Sengupta",
+      "silhouette": "satyajit",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "62, Male \u2022 5'9\" \u2022 170 lbs",
+        "occupation": "Current: Chief Justice, Calcutta High Court \u2022 Prior: Senior Bench",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Judicial black robes, white court collar"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "Open the Verdict tab when you are ready to place your complete reconstruction on the court record.",
+      "stonewallQuestions": [
+        "How does the court proceed?"
+      ],
+      "openingLine": "Order in Courtroom 1! Cameras stay rolling. Detective, you have just placed the missing \u20b9180 Crore Sovereign Star Ruby on my bench in broad daylight. State your case under oath\u2014one single error and I dismiss your motion.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_cj_ready",
+              "text": "My Lord, every piece of backed-up evidence is in my Notebook. I am ready to confront the bench and file the Grand Verdict.",
+              "next": "cj_proceed",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "cj_proceed": {
+          "reply": "Proceed. Cross-examine whoever you wish in this courtroom\u2014none of them will confess easily\u2014then submit your 4-part Grand Verdict.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_banerjee",
+      "name": "Minister Subhashish Banerjee",
+      "silhouette": "raghav_m",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "58, Male \u2022 5'10\" \u2022 186 lbs",
+        "occupation": "Current: State Home Minister \u2022 Prior: MP",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Crisp white kurta, dark silk Nehru jacket"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "My counsel will address every fabricated allegation, Detective.",
+      "stonewallQuestions": [
+        "Explain the Ward C transfer signatures."
+      ],
+      "openingLine": "This is a circus, My Lord! A fugitive walks into High Court waving a stone he probably hid himself and dares point fingers at the Home Ministry!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mb_wire",
+              "text": "Your Private Secretary preserved the tri-party bribe wire and your voice memo about the 'midnight lockup desk' leash, Minister.",
+              "next": "mb_deny",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "mb_deny": {
+          "reply": "Deepfake audio and stolen clerical stationery! Prove the entire chain before this bench or face contempt!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_mitra_court",
+      "name": "DCP Rajarshi Mitra",
+      "silhouette": "rajarshi",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "45, Male \u2022 5'10\" \u2022 184 lbs",
+        "occupation": "Current: Deputy Commissioner of Police \u2022 Prior: Crime Branch",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Crisp khaki uniform, brass insignia"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "You escaped lawful custody. Nothing else matters.",
+      "stonewallQuestions": [
+        "Explain the 7:00 PM pre-signed warrant."
+      ],
+      "openingLine": "My Lord, this fugitive broke out of Presidency Lockup before a scheduled 3:00 PM transfer\u2014arrest him right here!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mc_warrant",
+              "text": "A 3:00 PM black-site transfer, DCP? Right after you pre-signed my arrest warrant 12 hours before the ruby was even reported missing?",
+              "next": "mc_cold",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "mc_cold": {
+          "reply": "Administrative pre-filing is not a crime, Detective. Let's see if your grand theory survives the bench.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_devraj_court",
+      "name": "SI Devraj Sen",
+      "silhouette": "devraj",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "31, Male \u2022 5'9\" \u2022 164 lbs",
+        "occupation": "Current: Sub-Inspector, Presidency Lockup \u2022 Prior: Patrol SI",
+        "record": "Record: None \u2022 Official Debt: $18,000",
+        "attire": "Wearing: Khaki SI uniform, lanyard (Badge ending -31)"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "I don't know what you're talking about, Detective.",
+      "stonewallQuestions": [
+        "Explain the cloned SIM ping to badge -31."
+      ],
+      "openingLine": "Detective... I trusted you and risked my career to give you a Night-Pass, and now you're accusing ME in front of the Chief Justice?!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dc_sim",
+              "text": "Biman Roy's offline IMSI trace tied the cloned burner SIM straight to a midnight-desk badge receiver ending in '-31', Devraj. Every doctor call I made sent Halder straight to my GPS.",
+              "next": "dc_deflect",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "dc_deflect": {
+          "reply": "Anyone on the midnight desk could have spoofed a badge ID\u2014maybe ask old Tarun Ghosh why he was sneaking around Park Street! I have nothing else to say.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_pratap_court",
+      "name": "Pratap Sengupta (Ward C Link)",
+      "silhouette": "pratap",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "58, Male \u2022 5'11\" \u2022 188 lbs",
+        "occupation": "Inmate INM-108 (Alipore Central Jail, Ward C) \u2022 Convicted S1-08",
+        "record": "Record: Murder Conviction \u2022 Maritime Syndicate",
+        "attire": "Wearing: White prison kurta (Video-link docket)"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "A rich man in prison has no control over dockyard sheds, Detective.",
+      "stonewallQuestions": [
+        "Explain Shed 9 and the port bribes."
+      ],
+      "openingLine": "Ah, my favorite detective\u2014finally on the other side of the bars. Calling me on video-link won't save your streak.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_pc_wire",
+              "text": "Shed 9's maritime shell firm and the tri-party bribe wire to Minister Banerjee trace straight back to your trust, INM-108.",
+              "next": "pc_smirk",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "pc_smirk": {
+          "reply": "My trust has dozens of independent directors. Prove it to the Chief Justice.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_meera_court",
+      "name": "Meera Varma (Ward C Link)",
+      "silhouette": "meera_v",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "41, Female \u2022 5'5\" \u2022 126 lbs",
+        "occupation": "Inmate INM-209 (Alipore Central Jail, Ward C) \u2022 Convicted S2-09",
+        "record": "Record: Murder & Embezzlement Conviction",
+        "attire": "Wearing: Muted prison cotton saree (Video-link docket)"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Spreadsheets aren't a crime, Detective.",
+      "stonewallQuestions": [
+        "Explain the forged \u20b94 Cr offshore trail."
+      ],
+      "openingLine": "You think a woman locked in Ward C printed offshore bank statements in Salt Lake? How flattering.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mvc_shell",
+              "text": "Your old shell-routing architecture built the exact \u20b94 Crore frame-up trail\u2014and the Ward C orderly saw you meeting INM-108 and INM-107 every Thursday.",
+              "next": "mvc_cool",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "mvc_cool": {
+          "reply": "Prisoners chat in the infirmary queue, Detective. Try harder.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "s3_noah_court",
+      "name": "Noah Kells (Ward C Link)",
+      "silhouette": "noah",
+      "locationId": "loc_10_court",
+      "dossier": {
+        "vitals": "19, Male \u2022 5'7\" \u2022 132 lbs",
+        "occupation": "Inmate INM-107 (Alipore Central Jail, Ward C) \u2022 Convicted S1-07",
+        "record": "Record: Serial Murder Conviction",
+        "attire": "Wearing: Grey prison shirt (Video-link docket)"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "Twenty and oh... let's see if you survive twenty-one.",
+      "stonewallQuestions": [
+        "Explain the coded Ward C prescription blueprints."
+      ],
+      "openingLine": "Hey Detective! Fancy seeing you in a court-clerk coat. Did you enjoy the little greatest-hits tour?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_nc_echo",
+              "text": "PVA tape, tetrahydrozoline eye drops, pH 1.8 sulfuric acid, and rainwater calcium carbide\u2014you collected your cellmates' methods and smuggled coded blueprints out of Ward C to break my 20\u20130 streak.",
+              "next": "nc_grin",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "nc_grin": {
+          "reply": "All I ever write in Ward C are doodles, Detective. Go ahead\u2014step up to the podium and see if you get all four blocks right.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "blocks": [
+      {
+        "id": "block_1_syndicate",
+        "type": "multi",
+        "label": "Block 1 \u2014 Inside Jail Syndicate (Select All 3 Core Masterminds in Ward C)",
+        "correctIds": [
+          "v_pratap",
+          "v_meera",
+          "v_noah"
+        ],
+        "options": [
+          {
+            "id": "v_pratap",
+            "text": "Pratap Sengupta (INM-108 \u2014 Bankroller & Port Bribe Leverage)"
+          },
+          {
+            "id": "v_meera",
+            "text": "Meera Varma (INM-209 \u2014 Forged \u20b94 Cr Shell Frame-Up Architect)"
+          },
+          {
+            "id": "v_noah",
+            "text": "Noah Kells (INM-107 \u2014 Echo-Kill Blueprint Strategist)"
+          },
+          {
+            "id": "v_siddharth",
+            "text": "Siddharth Bose (INM-208 \u2014 Bank Archivist)"
+          },
+          {
+            "id": "v_kunal",
+            "text": "Kunal Sen-Gupta (INM-206 \u2014 Heritage Architect)"
+          },
+          {
+            "id": "v_kabir",
+            "text": "Kabir Rao (INM-210 \u2014 Marina Boatwright)"
+          },
+          {
+            "id": "v_pranabesh",
+            "text": "Dr. Pranabesh Dutta (Retired Pathologist)"
+          }
+        ]
+      },
+      {
+        "id": "block_2_officials",
+        "type": "multi",
+        "label": "Block 2 \u2014 Corrupt Officials & Inside Lockup Traitor (Select All 3)",
+        "correctIds": [
+          "v_banerjee",
+          "v_mitra",
+          "v_devraj"
+        ],
+        "options": [
+          {
+            "id": "v_banerjee",
+            "text": "Home Minister Subhashish Banerjee (Ward C Transfers & Port Bribes)"
+          },
+          {
+            "id": "v_mitra",
+            "text": "DCP Rajarshi Mitra (Pre-Signed Warrant & 3:00 PM Black-Site Transfer)"
+          },
+          {
+            "id": "v_devraj",
+            "text": "SI Devraj Sen (Midnight-Desk Cloned Burner SIM Traitor \u2014 Badge -31)"
+          },
+          {
+            "id": "v_tarun",
+            "text": "HC Tarun Ghosh (Head Constable \u2014 Midnight Desk)"
+          },
+          {
+            "id": "v_sanjay",
+            "text": "Sanjay Kulkarni (Minister's Private Secretary)"
+          },
+          {
+            "id": "v_biman",
+            "text": "Biman Roy (Retired Telecom Engineer)"
+          }
+        ]
+      },
+      {
+        "id": "block_3_motive",
+        "type": "single",
+        "label": "Block 3 \u2014 Core Master Motive (1 of 10 Shuffled)",
+        "correctId": "bm_1",
+        "options": [
+          {
+            "id": "bm_1",
+            "text": "Pratap funded the ruby heist & leveraged port bribes over Minister Banerjee and a vengeful DCP Mitra to destroy you; Meera engineered the \u20b94 Cr shell frame-up; Noah orchestrated echo-kills to shatter your 20\u20130 streak"
+          },
+          {
+            "id": "bm_2",
+            "text": "DCP Rajarshi Mitra acted as the sole mastermind to avenge his 1976 cold-case humiliation, hiring Pratap and Noah merely as informants"
+          },
+          {
+            "id": "bm_3",
+            "text": "Home Minister Banerjee stole the \u20b9180 Crore Sovereign Star Ruby purely to fund his upcoming state election campaign, framing you by coincidence"
+          },
+          {
+            "id": "bm_4",
+            "text": "Siddharth Bose, Kunal Sen-Gupta, and Kabir Rao pooled their prison funds to break out of Alipore Jail using the ruby as ransom"
+          },
+          {
+            "id": "bm_5",
+            "text": "SI Devraj Sen engineered the entire ruby heist alone to erase his $18,000 debt, bribing DCP Mitra to sign the warrant"
+          },
+          {
+            "id": "bm_6",
+            "text": "Meera Varma bankrolled the heist from her hidden \u20b96.5 Cr estate fund while Pratap merely supplied dockyard storage in exchange for bail"
+          },
+          {
+            "id": "bm_7",
+            "text": "HC Tarun Ghosh and Rohan Halder conspired to steal the ruby and frame both you and SI Devraj Sen for the cloned SIM"
+          },
+          {
+            "id": "bm_8",
+            "text": "Noah Kells bribed Minister Banerjee directly to turn Ward C into a private serial-killer academy with zero financial motive from Pratap"
+          },
+          {
+            "id": "bm_9",
+            "text": "The National Heritage Vault board staged an inside insurance fraud and hired DCP Mitra to pin the missing ruby on a celebrity detective"
+          },
+          {
+            "id": "bm_10",
+            "text": "Secretary Sanjay Kulkarni orchestrated the tri-party wire to blackmail Minister Banerjee and take over the Home Ministry"
+          }
+        ]
+      },
+      {
+        "id": "block_4_procedure",
+        "type": "single",
+        "label": "Block 4 \u2014 Full Execution & Echo-Kill Chain (1 of 10 Shuffled)",
+        "correctId": "bp_1",
+        "options": [
+          {
+            "id": "bp_1",
+            "text": "Cloned Burner SIM (Badge -31) fed your GPS to Outside Cleaner Rohan Halder -> water-soluble PVA tape ruby heist + silicone print stamp (S2-08 echo) -> tetrahydrozoline eye drops on Bikram (S1-07 echo) -> pH 1.8 sulfuric acid strap on Subir (S2-06 echo) -> rainwater calcium carbide wipe at Shed 9 (S2-10 echo)"
+          },
+          {
+            "id": "bp_2",
+            "text": "HC Tarun Ghosh cloned your burner SIM -> Halder cut the vault glass with a diamond saw -> poisoned Bikram with cyanide tea -> sawed Subir's counterweight strap -> torched Shed 9 with petrol"
+          },
+          {
+            "id": "bp_3",
+            "text": "SI Devraj Sen physically committed the ruby heist and murders himself while Rohan Halder merely drove the getaway van between Howrah and Esplanade"
+          },
+          {
+            "id": "bp_4",
+            "text": "Cloned Burner SIM tracked your GPS -> Halder used liquid gallium on the vault door -> phosgene gas in Bikram's flat -> ozone shock in Salt Lake Print Shop -> calcium carbide at Shed 9"
+          },
+          {
+            "id": "bp_5",
+            "text": "Pratap's guards hacked the museum CCTV remotely -> Bikram committed genuine escapist suicide -> Subir died from natural antique dry rot -> Shed 9 caught fire from an electrical short"
+          },
+          {
+            "id": "bp_6",
+            "text": "DCP Mitra planted your real thumbprint at the museum -> Halder slipped zolpidem to Bikram -> used a remote release latch on Subir's press -> hid the ruby inside Riverfront Estate"
+          },
+          {
+            "id": "bp_7",
+            "text": "Cloned Burner SIM fed GPS to Sanjay Kulkarni -> Siddharth Bose's accomplices used PVA tape at the vault -> Kunal's wife poisoned Bikram -> Kabir Rao rigged Shed 9"
+          },
+          {
+            "id": "bp_8",
+            "text": "Biman Roy tapped your phone at Park Street -> Halder bribed Ratan Das to unlock the vault -> injected Bikram with fentanyl -> sprayed sulfuric acid under Subir's press door"
+          },
+          {
+            "id": "bp_9",
+            "text": "Noah Kells escaped Ward C at night via Minister Banerjee's pass -> executed the ruby heist and both murders personally -> returned to Ward C before morning roll call"
+          },
+          {
+            "id": "bp_10",
+            "text": "Cloned Burner SIM tracked your GPS -> Halder used PVA tape at the vault -> eye drops on Subir Das -> sulfuric acid on Bikram Pal -> liquid nitrogen at Shed 9"
+          }
+        ]
+      }
+    ],
+    "motives": [],
+    "procedures": [],
+    "solutionBreakdown": [
+      "THE WARD C SYNDICATE \u2014 Pratap Sengupta (INM-108, S1-08) bankrolled the \u20b9180 Cr ruby heist and leveraged port bribes; Meera Varma (INM-209, S2-09) architected the forged \u20b94 Cr offshore frame-up; Noah Kells (INM-107, S1-07) collected methods from rotated convicts (Siddharth's PVA tape, Kunal's sulfuric acid, Kabir's rainwater carbide) and smuggled coded prescription blueprints out of Ward C.",
+      "CORRUPT OFFICIALS & THE TRAITOR \u2014 Home Minister Subhashish Banerjee authorized the Ward C transfers to bury Pratap's port bribes; DCP Rajarshi Mitra pre-signed your warrant 12 hours early and ordered a 3:00 PM black-site kill transfer; SI Devraj Sen (Badge -31) handed you a mirror-cloned Burner SIM that streamed your live GPS to Outside Cleaner Rohan 'Viper' Halder.",
+      "21\u20130 EPILOGUE \u2014 With HC Tarun Ghosh's 2:15 PM daylight assist, you lured Devraj and Halder to Kidderpore with a decoy ping, recovered the Sovereign Star Ruby at Esplanade Locker #14, and dismantled the entire conspiracy on live television in Courtroom 1. Acquitted in full, you lay your badge beside the Chief Justice's gavel and retire with an unbroken 21\u20130 legacy."
+    ]
+  }
+}

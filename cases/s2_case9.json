@@ -1,0 +1,496 @@
+{
+  "id": "S2_CASE_09_CEDAR",
+  "season": 2,
+  "number": "S2-09",
+  "title": "The Cedar Pavilion",
+  "subtitle": "Cedar Pavilion Estate \u2014 Conservatory Suite",
+  "difficulty": "Monumental",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Cedar Pavilion Estate (Conservatory Suite, 7:00 AM Discovery)",
+    "victim": "Devendra Singhania (68), stroke-recovering Chairman of Singhania Infrastructure. Found dead at 7:00 AM inside his ground-floor Conservatory bedroom from acute respiratory depression caused by 6x his prescribed dose of oral liquid morphine mixed into his bedside water carafe.",
+    "discovery": "Outer doors were bolted. Hallway Motion Camera (1:18\u20131:24 AM) captures Devendra's devoted night-attendant, Rohan Das (32), walking barefoot with a blank stare, unlocking the Conservatory with his own key, pouring the full morphine dropper bottle into the carafe, handing a glass to a groggy Devendra, rinsing the dropper, and walking straight back to bed.",
+    "forensics": "Rohan takes prescribed zolpidem (11:30 PM) for severe PTSD parasomnia and undergoes weekly clinical hypnotherapy with famed hypnotist Dr. Arindam Sen\u2014who uses a recorded 3-note brass chime + spoken cue ('Cedar sleeps') to guide Rohan out of night terrors.",
+    "atmosphere": "Rohan remembers nothing and passes every behavioral check\u2014except recalling a dream of 'a brass bell and Cedar sleeping.' Yet Dr. Arindam Sen was 400 km away in New Delhi all night.",
+    "evidence": [
+      {
+        "id": "ev_s2c9_video",
+        "title": "1:18 AM Hallway Motion Video (Rohan's Blank Stare)",
+        "summary": "Captures night-attendant Rohan Das walking slowly barefoot with half-closed eyes at 1:18 AM, pouring the full morphine bottle into the carafe, rinsing the dropper, and returning to bed at 1:24 AM.",
+        "clueId": "clue_s2c9_video"
+      },
+      {
+        "id": "ev_s2c9_intercom",
+        "title": "Estate Intercom Broadcast Log (1:14 AM \u2014 90 Seconds)",
+        "summary": "The Cedar Pavilion's legacy 1990s intercom logged a 90-second audio line-in broadcast at 1:14 AM routed from the Estate Billing Office terminal directly into the Servants' Wing.",
+        "clueId": "clue_s2c9_intercom"
+      },
+      {
+        "id": "ev_s2c9_delhi",
+        "title": "Dr. Arindam Sen's Delhi Hotel & Flight Records",
+        "summary": "Flight manifest and New Delhi hotel CCTV confirm Dr. Arindam Sen was physically 400 km away in New Delhi from 8:00 PM to 9:00 AM.",
+        "clueId": "clue_s2c9_delhi"
+      },
+      {
+        "id": "ev_s2c9_audit",
+        "title": "Scheduled 9:00 AM Forensic Audit Notice",
+        "summary": "Devendra discovered \u20b96.5 Crore siphoned through fake estate-maintenance vendor bills and scheduled a 9:00 AM forensic audit with external accountants.",
+        "clueId": "clue_s2c9_audit"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "meera_v",
+      "name": "Meera Varma",
+      "silhouette": "meera_v",
+      "dossier": {
+        "vitals": "41, Female \u2022 5'5\" \u2022 126 lbs",
+        "occupation": "Current: Estate Accountant & Financial Controller \u2022 Prior: Tax Auditor",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Muted grey wool shawl over navy kurta, dark trousers, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm a chartered accountant, Detective\u2014not a stage magician. I was asleep in the guest annex by eleven.",
+      "stonewallQuestions": [
+        "Where were you last night after 11:00 PM?",
+        "What do you know about the 9:00 AM audit?"
+      ],
+      "openingLine": "All this talk of midnight hypnosis fairy tales is absurd, Detective. I manage spreadsheets and vendor invoices\u2014I was asleep in the guest annex by eleven.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mv_night",
+              "text": "Walk me through your evening before you went to sleep in the guest annex.",
+              "next": "night_mild",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mv_audit",
+              "text": "Devendra scheduled a 9:00 AM forensic audit over \u20b96.5 Crore in irregular estate-maintenance bills. As Financial Controller, what did you know about it?",
+              "next": "audit_cool",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "night_mild": {
+          "reply": "I wrapped up routine medical-insurance reimbursements in the Billing Office after dinner, locked up, and was asleep in the guest annex by 11:00 PM. If you want to understand why Rohan walked down that hall at 1:18 AM, talk to the famous hypnotist.",
+          "options": [
+            {
+              "id": "q_mv_audit_2",
+              "text": "What about the 9:00 AM forensic audit on \u20b96.5 Crore in estate-maintenance bills?",
+              "next": "audit_cool",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "audit_cool": {
+          "reply": "External audits are routine when a chairman reviews estate contractors. I welcomed the accountants\u2014and even if someone disagreed over vendor invoices, I certainly don't know the first thing about hypnotizing a night-attendant.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_meera_mp3",
+          "requiredClueIds": [
+            "clue_s2c9_billing_mp3",
+            "clue_s2c9_audit",
+            "clue_s2c9_hijack_med"
+          ],
+          "startNode": "fu_mm_start",
+          "nodes": {
+            "fu_mm_start": {
+              "options": [
+                {
+                  "id": "q_mv_fu_1",
+                  "text": "You didn't need hypnosis training\u2014you just needed a Play button. At 1:14 AM, your login 'M_VARMA_ACCT' opened Dr. Sen's archived insurance recording 'Dr_Sen_Session04_Anchor.mp3' on the Billing Office PC and broadcast his 3-note chime and 'Cedar sleeps' cue over the air-gapped intercom into zolpidem-sleeping Rohan's room, whispering him to pour the morphine so the 9:00 AM audit wouldn't expose your \u20b96.5 Cr fake invoices.",
+                  "next": "fu_mm_ans",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_mm_ans": {
+              "reply": "...Anyone could have walked into the Billing Office while my terminal was logged in, Detective. I'm not saying another word without my counsel.",
+              "clueId": "clue_s2c9_meera_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "arindam",
+      "name": "Dr. Arindam Sen",
+      "silhouette": "arindam",
+      "dossier": {
+        "vitals": "54, Male \u2022 5'10\" \u2022 174 lbs",
+        "occupation": "Current: Clinical Hypnotherapist \u2022 Prior: Stage Mentalist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black bandhgala jacket, charcoal trousers, silver pocket watch, polished oxfords"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Check Delhi hotel CCTV and the airline manifest, Detective. My mind is powerful, not capable of teleporting 400 kilometers.",
+      "stonewallQuestions": [
+        "Tell me again about Rohan's 'Cedar sleeps' anchor."
+      ],
+      "openingLine": "Ah, the detective arrives\u2014naturally suspecting the hypnotist first. The subconscious is a fascinating instrument, Detective, though I was 400 kilometers away in New Delhi all night.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_as_anchor",
+              "text": "Explain the 3-note brass chime and 'Cedar sleeps' cue you used with Rohan Das.",
+              "next": "anchor_explain",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_as_lawsuit",
+              "text": "Was Devendra Singhania suing you for \u20b94 Crore over a patient-privacy breach?",
+              "next": "lawsuit_smooth",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "anchor_explain": {
+          "reply": "A standard relaxation anchor for severe PTSD night terrors\u2014three soft brass chimes followed by 'Cedar sleeps.' And because Singhania Estate's medical insurer requires clinical documentation for reimbursement, every session\u2014including Session 04 with that exact anchor\u2014is archived as an MP3 on the Estate Billing Server.",
+          "clueId": "clue_s2c9_archived_mp3",
+          "options": [
+            {
+              "id": "q_as_lawsuit_2",
+              "text": "And what about Devendra's \u20b94 Crore privacy lawsuit against you?",
+              "next": "lawsuit_smooth",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "lawsuit_smooth": {
+          "reply": "A tiresome civil dispute my attorneys were already settling. Even if I despised Devendra, I was on camera in New Delhi from 8:00 PM to 9:00 AM\u2014and your own engineer will tell you that 1990s estate intercom cannot be dialed from outside.",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "rohan_das",
+      "name": "Rohan Das",
+      "silhouette": "rohan_das",
+      "dossier": {
+        "vitals": "32, Male \u2022 5'8\" \u2022 158 lbs",
+        "occupation": "Current: Personal Care Attendant \u2022 Prior: Army Orderly",
+        "record": "Record: None \u2022 Official Debt: $5,000",
+        "attire": "Wearing: Plain grey cotton shirt, dark trousers (barefoot in 1:18 AM CCTV)"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "Sahib paid for my daughter's surgery, Detective\u2014I would rather die than hurt him! I don't remember leaving my bed!",
+      "stonewallQuestions": [
+        "What do you remember dreaming last night?"
+      ],
+      "openingLine": "Detective, I saw that hallway video and I can't stop shaking\u2014that's me walking barefoot, but I swear on my daughter's life I have zero memory of leaving my bed!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rd_dream",
+              "text": "Take a breath\u2014I'm not accusing you. Tell me everything you took before bed and anything you remember dreaming.",
+              "next": "dream_detail",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rd_motive",
+              "text": "Did you have any grievance or money dispute with Devendra?",
+              "next": "devoted_reply",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "dream_detail": {
+          "reply": "I took my prescribed zolpidem at 11:30 PM as usual. Sometime in the deep night I dreamed of Dr. Sen's brass bell chiming three times and his voice saying 'Cedar sleeps'\u2014and then a soft, quiet whisper telling me to go give Sahib his full night drops, rinse the glass, and go back to sleep. Then I woke up at 7:00 AM.",
+          "clueId": "clue_s2c9_rohan_dream",
+          "options": []
+        },
+        "devoted_reply": {
+          "reply": "Never! Sahib paid every rupee for my little daughter's heart surgery last year. I owed him everything!",
+          "options": [
+            {
+              "id": "q_rd_dream_2",
+              "text": "What did you take before bed, and what do you remember dreaming?",
+              "next": "dream_detail",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "kabir_s",
+      "name": "Kabir Singhania",
+      "silhouette": "kabir_s",
+      "dossier": {
+        "vitals": "36, Male \u2022 5'11\" \u2022 182 lbs",
+        "occupation": "Current: Heir & Motorsport Sponsor \u2022 Prior: Racing Promoter",
+        "record": "Record: None \u2022 Official Debt: $95,000 (Gambling)",
+        "attire": "Wearing: Black leather jacket, charcoal tee, dark jeans, boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "I don't even have a login to the Estate Billing Server, Detective. Go bother someone who works in that office.",
+      "stonewallQuestions": [
+        "Where were you at 1:15 AM?"
+      ],
+      "openingLine": "Yes, my father and I hated each other, and yes, I inherit the estate. Save the lecture and ask your questions.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ks_alibi",
+              "text": "Where were you between 12:30 AM and 2:00 AM last night?",
+              "next": "alibi_lie",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ks_accuse",
+              "text": "You conspired with Dr. Sen to kill your father and pay off your $95,000 gambling debt, didn't you?",
+              "next": "hostile_snap",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "alibi_lie": {
+          "reply": "Fine\u2014don't tell the board, I snuck out past the estate gate at 1:15 AM to settle a $95k gambling marker with a bookie. I wasn't inside the Billing Office, I don't even have login credentials to the Billing Server, and I didn't know Dr. Sen's therapy sessions were recorded.",
+          "clueId": "clue_s2c9_kabir_cleared",
+          "options": []
+        },
+        "hostile_snap": {
+          "reply": "Ridiculous! I don't even have a password to the Estate Billing Server\u2014talk to my lawyer!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "kavita_i",
+      "name": "Dr. Kavita Iyer",
+      "silhouette": "kavita_i",
+      "dossier": {
+        "vitals": "49, Female \u2022 5'6\" \u2022 130 lbs",
+        "occupation": "Current: Visiting Sleep Neurologist (AIIMS) \u2022 Prior: Sleep Medicine Specialist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark olive blazer, cream blouse, grey slacks, glasses"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. Please keep track of your notes.",
+      "stonewallQuestions": [
+        "Can you explain zolpidem somnambulism again?"
+      ],
+      "openingLine": "A remarkable neurological case, Detective. Ask precise sleep-medicine questions\u2014and please do not repeat yourself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ki_hijack",
+              "text": "Could someone with ZERO hypnosis training hijack Rohan's zolpidem sleepwalking window simply by replaying Dr. Sen's recorded 3-note chime and 'Cedar sleeps' audio anchor?",
+              "next": "hijack_key",
+              "patienceCost": 0,
+              "topic": "hijack"
+            },
+            {
+              "id": "q_ki_magic",
+              "text": "Can stage hypnosis force a wide-awake person to commit murder?",
+              "next": "magic_no",
+              "patienceCost": 0,
+              "topic": "magic"
+            }
+          ]
+        },
+        "hijack_key": {
+          "reply": "Yes! That is the exact neurological mechanism: zolpidem induces complex sleep behaviors (somnambulism) with complete morning amnesia. Because Rohan's brain was already clinically conditioned to relax and obey on Dr. Sen's 3-note chime + 'Cedar sleeps' cue, ANY layperson with zero hypnosis training could simply press Play on a recorded session MP3 during his zolpidem window and whisper calm, familiar nursing instructions ('give Sahib his night drops, rinse the glass, go back to sleep')\u2014hijacking his trance completely!",
+          "clueId": "clue_s2c9_hijack_med",
+          "options": []
+        },
+        "magic_no": {
+          "reply": "No\u2014waking hypnosis cannot force someone to murder. You're asking the wrong question: ask me what happens when you combine zolpidem-induced sleepwalking with a replayed clinical audio anchor.",
+          "options": [
+            {
+              "id": "q_ki_hijack_2",
+              "text": "Could a non-hypnotist hijack Rohan's zolpidem sleepwalking by replaying Dr. Sen's recorded anchor audio?",
+              "next": "hijack_key",
+              "patienceCost": 0,
+              "topic": "hijack"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "suresh",
+      "name": "Suresh Nair",
+      "silhouette": "suresh",
+      "dossier": {
+        "vitals": "52, Male \u2022 5'9\" \u2022 168 lbs",
+        "occupation": "Current: Estate Electrical & IT Caretaker \u2022 Prior: Maintenance Steward",
+        "record": "Record: None \u2022 Official Debt: $3,000",
+        "attire": "Wearing: Navy polo, dark utility pants, tool clip"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "That's everything in the hardware and server logs, Detective.",
+      "stonewallQuestions": [
+        "Tell me again about the air-gapped intercom."
+      ],
+      "openingLine": "I maintain every wire and server in Cedar Pavilion, Detective. Ask whatever you need about the hardware.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sn_remote",
+              "text": "Could Dr. Arindam Sen have dialed into the estate intercom remotely from New Delhi at 1:14 AM?",
+              "next": "airgapped_reply",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "airgapped_reply": {
+          "reply": "Ha\u2014not a chance! That 1990s intercom is 100% hardwired and AIR-GAPPED: zero Wi-Fi, zero internet, zero phone dial-in. The ONLY machine physically wired to its PA line-in is the Estate Billing Office terminal, which also hosts the medical-insurance archive.",
+          "clueId": "clue_s2c9_airgapped",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_suresh_server",
+          "requiredClueIds": [
+            "clue_s2c9_intercom",
+            "clue_s2c9_airgapped"
+          ],
+          "startNode": "fu_ss_start",
+          "nodes": {
+            "fu_ss_start": {
+              "options": [
+                {
+                  "id": "q_sn_fu_1",
+                  "text": "Check the Estate Billing Server audit log for 1:14 AM\u2014which user account played audio out of the Billing Office terminal?",
+                  "next": "fu_ss_ans",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_ss_ans": {
+              "reply": "Pulling it up right now... At 1:14 AM sharp, user 'M_VARMA_ACCT' logged into the Billing Office terminal, opened 'Dr_Sen_Session04_Anchor.mp3' from the medical-insurance reimbursement archive, and routed 90 seconds of audio straight into the Servants' Wing intercom!",
+              "clueId": "clue_s2c9_billing_mp3",
+              "options": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "meera_v"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Stopping Devendra's 9:00 AM forensic audit from exposing \u20b96.5 Cr Meera siphoned via fake estate-maintenance invoices"
+      },
+      {
+        "id": "m2",
+        "text": "Dr. Arindam Sen silencing Devendra over his \u20b94 Crore patient-privacy malpractice lawsuit"
+      },
+      {
+        "id": "m3",
+        "text": "Kabir Singhania eliminating his father to inherit the estate and pay off $95k in gambling debt"
+      },
+      {
+        "id": "m4",
+        "text": "Rohan Das snapping from PTSD and poisoning Devendra out of hidden resentment"
+      },
+      {
+        "id": "m5",
+        "text": "Meera and Dr. Arindam Sen conspiring to split the \u20b96.5 Cr embezzlement and bury the lawsuit"
+      },
+      {
+        "id": "m6",
+        "text": "Kabir and Dr. Arindam Sen conspiring to trigger Rohan's trance while Dr. Sen stayed in Delhi"
+      },
+      {
+        "id": "m7",
+        "text": "Meera acting out of psychopathic curiosity to test whether hypnosis worked on sleepwalkers"
+      },
+      {
+        "id": "m8",
+        "text": "Suresh Nair sabotaging the intercom to cover up an estate IT kickback scheme"
+      },
+      {
+        "id": "m9",
+        "text": "Accidental zolpidem sleepwalking tragedy with zero outside interference"
+      },
+      {
+        "id": "m10",
+        "text": "Collecting a \u20b910 Crore corporate key-man insurance policy held by the estate"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Meera (zero hypnosis training) played Dr. Sen's archived 'Session 04' anchor MP3 from the Billing PC over the air-gapped intercom at 1:14 AM, hijacking zolpidem-sleeping Rohan to pour 6x morphine"
+      },
+      {
+        "id": "p2",
+        "text": "Dr. Arindam Sen dialed into the estate intercom from Delhi at 1:14 AM to trigger Rohan's post-hypnotic anchor"
+      },
+      {
+        "id": "p3",
+        "text": "Dr. Arindam Sen implanted a time-delayed post-hypnotic command last week so Rohan would act automatically at 1:18 AM"
+      },
+      {
+        "id": "p4",
+        "text": "Meera slipped a secret hypnosis gas into Rohan's bedroom vent and hypnotized him personally at 1:14 AM"
+      },
+      {
+        "id": "p5",
+        "text": "Kabir played a fake AI voice clone of Dr. Sen from his smartphone outside Rohan's door at 1:14 AM"
+      },
+      {
+        "id": "p6",
+        "text": "Rohan faked sleepwalking on the 1:18 AM camera after intentionally pouring the morphine himself"
+      },
+      {
+        "id": "p7",
+        "text": "Meera poured the morphine herself at 1:10 AM and edited the 1:18 AM hallway CCTV to frame Rohan"
+      },
+      {
+        "id": "p8",
+        "text": "Kabir and Meera drugged Rohan with liquid morphine and guided him physically down the hallway"
+      },
+      {
+        "id": "p9",
+        "text": "Dr. Kavita Iyer misprescribed zolpidem, causing Rohan to hallucinate the brass bell spontaneously"
+      },
+      {
+        "id": "p10",
+        "text": "Meera bribed Dr. Sen to record a custom murder tape and mail it to the Billing Office"
+      }
+    ],
+    "solutionBreakdown": [
+      "THE ZERO-HYPNOSIS TWIST \u2014 Famed hypnotherapist Dr. Arindam Sen was 400 km away in New Delhi (and the 1990s intercom is 100% air-gapped). Solo culprit Meera Varma had ZERO hypnosis training\u2014she simply discovered Dr. Sen's archived 'Session 04' insurance MP3 on the Billing Server.",
+      "1:14 AM \u2014 Facing a 9:00 AM forensic audit over \u20b96.5 Crore in fake estate-maintenance invoices, Meera logged in as 'M_VARMA_ACCT', played Dr. Sen's 3-note chime + 'Cedar sleeps' MP3 over the air-gapped intercom into zolpidem-sleeping Rohan's room, and whispered calm nursing instructions.",
+      "1:18\u20131:24 AM \u2014 Rohan obeyed in a genuine zolpidem somnambulistic trance, poured 6x morphine into Devendra's carafe, rinsed the dropper, and returned to bed with zero morning memory."
+    ]
+  }
+}

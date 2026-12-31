@@ -1,0 +1,450 @@
+{
+  "id": "S2_CASE_08_LEDGER",
+  "season": 2,
+  "number": "S2-08",
+  "title": "The Brass Ledger",
+  "subtitle": "Sterling Heritage Bank \u2014 Sub-Vault Dispatch",
+  "difficulty": "Brutal",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Sterling Heritage Bank (Sub-Vault & 3rd-Floor Treasury, 8:30 AM Discovery)",
+    "victim": "Missing Asset: A slim linen-wrapped packet of \u20b925 Crore in unregistered bearer bonds placed inside Brass Pneumatic Dispatch Capsule #7 at 5:45 PM to be sent up to the 3rd-floor Treasury Desk.",
+    "discovery": "No one was harmed. The time-locked Sub-Vault door never opened after 6:00 PM, every camera stayed live, and Capsule #7 launched at 5:50 PM\u2014yet arrived completely EMPTY on the 3rd floor at 5:52 PM.",
+    "forensics": "The 1920s pressurized brass pneumatic-tube network connects the Sub-Vault to the 3rd Floor via a basement junction box containing a rusted maintenance diverter flap leading to an unused exterior courtyard mail-drop chute.",
+    "atmosphere": "Inside the basement junction box sit a few drops of damp condensation and a faint sticky residue on the flap hinge. Everyone leaving the front gate was searched clean.",
+    "evidence": [
+      {
+        "id": "ev_s2c8_pva",
+        "title": "Sticky Sheen & Damp Sponge Clip (Basement Junction Box)",
+        "summary": "A faint sticky sheen of dissolved polyvinyl alcohol (PVA) residue coats the diverter flap hinge beside a small damp felt sponge clip inside the basement pneumatic junction.",
+        "clueId": "clue_s2c8_pva"
+      },
+      {
+        "id": "ev_s2c8_transit",
+        "title": "Capsule #7 Transit Log (5:50 PM \u2192 5:52 PM: 120 Seconds)",
+        "summary": "Pneumatic dispatch telemetry shows Capsule #7 launched from the Sub-Vault at 5:50 PM and arrived empty on the 3rd floor 120 seconds later at 5:52 PM.",
+        "clueId": "clue_s2c8_120s"
+      },
+      {
+        "id": "ev_s2c8_street",
+        "title": "Courtyard Street CCTV (5:55 PM)",
+        "summary": "Exterior street camera captures a solitary cyclist in a dark jacket pausing for 10 seconds beside the rusted exterior courtyard mail-slot at 5:55 PM without ever entering the bank.",
+        "clueId": "clue_s2c8_cyclist"
+      },
+      {
+        "id": "ev_s2c8_basement",
+        "title": "Basement Junction Access Log (5:10 PM)",
+        "summary": "Bank Archivist Siddharth Bose accessed the basement junction corridor at 5:10 PM, logging a routine check on damp pipes near archival ledger shelves.",
+        "clueId": "clue_s2c8_510_access"
+      },
+      {
+        "id": "ev_s2c8_stamp",
+        "title": "Misplaced Treasury Stamp Key",
+        "summary": "A small brass settlement stamp key was found dropped behind a filing cabinet on the 3rd floor.",
+        "clueId": "clue_s2c8_stamp_key"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "siddharth_b",
+      "name": "Siddharth Bose",
+      "silhouette": "siddharth_b",
+      "dossier": {
+        "vitals": "38, Male \u2022 5'9\" \u2022 164 lbs",
+        "occupation": "Current: Senior Bank Archivist & Heritage Curator \u2022 Prior: Mechanical Hobbyist",
+        "record": "Record: None \u2022 Official Debt: $35,000",
+        "attire": "Wearing: Charcoal wool jacket, grey shirt, dark trousers, black backpack"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Security patted down my coat and backpack at the front gate before Capsule #7 even launched, Detective.",
+      "stonewallQuestions": [
+        "Why were you in the basement corridor at 5:10 PM?",
+        "What time did you leave the bank?"
+      ],
+      "openingLine": "Incredible old brasswork in this building, Detective\u2014built in 1924. Terrible about the bonds, though I left early before the closing rush and passed the front-gate pat-down clean.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sb_basement",
+              "text": "The access log shows you entered the basement junction corridor at 5:10 PM. What were you doing there?",
+              "next": "basement_mild",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sb_exit",
+              "text": "When did you leave the bank yesterday evening?",
+              "next": "exit_fuzzy",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "basement_mild": {
+          "reply": "Checking for monsoon seepage near the 1920s ledger racks\u2014moisture ruins century-old paper. I was down there ten minutes, came back up, and clocked out before the Treasury dispatch even started.",
+          "options": [
+            {
+              "id": "q_sb_exit_2",
+              "text": "Roughly what time did you leave the building?",
+              "next": "exit_fuzzy",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "exit_fuzzy": {
+          "reply": "Sometime around half past five\u2014before the closing rush. Guard Rina Sen checked my backpack thoroughly at the front gate, so I obviously didn't walk out with \u20b925 Crore in bonds.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_siddharth_pva",
+          "requiredClueIds": [
+            "clue_s2c8_pva_explained",
+            "clue_s2c8_510_access",
+            "clue_s2c8_bike_exit"
+          ],
+          "startNode": "fu_sp_start",
+          "nodes": {
+            "fu_sp_start": {
+              "options": [
+                {
+                  "id": "q_sb_fu_1",
+                  "text": "You didn't carry the bonds past the front gate. At 5:10 PM you wedged the basement diverter flap to drop Capsule #7 into the exterior courtyard mail-slot and hung an empty twin Capsule #7B with water-soluble PVA tape and a damp sponge. You left clean on your black bicycle at 5:35 PM, waited for the 5:50 PM launch, and cycled past the exterior slot at 5:55 PM to clear your \u20b91.2 Cr debt.",
+                  "next": "fu_sp_ans",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_sp_ans": {
+              "reply": "...That street camera was twenty yards away in the dusk, Detective\u2014you can't prove that cyclist was me. I'm calling my attorney.",
+              "clueId": "clue_s2c8_siddharth_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vikram_desh",
+      "name": "Vikram Deshmukh",
+      "silhouette": "vikram_desh",
+      "dossier": {
+        "vitals": "53, Male \u2022 5'10\" \u2022 184 lbs",
+        "occupation": "Current: Sub-Vault Operations Manager \u2022 Prior: Vault Supervisor",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Black formal suit, white shirt, charcoal tie, oxfords"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I stayed on live bank CCTV until 6:10 PM and passed a full body search at 6:05 PM, Detective.",
+      "stonewallQuestions": [
+        "Walk me through loading Capsule #7 at 5:45 PM."
+      ],
+      "openingLine": "I placed the \u20b925 Crore bearer bonds into Capsule #7 myself at 5:45 PM and launched it at 5:50 PM, Detective. I'm not letting anyone accuse me of faking a launch.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_vd_launch",
+              "text": "Walk me through the 5:45 PM packing and your departure from the bank.",
+              "next": "launch_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vd_staff",
+              "text": "Was anyone on the bank staff under severe financial pressure lately?",
+              "next": "siddharth_debt",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vd_accuse",
+              "text": "You were alone in the Sub-Vault for five minutes\u2014did you launch an empty capsule?",
+              "next": "furious_snap",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "launch_alibi": {
+          "reply": "Sub-Vault CCTV shows me sealing the linen bond packet into Capsule #7 at 5:45 PM and launching it at 5:50 PM. I stayed inside the bank on camera until 6:10 PM and passed a full pat-down at 6:05 PM\u2014so I obviously wasn't that 5:55 PM cyclist outside.",
+          "clueId": "clue_s2c8_vikram_alibi",
+          "options": [
+            {
+              "id": "q_vd_staff_2",
+              "text": "Anyone on staff recently denied credit or drowning in hidden debt?",
+              "next": "siddharth_debt",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "siddharth_debt": {
+          "reply": "Keep this confidential\u2014last week our internal credit desk rejected an emergency loan request from Archivist Siddharth Bose. Turns out he's buried under \u20b91.2 Crore in hidden medical and speculation debt.",
+          "clueId": "clue_s2c8_siddharth_debt",
+          "options": []
+        },
+        "furious_snap": {
+          "reply": "Watch your tone! I passed a full body search at 6:05 PM on camera\u2014go look at the pneumatic transit logs instead of insulting a thirty-year vault manager!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "meera_k",
+      "name": "Meera Kulkarni",
+      "silhouette": "meera_k",
+      "dossier": {
+        "vitals": "29, Female \u2022 5'5\" \u2022 120 lbs",
+        "occupation": "Current: 3rd-Floor Treasury Settlement Clerk \u2022 Prior: Junior Teller",
+        "record": "Record: None \u2022 Official Debt: $22,000",
+        "attire": "Wearing: Navy blazer, cream blouse, dark skirt, low heels"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Check the 3rd-floor cameras, Detective\u2014I never stepped off screen for a single second!",
+      "stonewallQuestions": [
+        "What happened when Capsule #7 arrived at 5:52 PM?"
+      ],
+      "openingLine": "I swear I didn't touch the bonds, Detective! When Capsule #7 popped out empty at 5:52 PM I panicked\u2014especially because I'd just dropped my Treasury stamp key behind the cabinet!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mk_arrival",
+              "text": "Calm down\u2014describe exactly what happened when Capsule #7 arrived at 5:52 PM.",
+              "next": "arrival_clear",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_mk_accuse",
+              "text": "You palmed the bonds and staged the missing stamp key as a distraction, didn't you?",
+              "next": "panic_lock",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "arrival_clear": {
+          "reply": "Vikram buzzed at 5:50 PM saying Capsule #7 was on its way, but it took two full minutes to arrive instead of popping right up! When I twisted it open right under the 3rd-floor CCTV at 5:52 PM, it was bone empty\u2014and I didn't leave the 3rd floor until 6:15 PM.",
+          "clueId": "clue_s2c8_meera_alibi",
+          "options": []
+        },
+        "panic_lock": {
+          "reply": "I was under the 3rd-floor camera from 5:00 to 6:15 PM straight! Check the tape and leave me alone!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "gopal",
+      "name": "Gopal Nair",
+      "silhouette": "gopal",
+      "dossier": {
+        "vitals": "61, Male \u2022 5'8\" \u2022 170 lbs",
+        "occupation": "Current: Chief Mechanical Maintenance \u2022 Prior: Heritage Building Engineer (35 yrs)",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark grey work shirt, navy vest, utility trousers, boots"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I've maintained these tubes for thirty-five years\u2014listen the first time.",
+      "stonewallQuestions": [
+        "Explain the 14-second transit time again."
+      ],
+      "openingLine": "I know every bolt of this 1920s pneumatic network, Detective. Ask sharp mechanical questions\u2014and don't repeat yourself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_gn_transit",
+              "text": "Why did Capsule #7 take 120 seconds from the Sub-Vault to the 3rd Floor, and what is the sticky PVA residue beside the damp sponge clip in the basement junction?",
+              "next": "pva_key",
+              "patienceCost": 0,
+              "topic": "pva"
+            },
+            {
+              "id": "q_gn_vault",
+              "text": "Could someone have forced the time-locked Sub-Vault door overnight?",
+              "next": "vault_no",
+              "patienceCost": 0,
+              "topic": "vault"
+            }
+          ]
+        },
+        "pva_key": {
+          "reply": "Normal Sub-Vault-to-3rd-Floor transit takes exactly 14 seconds\u2014NEVER 120 seconds! And that sticky sheen is water-soluble PVA tape (used by fishermen and mechanical hobbyists). Wedge the diverter flap to drop real Capsule #7 straight into the exterior courtyard mail-slot at 5:50 PM, and suspend a pre-staged empty twin Capsule #7B in the upper bypass pipe with PVA tape and a slow-wicking damp sponge\u2014after ~42 minutes the tape dissolves and drops the empty twin up to the 3rd floor at 5:52 PM while the thief is already outside the gate!",
+          "clueId": "clue_s2c8_pva_explained",
+          "options": []
+        },
+        "vault_no": {
+          "reply": "Impossible\u2014the Sub-Vault door never budged after 6:00 PM. Ask me why a 14-second pneumatic trip took 120 seconds and what that sticky PVA residue in the junction box is.",
+          "options": [
+            {
+              "id": "q_gn_transit_2",
+              "text": "Explain the 120-second transit time and the sticky PVA residue in the basement junction.",
+              "next": "pva_key",
+              "patienceCost": 0,
+              "topic": "pva"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "rina_s",
+      "name": "Rina Sen",
+      "silhouette": "rina_s",
+      "dossier": {
+        "vitals": "34, Female \u2022 5'6\" \u2022 136 lbs",
+        "occupation": "Current: Front-Gate Security Guard \u2022 Prior: Senior Bank Guard",
+        "record": "Record: None \u2022 Official Debt: $4,000",
+        "attire": "Wearing: Dark blue security uniform, black belt, boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "That's everything on my gate log, Detective.",
+      "stonewallQuestions": [
+        "Who left the bank on a bicycle before 5:50 PM?"
+      ],
+      "openingLine": "Every staff member passed my front-gate pat-down clean yesterday evening, Detective. What do you want from the gate log?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rs_bike",
+              "text": "Did anyone on staff leave on a bicycle before 5:50 PM?",
+              "next": "bike_match",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rs_bags",
+              "text": "Did anyone try to carry an unusual bag past the front gate?",
+              "next": "bags_clean",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "bike_match": {
+          "reply": "Only one person: Archivist Siddharth Bose clocked out at 5:35 PM sharp on his black commuter bicycle (searched completely clean). Vikram Deshmukh didn't leave until 6:05 PM, and Meera Kulkarni stayed until 6:15 PM.",
+          "clueId": "clue_s2c8_bike_exit",
+          "options": []
+        },
+        "bags_clean": {
+          "reply": "Nobody\u2014every coat, briefcase, and backpack was empty of bonds. If you want to check who left early on two wheels, ask me about bicycles.",
+          "options": [
+            {
+              "id": "q_rs_bike_2",
+              "text": "Who left the bank on a bicycle before 5:50 PM?",
+              "next": "bike_match",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "siddharth_b"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Stealing \u20b925 Cr in unregistered bearer bonds to clear Siddharth's hidden \u20b91.2 Cr debt and vanish"
+      },
+      {
+        "id": "m2",
+        "text": "Vikram Deshmukh stealing the bonds to cover a hidden Sub-Vault accounting shortfall"
+      },
+      {
+        "id": "m3",
+        "text": "Meera Kulkarni palming the bonds to pay off her \u20b922k debt"
+      },
+      {
+        "id": "m4",
+        "text": "Siddharth and Vikram conspiring to split the \u20b925 Cr bearer bonds"
+      },
+      {
+        "id": "m5",
+        "text": "Siddharth and Meera conspiring so Meera would report an empty capsule"
+      },
+      {
+        "id": "m6",
+        "text": "Corporate sabotage by a rival bank trying to ruin Sterling Heritage's reputation"
+      },
+      {
+        "id": "m7",
+        "text": "Gopal Nair stealing the bonds as revenge before his forced retirement"
+      },
+      {
+        "id": "m8",
+        "text": "Insurance fraud orchestrated by the bank's Board of Directors"
+      },
+      {
+        "id": "m9",
+        "text": "Blackmail forcing Rina Sen to wave an accomplice through the front gate"
+      },
+      {
+        "id": "m10",
+        "text": "Accidental mechanical jam that trapped the real bonds inside the 3rd-floor wall"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Siddharth wedged the basement diverter to the courtyard slot and hung empty twin Capsule #7B with water-soluble PVA tape, then cycled past the exterior slot at 5:55 PM"
+      },
+      {
+        "id": "p2",
+        "text": "Vikram never placed the bonds inside Capsule #7 and smuggled them out in his coat lining at 6:05 PM"
+      },
+      {
+        "id": "p3",
+        "text": "Meera emptied Capsule #7 on the 3rd floor at 5:52 PM and threw the bonds out a window to a cyclist"
+      },
+      {
+        "id": "p4",
+        "text": "Siddharth and Gopal opened the basement pipe live at 5:50 PM and passed the bonds to a courier"
+      },
+      {
+        "id": "p5",
+        "text": "Siddharth hacked the pneumatic compressor software remotely to reverse the airflow at 5:50 PM"
+      },
+      {
+        "id": "p6",
+        "text": "Vikram launched an empty capsule while Meera forged the 5:45 PM Sub-Vault packing log"
+      },
+      {
+        "id": "p7",
+        "text": "Siddharth hid inside the basement junction until midnight and walked out through the courtyard"
+      },
+      {
+        "id": "p8",
+        "text": "A street thief picked the exterior mail-slot lock and fished Capsule #7 out with a wire hook"
+      },
+      {
+        "id": "p9",
+        "text": "Siddharth melted a wax plug inside the 3rd-floor tube using a space heater at 5:10 PM"
+      },
+      {
+        "id": "p10",
+        "text": "Rina Sen disabled the gate scanner so Vikram could walk out with the bonds at 6:05 PM"
+      }
+    ],
+    "solutionBreakdown": [
+      "5:10 PM \u2014 Buried in \u20b91.2 Cr hidden debt, Siddharth Bose accessed the basement pneumatic junction, wedged the diverter flap toward the exterior courtyard mail-slot, and suspended an empty twin Capsule #7B in the bypass pipe using water-soluble PVA tape + a damp sponge wick.",
+      "5:35\u20135:52 PM \u2014 Siddharth passed the front-gate pat-down clean on his black bicycle at 5:35 PM. At 5:50 PM, real Capsule #7 diverted into the courtyard slot; 105 seconds later, the PVA tape dissolved and sent empty twin #7B up to the 3rd floor (120s transit vs. 14s normal).",
+      "5:55 PM \u2014 Siddharth cycled past the exterior courtyard mail-slot on street CCTV and pocketed the \u20b925 Crore bearer bonds without re-entering the bank."
+    ]
+  }
+}

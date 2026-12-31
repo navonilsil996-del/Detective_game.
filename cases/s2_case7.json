@@ -1,0 +1,477 @@
+{
+  "id": "S2_CASE_07_SAFFRON",
+  "season": 2,
+  "number": "S2-07",
+  "title": "The Saffron Room",
+  "subtitle": "Imperial Craft Archive \u2014 Chatterjee Residence",
+  "difficulty": "Brutal",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Imperial Craft Archive & Chatterjee Residence (11:45 PM Collapse)",
+    "victim": "Ishaan Chatterjee (51), Chief Curator of the Imperial Craft Archive. Left work at 5:30 PM feeling completely fine, ate dinner alone at home, and collapsed at 11:45 PM inside his bolted apartment; pronounced dead at 12:15 AM.",
+    "discovery": "Apartment bolted from the inside. Every person at the archive has an airtight alibi for 11:45 PM.",
+    "forensics": "Severe delayed non-cardiogenic pulmonary edema (fluid-filled lungs) with zero external trauma, zero carbon monoxide, and 100% clean food/blood toxicology. Paramedics noted a faint odor of 'freshly cut hay' on his wool scarf.",
+    "atmosphere": "From 4:15 PM to 4:50 PM, Ishaan worked alone inside the sealed Saffron Vault inspecting 18th-century silk tapestries. The vault's ceiling UV-C germicidal lamp logged a 25-minute run from 4:20 PM to 4:45 PM (normally locked to midnight cycles).",
+    "evidence": [
+      {
+        "id": "ev_s2c7_hay",
+        "title": "Faint 'Freshly Cut Hay' Odor & 6-Hour Delayed Pulmonary Edema",
+        "summary": "Paramedics noted a faint freshly-cut-hay odor on Ishaan's wool scarf. Fatal pulmonary edema hit at 11:45 PM\u2014more than 6 hours after he left the archive feeling completely normal.",
+        "clueId": "clue_s2c7_hay_delay"
+      },
+      {
+        "id": "ev_s2c7_uvc",
+        "title": "UV-C Lamp Runtime Log (4:20\u20134:45 PM) & Dry Glass Dish",
+        "summary": "The Saffron Vault's ceiling UV-C germicidal lamp ran from 4:20 to 4:45 PM while Ishaan worked inside. A clean, dry shallow glass dish sits on the high upper shelf of the vault.",
+        "clueId": "clue_s2c7_uvc_dish"
+      },
+      {
+        "id": "ev_s2c7_solvent",
+        "title": "Vault Solvent Cabinet Log (3:50 PM)",
+        "summary": "Junior Restorer Devika Nair signed out 200 ml of archival chloroform (trichloromethane) at 3:50 PM and returned an empty bottle at 5:10 PM with no restoration sheet filed.",
+        "clueId": "clue_s2c7_chloroform_log"
+      },
+      {
+        "id": "ev_s2c7_panel",
+        "title": "Basement Electrical Panel Override (4:20 PM)",
+        "summary": "Facilities Lead Pranav Ghosh badged into the basement electrical room at 4:18 PM and bypassed the Saffron Vault's midnight UV-C safety interlock from 4:20 to 4:45 PM.",
+        "clueId": "clue_s2c7_panel_override"
+      },
+      {
+        "id": "ev_s2c7_takeout",
+        "title": "Half-Eaten Home Takeout Container (10:00 PM)",
+        "summary": "Recovered from Ishaan's kitchen table. Full lab toxicology on both the food and tap water came back 100% clean.",
+        "clueId": "clue_s2c7_takeout"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "devika_n",
+      "name": "Devika Nair",
+      "silhouette": "devika_n",
+      "dossier": {
+        "vitals": "31, Female \u2022 5'5\" \u2022 122 lbs",
+        "occupation": "Current: Junior Textile Restorer, Imperial Craft Archive \u2022 Prior: Archival Conservator",
+        "record": "Record: None \u2022 Official Debt: $26,000",
+        "attire": "Wearing: Charcoal wool cardigan, black blouse, dark trousers, flats"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I was home with my roommates at 11:45 PM, Detective. Whatever happened to Ishaan happened in his apartment.",
+      "stonewallQuestions": [
+        "Walk me through your afternoon in the archive.",
+        "Why was there no restoration sheet for the solvent?"
+      ],
+      "openingLine": "It's a terrible shock, Detective. Ishaan walked out at 5:30 PM looking completely healthy\u2014it must have been a sudden heart or asthma attack at home.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dn_afternoon",
+              "text": "Walk me through your afternoon shift at the archive yesterday.",
+              "next": "afternoon_calm",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_dn_solvent",
+              "text": "You signed out 200 ml of archival chloroform at 3:50 PM and returned an empty bottle at 5:10 PM with no restoration sheet. Why?",
+              "next": "solvent_excuse",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_dn_ishaan",
+              "text": "Did Ishaan have any tense meetings or disputes at the archive yesterday?",
+              "next": "point_raghav",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "afternoon_calm": {
+          "reply": "I prepped conservation trays in the workshop around four, tidied up before Ishaan went into the Saffron Vault, and left at five-thirty. I never went near the basement electrical room, and I was home all evening.",
+          "options": [
+            {
+              "id": "q_dn_solvent_2",
+              "text": "Why did you return an empty 200 ml chloroform bottle at 5:10 PM with no restoration sheet?",
+              "next": "solvent_excuse",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "solvent_excuse": {
+          "reply": "We use chloroform for stubborn resin stains on old silk backing. I spilled half the bottle on a blotter rag in the prep sink and forgot to log the waste sheet\u2014sloppy, I know, not a crime.",
+          "options": []
+        },
+        "point_raghav": {
+          "reply": "Director Raghav Menon was furious with Ishaan around 5:15 PM over budget cuts\u2014everyone on the floor heard them shouting.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_devika_phosgene",
+          "requiredClueIds": [
+            "clue_s2c7_phosgene_chem",
+            "clue_s2c7_panel_override",
+            "clue_s2c7_silk_motive"
+          ],
+          "startNode": "fu_dp_start",
+          "nodes": {
+            "fu_dp_start": {
+              "options": [
+                {
+                  "id": "q_dn_fu_1",
+                  "text": "You didn't spill that chloroform in a sink. Ishaan caught your missing 18th-century Banarasi silk fragments yesterday. You set an open dish of chloroform on the high vault shelf at 4:05 PM so Pranav's 4:20 PM UV-C lamp override would convert it into delayed-action phosgene.",
+                  "next": "fu_dp_ans",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_dp_ans": {
+              "reply": "...I have no idea what Pranav was doing in the basement, Detective. You can't prove what was in a dry glass dish. Speak to my lawyer.",
+              "clueId": "clue_s2c7_devika_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pranav",
+      "name": "Pranav Ghosh",
+      "silhouette": "pranav",
+      "dossier": {
+        "vitals": "44, Male \u2022 5'10\" \u2022 178 lbs",
+        "occupation": "Current: Facilities & Lighting Lead \u2022 Prior: Chief Building Technician",
+        "record": "Record: None \u2022 Official Debt: $19,000",
+        "attire": "Wearing: Dark grey utility jacket, navy shirt, dark work trousers, boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I don't even have badge access to the solvent cabinet, Detective. Go ask someone who handles chemicals.",
+      "stonewallQuestions": [
+        "Why did you override the UV-C interlock at 4:20 PM?",
+        "Were you downstairs all afternoon?"
+      ],
+      "openingLine": "Look, Detective, I run lights and breakers in the basement. I don't touch chemicals, and I was home asleep when Ishaan collapsed near midnight.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_pg_panel",
+              "text": "The basement electrical log shows you bypassed the Saffron Vault's midnight UV-C safety interlock from 4:20 to 4:45 PM. Why?",
+              "next": "panel_excuse",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_pg_access",
+              "text": "Did you go into the Saffron Vault or the solvent room yesterday afternoon?",
+              "next": "access_deny",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "panel_excuse": {
+          "reply": "Routine ballast check. One of the UV-C tubes in the Saffron Vault was flickering on the morning diagnostic, so I cycled the breaker downstairs for twenty minutes to test the load. Didn't even realize Ishaan was still inside.",
+          "options": [
+            {
+              "id": "q_pg_access_2",
+              "text": "And you had no contact with the chemical solvent cabinet?",
+              "next": "access_deny",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "access_deny": {
+          "reply": "My badge doesn't even open the solvent cabinet\u2014check the security logs. I stayed in the basement plant room until five.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_pranav_phosgene",
+          "requiredClueIds": [
+            "clue_s2c7_phosgene_chem",
+            "clue_s2c7_chloroform_log",
+            "clue_s2c7_silk_motive"
+          ],
+          "startNode": "fu_pp_start",
+          "nodes": {
+            "fu_pp_start": {
+              "options": [
+                {
+                  "id": "q_pg_fu_1",
+                  "text": "You didn't need solvent access\u2014Devika signed out 200 ml of chloroform and left it on the high vault shelf at 4:05 PM. You bypassed the UV-C interlock at 4:20 PM specifically to turn that chloroform vapor into phosgene while Ishaan was inside, protecting your shared silk-smuggling operation.",
+                  "next": "fu_pp_ans",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_pp_ans": {
+              "reply": "...A ballast test isn't a crime, Detective! If Devika left something open upstairs, that's on her\u2014I'm not saying another word without a lawyer.",
+              "clueId": "clue_s2c7_pranav_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "raghav_m",
+      "name": "Raghav Menon",
+      "silhouette": "raghav_m",
+      "dossier": {
+        "vitals": "57, Male \u2022 5'11\" \u2022 186 lbs",
+        "occupation": "Current: Archive Director, Imperial Craft Archive \u2022 Prior: Museum Director",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal blazer, grey shirt, dark slacks, leather shoes"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "The lab already proved Ishaan's apartment food and water were 100% clean, Detective. Stop wasting time on my apology note.",
+      "stonewallQuestions": [
+        "Why were you at Ishaan's apartment lobby at 9:30 PM?"
+      ],
+      "openingLine": "Yes, Ishaan and I had a loud argument over archive budget cuts at 5:15 PM, Detective. I'm not going to pretend we didn't.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rm_lobby",
+              "text": "Lobby CCTV puts you at Ishaan's apartment building at 9:30 PM last night. Why were you there?",
+              "next": "lobby_admit",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_rm_work",
+              "text": "What was Ishaan investigating inside the Saffron Vault before you two argued?",
+              "next": "silk_inventory",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "lobby_admit": {
+          "reply": "I felt terrible about shouting at him in front of the junior staff, so I drove by at 9:30 PM and left a handwritten apology note with the lobby concierge. I never even rode the elevator up\u2014and forensics already confirmed his food and apartment were clean.",
+          "options": [
+            {
+              "id": "q_rm_work_2",
+              "text": "Before your argument, what was Ishaan auditing inside the Saffron Vault?",
+              "next": "silk_inventory",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "silk_inventory": {
+          "reply": "He came into my office yesterday morning furious\u2014he had caught missing weave inventory on our 18th-century Banarasi silk tapestries! Authentic fragments were being clipped and smuggled out of the Saffron Vault to a private syndicate, and he was cross-checking the restoration and loading-dock logs to file a police report today.",
+          "clueId": "clue_s2c7_silk_motive",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "sonal_k",
+      "name": "Sonal Kapoor",
+      "silhouette": "sonal_k",
+      "dossier": {
+        "vitals": "29, Female \u2022 5'4\" \u2022 118 lbs",
+        "occupation": "Current: Security Desk Officer \u2022 Prior: Archive Security Officer",
+        "record": "Record: None \u2022 Official Debt: $8,000",
+        "attire": "Wearing: Navy security jacket, white shirt, dark trousers, sneakers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Please don't get me fired, Detective\u2014I told you everything I saw on my shift.",
+      "stonewallQuestions": [
+        "Did you notice anything on the security console around 4:20 PM?"
+      ],
+      "openingLine": "I was on the main security desk all afternoon, Detective. Everything looked normal on the floor.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sk_console",
+              "text": "I'm not here to write you up\u2014did anything unusual happen on your desk around 4:20 PM, or did you notice anyone acting oddly near the vault?",
+              "next": "console_honest",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sk_accuse",
+              "text": "You abandoned your console at 4:20 PM on purpose to help kill Ishaan, didn't you?",
+              "next": "console_panic",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "console_honest": {
+          "reply": "Okay, please keep this off my HR file\u2014I stepped away from my console for fifteen minutes at 4:20 PM to take a personal call, so I missed the Saffron Vault UV-C indicator light blinking on! Also, earlier at 3:45 PM I saw Devika Nair and Pranav Ghosh whispering intently by the service loading dock\u2014which was weird because they usually pretend not to know each other.",
+          "clueId": "clue_s2c7_sonal_pair",
+          "options": []
+        },
+        "console_panic": {
+          "reply": "No! I just stepped away for a personal call\u2014I didn't hurt anyone! Leave me alone!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "indrajit",
+      "name": "Dr. Indrajit Bose",
+      "silhouette": "indrajit",
+      "dossier": {
+        "vitals": "61, Male \u2022 5'8\" \u2022 164 lbs",
+        "occupation": "Current: Industrial Toxicologist \u2022 Prior: Senior Chemical Safety Consultant",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Olive tweed jacket, cream shirt, grey trousers, spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I'm a toxicologist, not a lecture recording.",
+      "stonewallQuestions": [
+        "Can you explain the delayed pulmonary edema again?"
+      ],
+      "openingLine": "A textbook industrial-chemistry puzzle, Detective. Ask precise questions about the symptoms\u2014and please do not repeat yourself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ib_phosgene",
+              "text": "Explain severe delayed pulmonary edema hitting 6 hours after leaving work, clean food/blood tox, a faint 'freshly cut hay' odor on his scarf, and a 25-minute UV-C lamp run inside a vault with an empty glass dish.",
+              "next": "phosgene_key",
+              "patienceCost": 0,
+              "topic": "phosgene"
+            },
+            {
+              "id": "q_ib_food",
+              "text": "Could a slow-acting poison in his 10:00 PM home takeout explain this?",
+              "next": "food_clean",
+              "patienceCost": 0,
+              "topic": "food"
+            }
+          ]
+        },
+        "phosgene_key": {
+          "reply": "Photochemical PHOSGENE synthesis! Archival chloroform (trichloromethane) vapor oxidizes directly into lethal phosgene gas when hit by intense UV-C germicidal light in air! Low-dose phosgene smells faintly of freshly cut hay, feels almost harmless during exposure so the victim walks home feeling 100% fine, and then triggers catastrophic delayed pulmonary edema 6 to 8 hours later\u2014meaning the murder actually happened at 4:20 PM inside the Saffron Vault, not at 11:45 PM!",
+          "clueId": "clue_s2c7_phosgene_chem",
+          "options": []
+        },
+        "food_clean": {
+          "reply": "His takeout and water tested 100% clean, and food poisons don't leave a 'freshly cut hay' odor on a wool scarf. Ask me about the 6-hour delayed pulmonary edema and the UV-C lamp.",
+          "options": [
+            {
+              "id": "q_ib_phosgene_2",
+              "text": "Explain the 6-hour delayed pulmonary edema, cut-hay odor, and 25-minute UV-C lamp run.",
+              "next": "phosgene_key",
+              "patienceCost": 0,
+              "topic": "phosgene"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "devika_n",
+      "pranav"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Stopping Ishaan from reporting Devika and Pranav's joint smuggling of 18th-century Banarasi silk fragments"
+      },
+      {
+        "id": "m2",
+        "text": "Raghav Menon silencing Ishaan over an archive budget embezzlement audit"
+      },
+      {
+        "id": "m3",
+        "text": "Devika acting alone after Ishaan rejected her promotion to Senior Conservator"
+      },
+      {
+        "id": "m4",
+        "text": "Pranav acting alone to cover up an illegal basement electrical contract"
+      },
+      {
+        "id": "m5",
+        "text": "Sonal Kapoor accepting a bribe from a rival museum to poison Ishaan's takeout"
+      },
+      {
+        "id": "m6",
+        "text": "Collecting a \u20b92 Crore institutional key-person life insurance policy"
+      },
+      {
+        "id": "m7",
+        "text": "Devika and Raghav conspiring to sell forged tapestries to a London gallery"
+      },
+      {
+        "id": "m8",
+        "text": "Accidental toxic leak caused by Ishaan leaving chloroform open under a faulty lamp"
+      },
+      {
+        "id": "m9",
+        "text": "Revenge by Pranav for a formal workplace suspension filed by Ishaan"
+      },
+      {
+        "id": "m10",
+        "text": "Silencing Ishaan over an illicit personal affair inside the archive"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Devika placed open chloroform on the high vault shelf (4:05 PM) and Pranav bypassed the UV-C lamp interlock from the basement (4:20\u20134:45 PM), generating delayed-action phosgene"
+      },
+      {
+        "id": "p2",
+        "text": "Raghav slipped a delayed cardiac toxin into Ishaan's home takeout at 9:30 PM"
+      },
+      {
+        "id": "p3",
+        "text": "Devika sprayed bottled phosgene directly under the Saffron Vault door at 4:20 PM"
+      },
+      {
+        "id": "p4",
+        "text": "Pranav pumped carbon monoxide through the vault air duct from the basement at 4:20 PM"
+      },
+      {
+        "id": "p5",
+        "text": "Devika alone set a timer on the UV-C lamp and poured chloroform into Ishaan's tea"
+      },
+      {
+        "id": "p6",
+        "text": "Sonal disabled the vault oxygen vent at 4:20 PM while Ishaan was trapped inside"
+      },
+      {
+        "id": "p7",
+        "text": "Pranav and Raghav rigged Ishaan's home water heater to leak phosgene at 11:00 PM"
+      },
+      {
+        "id": "p8",
+        "text": "Devika dusted the 18th-century silk tapestries with contact-absorbed fungal spores"
+      },
+      {
+        "id": "p9",
+        "text": "Ishaan accidentally knocked over chloroform at 4:20 PM during an automatic UV-C cycle"
+      },
+      {
+        "id": "p10",
+        "text": "Pranav laced Ishaan's wool scarf with concentrated liquid chloroform at 5:15 PM"
+      }
+    ],
+    "solutionBreakdown": [
+      "3:50\u20134:05 PM \u2014 Devika Nair signed out 200 ml of archival chloroform (no restoration sheet filed) and set an open glass dish on the high upper shelf of the Saffron Vault to hide their joint smuggling of 18th-century Banarasi silk fragments.",
+      "4:20\u20134:45 PM \u2014 While Ishaan inspected tapestries alone inside the sealed vault, Pranav Ghosh bypassed the UV-C midnight safety interlock from the basement panel. Intense UV-C light photochemically converted chloroform vapor into lethal phosgene gas.",
+      "5:30\u201311:45 PM \u2014 Ishaan felt completely normal leaving work, ate clean takeout at home, and collapsed 6+ hours later from delayed phosgene pulmonary edema (betrayed by the faint 'freshly cut hay' odor on his scarf)."
+    ]
+  }
+}

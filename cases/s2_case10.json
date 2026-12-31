@@ -1,0 +1,406 @@
+{
+  "id": "S2_CASE_10_PIER",
+  "season": 2,
+  "number": "S2-10",
+  "title": "The Monsoon Pier",
+  "subtitle": "Marina Berth 14 \u2014 Yacht 'Albatross'",
+  "difficulty": "Brutal",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Marina Berth 14, Yacht 'Albatross' (11:22 PM Blast)",
+    "victim": "Vikramaditya Sen (52), senior maritime fraud investigator auditing a \u20b935 Crore sunken-trawler insurance claim. Killed at 11:22 PM inside his bolted lower wooden yacht cabin during a heavy monsoon squall.",
+    "discovery": "A sudden, muffled flash-explosion tore through the locked cabin at 11:22 PM while every suspect sat 300 meters away inside the Yacht Club bar. The yacht's diesel tank is 100% intact, with zero petrol, zero wiring sabotage, and zero gunpowder.",
+    "forensics": "Fatal blast-lung overpressure + flash thermal burns with minimal sustained fire. Gas chromatography detected ZERO petrol, diesel, propane, or military explosives. Fire marshals noted a pungent garlic-like odor and a mound of wet, white chalky powder in the bilge tray directly beneath an unlatched deck skylight.",
+    "atmosphere": "A torrential monsoon downpour began at 11:05 PM. The yacht's mechanical automatic bilge-pump float switch triggered a 12-volt relay spark at exactly 11:22 PM as rainwater filled the bilge.",
+    "evidence": [
+      {
+        "id": "ev_s2c10_powder",
+        "title": "Wet White Chalky Powder & Garlic Odor (Bilge Tray)",
+        "summary": "A mound of wet white chalky residue sits in the bilge tray directly beneath the unlatched skylight, accompanied by a pungent garlic-like odor and zero petrol or explosive traces.",
+        "clueId": "clue_s2c10_powder_garlic"
+      },
+      {
+        "id": "ev_s2c10_bilge",
+        "title": "11:05 PM Squall & 11:22 PM Automatic Bilge-Pump Telemetry",
+        "summary": "Heavy monsoon rain began at 11:05 PM. As rainwater filled the bilge, the mechanical float switch triggered an unsealed 12-volt relay spark at exactly 11:22 PM.",
+        "clueId": "clue_s2c10_bilge_1122"
+      },
+      {
+        "id": "ev_s2c10_receipt",
+        "title": "Harbour Heritage Chandler Receipt (3 Days Ago)",
+        "summary": "Marina Boatwright Kabir Rao purchased 1 kg of calcium carbide pellets three days ago, listing 'vintage brass ship's lantern restoration' on the slip.",
+        "clueId": "clue_s2c10_carbide_receipt"
+      },
+      {
+        "id": "ev_s2c10_cctv",
+        "title": "Berth 14 Dock CCTV (9:45 PM)",
+        "summary": "Captures Kabir Rao stepping aboard 'Albatross' at 9:45 PM for 4 minutes carrying a canvas tool pouch before walking straight to the Yacht Club bar (verified 10:00\u201311:45 PM).",
+        "clueId": "clue_s2c10_945_cctv"
+      },
+      {
+        "id": "ev_s2c10_bottle",
+        "title": "Smashed Rum Bottle on Pier",
+        "summary": "Glass shards near Berth 14 left after an 8:30 PM shouting match between trawler owner Rohan Deshmukh and Vikramaditya.",
+        "clueId": "clue_s2c10_rum_bottle"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "kabir_r",
+      "name": "Kabir Rao",
+      "silhouette": "kabir_r",
+      "dossier": {
+        "vitals": "45, Male \u2022 5'10\" \u2022 178 lbs",
+        "occupation": "Current: Marina Master Boatwright \u2022 Prior: Custom Yacht Repairman",
+        "record": "Record: None \u2022 Official Debt: $32,000",
+        "attire": "Wearing: Dark charcoal waterproof windbreaker, grey tee, dark cargo pants, deck boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Twenty patrons watched me drink in the Yacht Club bar from ten until nearly midnight, Detective.",
+      "stonewallQuestions": [
+        "Why did you board Albatross at 9:45 PM?",
+        "What were you doing during the 11:22 PM blast?"
+      ],
+      "openingLine": "Nasty squall last night, Detective. Old wooden cabins get freak propane stove leaks in damp weather\u2014I was sitting 300 meters away in the Yacht Club bar when she blew.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_kr_945",
+              "text": "Dock CCTV shows you stepping aboard 'Albatross' at 9:45 PM for four minutes. Why?",
+              "next": "gasket_excuse",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_kr_bar",
+              "text": "Walk me through your evening after 9:45 PM.",
+              "next": "bar_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "gasket_excuse": {
+          "reply": "Vikramaditya asked me earlier to check a leaky skylight gasket before the monsoon hit. Took me four minutes, tightened the rim, and headed straight to the Yacht Club bar.",
+          "options": [
+            {
+              "id": "q_kr_bar_2",
+              "text": "And where were you at 11:22 PM?",
+              "next": "bar_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "bar_alibi": {
+          "reply": "Right in front of twenty witnesses in the Yacht Club bar from ten o'clock straight through 11:45 PM. Zero remote detonators, zero wiring\u2014ask anyone.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_kabir_carbide",
+          "requiredClueIds": [
+            "clue_s2c10_carbide_chem",
+            "clue_s2c10_carbide_receipt",
+            "clue_s2c10_945_cctv",
+            "clue_s2c10_hull_motive"
+          ],
+          "startNode": "fu_kc_start",
+          "nodes": {
+            "fu_kc_start": {
+              "options": [
+                {
+                  "id": "q_kr_fu_1",
+                  "text": "There was no propane leak, Kabir. Vikramaditya found your custom hull-scuttling plug marks on the \u20b935 Crore sunken trawler wreck yesterday. At 9:45 PM you unlatched the skylight and hid 800g of your 'vintage lantern' calcium carbide pellets in the bilge tray\u2014letting the 11:05 PM monsoon rain generate acetylene gas until the 11:22 PM automatic bilge-pump relay sparked while you sat in the bar.",
+                  "next": "fu_kc_ans",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_kc_ans": {
+              "reply": "...I bought carbide pellets for an antique brass lamp, Detective\u2014you can't prove I put anything in that bilge! I want my lawyer.",
+              "clueId": "clue_s2c10_kabir_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rohan_desh",
+      "name": "Rohan Deshmukh",
+      "silhouette": "rohan_desh",
+      "dossier": {
+        "vitals": "54, Male \u2022 5'11\" \u2022 192 lbs",
+        "occupation": "Current: Fishing Fleet Owner \u2022 Prior: Trawler Operator",
+        "record": "Record: 1 Prior (Maritime Safety Fine) \u2022 Official Debt: $80,000",
+        "attire": "Wearing: Black rain slicker, navy sweater, dark trousers, loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Ask the watchman and the entire poker room\u2014I never left that table from 9:00 PM to 11:45 PM!",
+      "stonewallQuestions": [
+        "Why were you shouting at Vikramaditya at 8:30 PM?"
+      ],
+      "openingLine": "Yeah, I smashed a rum bottle and yelled at that insurance bloodhound at 8:30 PM! He was stalling my \u20b935 Crore trawler claim\u2014that doesn't mean I blew up his yacht!",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rd2_fight",
+              "text": "I'm not accusing you yet\u2014what exactly did Vikramaditya tell you during that 8:30 PM argument, and where were you afterward?",
+              "next": "poker_and_motive",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rd2_accuse",
+              "text": "You had \u20b935 Crore riding on his report\u2014you rigged his yacht to blow, didn't you?",
+              "next": "angry_snap",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "poker_and_motive": {
+          "reply": "At 9:00 PM I walked straight into the Yacht Club poker room and didn't stand up until 11:45 PM\u2014five guys and the watchman will swear to it! And listen, he wasn't just threatening me: he bragged that his divers found custom hull-scuttling plug marks from our own marina boatwright on the wreck yesterday, and said Kabir Rao was going to prison for taking \u20b940 Lakh to scuttle my boat! I swear I had no idea Kabir was going to panic and kill him!",
+          "clueId": "clue_s2c10_hull_motive",
+          "options": []
+        },
+        "angry_snap": {
+          "reply": "I was in the poker room from nine straight through 11:45 PM! Go check with Deepak Patil and get out of my face!",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "ananya_m",
+      "name": "Ananya Menon",
+      "silhouette": "ananya_m",
+      "dossier": {
+        "vitals": "37, Female \u2022 5'5\" \u2022 124 lbs",
+        "occupation": "Current: Yacht Club Manager \u2022 Prior: Marina Operations Director",
+        "record": "Record: None \u2022 Official Debt: $14,000",
+        "attire": "Wearing: Charcoal trench coat, black blouse, dark slacks, ankle boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I have a pharmacy receipt from 11:05 PM three miles away, Detective. I didn't touch Berth 14.",
+      "stonewallQuestions": [
+        "Where were you between 10:50 PM and 11:15 PM?"
+      ],
+      "openingLine": "This marina has never had a fatality in twenty years, Detective. Ask what you need.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_am2_gap",
+              "text": "You were away from the Yacht Club between 10:50 PM and 11:15 PM during the downpour. Where did you go?",
+              "next": "pharmacy_honest",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "pharmacy_honest": {
+          "reply": "Look, I got nervous because I've been skimming minor berth fees and thought Vikramaditya might be auditing the club\u2014he wasn't. Between 10:50 and 11:15 PM I drove three miles to the 24-hour pharmacy for migraine medicine; here's my timestamped card receipt. I never went near Berth 14.",
+          "clueId": "clue_s2c10_ananya_alibi",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "arjun_n",
+      "name": "Capt. Arjun Nair",
+      "silhouette": "arjun_n",
+      "dossier": {
+        "vitals": "63, Male \u2022 5'9\" \u2022 170 lbs",
+        "occupation": "Current: Retired Marine Fire Marshal \u2022 Prior: Port Fire Investigator",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Olive waterproof jacket, cream polo, grey trousers, spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. Keep your maritime chemistry straight.",
+      "stonewallQuestions": [
+        "Explain the calcium carbide reaction again."
+      ],
+      "openingLine": "Thirty years investigating harbour fires, Detective, and I've only seen this trick twice. Ask sharp questions\u2014and don't repeat yourself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_an_carbide",
+              "text": "Explain a cabin flash-blast with zero petrol or explosives, wet white chalky powder in the bilge tray, a pungent garlic odor, an unlatched skylight during the 11:05 PM downpour, and an 11:22 PM bilge-pump relay spark.",
+              "next": "carbide_key",
+              "patienceCost": 0,
+              "topic": "carbide"
+            },
+            {
+              "id": "q_an_diesel",
+              "text": "Could a leaky diesel tank or propane stove have caused this?",
+              "next": "diesel_no",
+              "patienceCost": 0,
+              "topic": "diesel"
+            }
+          ]
+        },
+        "carbide_key": {
+          "reply": "Pure non-tech maritime chemistry: CALCIUM CARBIDE! The instant rainwater drips through an unlatched skylight onto calcium carbide pellets, it violently releases explosive ACETYLENE gas (with a telltale garlic odor from trace phosphine) and leaves behind wet white slaked-lime (calcium hydroxide) powder\u2014zero petrol or bomb residue! As rainwater filled the bilge from 11:05 PM onward, the acetylene built up until the yacht's own unsealed 12V automatic bilge-pump float relay sparked at 11:22 PM. The monsoon itself was the fuse!",
+          "clueId": "clue_s2c10_carbide_chem",
+          "options": []
+        },
+        "diesel_no": {
+          "reply": "No\u2014diesel tank was 100% intact and gas chromatography showed zero propane or fuel. Ask me about the wet white chalky powder, the garlic odor, and the 11:22 PM bilge relay.",
+          "options": [
+            {
+              "id": "q_an_carbide_2",
+              "text": "Explain the wet white chalky powder, garlic odor, rainwater, and 11:22 PM bilge-pump spark.",
+              "next": "carbide_key",
+              "patienceCost": 0,
+              "topic": "carbide"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "deepak_p",
+      "name": "Deepak Patil",
+      "silhouette": "deepak_p",
+      "dossier": {
+        "vitals": "48, Male \u2022 5'8\" \u2022 164 lbs",
+        "occupation": "Current: Marina Night Watchman \u2022 Prior: Harbour Security Guard",
+        "record": "Record: None \u2022 Official Debt: $6,000",
+        "attire": "Wearing: Navy rain poncho over security uniform, rubber boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "That's the whole dock log for last night, Detective.",
+      "stonewallQuestions": [
+        "Who boarded Berth 14 after 9:00 PM?"
+      ],
+      "openingLine": "I kept eyes on the Berth 14 walkway and the Yacht Club doors all night, Detective. What do you need verified?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dp_log",
+              "text": "Confirm who entered the Yacht Club and who stepped onto Berth 14 between 8:30 PM and the 11:22 PM blast.",
+              "next": "dock_log",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "dock_log": {
+          "reply": "Rohan Deshmukh finished shouting at 9:00 PM and went straight into the poker room\u2014never stepped back onto the pier until 11:45 PM. Only ONE person boarded 'Albatross' after 9:00 PM: Kabir Rao walked aboard at 9:45 PM carrying a heavy canvas tool pouch, stayed four minutes, and headed into the bar. Then the monsoon squall hammered the docks at 11:05 PM.",
+          "clueId": "clue_s2c10_deepak_log",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "kabir_r"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Stopping Vikramaditya from exposing Kabir's custom hull-scuttling work on the \u20b935 Cr trawler insurance fraud"
+      },
+      {
+        "id": "m2",
+        "text": "Rohan Deshmukh killing Vikramaditya to collect the \u20b935 Cr trawler payout"
+      },
+      {
+        "id": "m3",
+        "text": "Kabir and Rohan conspiring together to rig Berth 14 at 9:45 PM"
+      },
+      {
+        "id": "m4",
+        "text": "Ananya Menon silencing Vikramaditya over her marina berth-fee skimming"
+      },
+      {
+        "id": "m5",
+        "text": "Revenge by Kabir over an unpaid yacht-repair invoice from Vikramaditya"
+      },
+      {
+        "id": "m6",
+        "text": "Deepak Patil accepting a bribe to cut Berth 14's fire-suppression system"
+      },
+      {
+        "id": "m7",
+        "text": "Ananya and Rohan conspiring to blow up 'Albatross' during Ananya's 10:50 PM drive"
+      },
+      {
+        "id": "m8",
+        "text": "Accidental lightning strike igniting a leaky propane stove line"
+      },
+      {
+        "id": "m9",
+        "text": "Sabotage by a rival marine insurance firm trying to steal Vikramaditya's files"
+      },
+      {
+        "id": "m10",
+        "text": "Blackmail over a past hit-and-run boating accident involving Kabir"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Kabir unlatched the skylight and placed calcium carbide in the bilge tray at 9:45 PM so 11:05 PM rain generated acetylene and the 11:22 PM automatic bilge-pump relay sparked the flash blast"
+      },
+      {
+        "id": "p2",
+        "text": "Rohan poured petrol into the bilge at 8:30 PM and triggered a remote phone igniter at 11:22 PM"
+      },
+      {
+        "id": "p3",
+        "text": "Kabir cut the yacht's propane stove hose at 9:45 PM so the bilge pump sparked a propane blast"
+      },
+      {
+        "id": "p4",
+        "text": "Ananya snuck onto Berth 14 at 11:05 PM and tossed a marine flare through the skylight"
+      },
+      {
+        "id": "p5",
+        "text": "Kabir and Rohan wired a C4 charge directly into the 12V bilge-pump battery at 9:45 PM"
+      },
+      {
+        "id": "p6",
+        "text": "Kabir rigged a battery-acid leak to short-circuit the diesel fuel pump at 11:22 PM"
+      },
+      {
+        "id": "p7",
+        "text": "A natural lightning bolt hit the yacht's mast at 11:22 PM and ignited wet calcium-lime paint"
+      },
+      {
+        "id": "p8",
+        "text": "Rohan bribed Deepak to unlatch the skylight and pour ether into the cabin at 11:05 PM"
+      },
+      {
+        "id": "p9",
+        "text": "Kabir pumped acetylene gas from a welding cylinder through the hull vent at 11:15 PM"
+      },
+      {
+        "id": "p10",
+        "text": "Vikramaditya accidentally knocked over a vintage carbide lantern during the 11:05 PM squall"
+      }
+    ],
+    "solutionBreakdown": [
+      "3 DAYS PRIOR & 9:45 PM \u2014 Facing prison after Vikramaditya found his custom hull-scuttling plug marks on the \u20b935 Cr trawler wreck, Kabir Rao bought 1 kg of calcium carbide pellets ('vintage lantern'), boarded 'Albatross' at 9:45 PM, unlatched the skylight, and tucked 800g of pellets into the bilge tray.",
+      "10:00\u201311:45 PM \u2014 Kabir sat visibly inside the Yacht Club bar 300 meters away with twenty witnesses.",
+      "11:05\u201311:22 PM \u2014 When the forecasted monsoon squall hit at 11:05 PM, rainwater reacted with the carbide to fill the locked cabin with acetylene gas (garlic odor + white slaked-lime powder) until the automatic 12V bilge-pump float relay sparked at 11:22 PM."
+    ]
+  }
+}

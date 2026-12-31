@@ -1,0 +1,2049 @@
+/* Casefile: Interrogation Noir — JSON-Driven PWA Engine */
+(() => {
+  'use strict';
+
+  // Shadow Fight 2–inspired high-contrast black bust silhouettes (head to chest)
+  const SILHOUETTES = {
+    clara: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Elegant updo bun -->
+        <circle cx="62" cy="24" r="10"/>
+        <path d="M46 42 C46 25, 76 25, 76 42 C77 54, 72 64, 60 66 C48 64, 45 54, 46 42 Z"/>
+        <!-- Loose hair contour -->
+        <path d="M46 39 C42 46, 44 55, 48 59 C47 51, 48 45, 50 41 Z"/>
+        <!-- Slender neck -->
+        <path d="M54 62 L66 62 L68 78 L52 78 Z"/>
+        <!-- Structured turtleneck & tailored cardigan shoulders -->
+        <path d="M22 140 C24 106, 36 86, 51 80 L69 80 C84 86, 96 106, 98 140 Z"/>
+        <path d="M49 77 L71 77 L73 86 L47 86 Z"/>
+      </g>
+    </svg>`,
+
+    julian: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Slicked-back hair & strong jaw -->
+        <path d="M44 36 C44 21, 76 20, 77 35 C79 44, 76 58, 69 64 C65 67, 55 67, 51 64 C44 58, 42 45, 44 36 Z"/>
+        <path d="M43 35 C47 26, 62 21, 78 29 C74 23, 55 19, 44 29 Z"/>
+        <!-- Neck -->
+        <path d="M51 62 L69 62 L72 79 L48 79 Z"/>
+        <!-- Broad tailored suit shoulders & upturned lapels -->
+        <path d="M12 140 C15 102, 29 84, 47 78 L73 78 C91 84, 105 102, 108 140 Z"/>
+        <path d="M44 76 L54 96 L48 78 Z"/>
+        <path d="M76 76 L66 96 L72 78 Z"/>
+      </g>
+    </svg>`,
+
+    evelyn: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Structured chin-length bob -->
+        <path d="M39 46 C39 24, 81 24, 81 46 C82 59, 80 68, 74 71 L68 65 C65 68, 55 68, 52 65 L46 71 C40 68, 38 59, 39 46 Z"/>
+        <!-- Subtle glasses frame edge silhouette -->
+        <rect x="41" y="45" width="38" height="3.2" rx="1.5"/>
+        <!-- Neck -->
+        <path d="M53 64 L67 64 L69 80 L51 80 Z"/>
+        <!-- High-collar physician coat -->
+        <path d="M21 140 C24 106, 35 86, 50 79 L70 79 C85 86, 96 106, 99 140 Z"/>
+        <path d="M46 76 L53 84 L50 88 L43 81 Z"/>
+        <path d="M74 76 L67 84 L70 88 L77 81 Z"/>
+      </g>
+    </svg>`,
+
+    marcus: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Short rugged hair & square jaw -->
+        <path d="M44 37 C44 23, 76 23, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <!-- Thick neck -->
+        <path d="M49 63 L71 63 L75 80 L45 80 Z"/>
+        <!-- Heavy upturned work-jacket collar & broad shoulders -->
+        <path d="M10 140 C13 100, 26 83, 44 77 L76 77 C94 83, 107 100, 110 140 Z"/>
+        <path d="M41 72 L52 84 L44 86 L36 77 Z"/>
+        <path d="M79 72 L68 84 L76 86 L84 77 Z"/>
+      </g>
+    </svg>`,
+
+    leo: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Smaller youthful proportions, messy hair tuft -->
+        <path d="M47 56 C47 41, 73 41, 73 56 C73 67, 68 74, 60 75 C52 74, 47 67, 47 56 Z"/>
+        <path d="M48 47 C51 39, 57 38, 61 42 C64 37, 71 40, 72 47 Z"/>
+        <!-- Neck -->
+        <path d="M55 73 L65 73 L66 86 L54 86 Z"/>
+        <!-- Collared sweater & smaller shoulders -->
+        <path d="M29 140 C31 112, 40 93, 53 86 L67 86 C80 93, 89 112, 91 140 Z"/>
+      </g>
+    </svg>`,
+
+    nadia: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Sharp angled bob & composed executive posture -->
+        <path d="M42 42 C42 22, 78 22, 78 42 C79 54, 75 64, 69 68 L65 64 C62 66, 58 66, 55 64 L51 68 C45 64, 41 54, 42 42 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <!-- Tailored charcoal evening jacket with sharp lapels -->
+        <path d="M18 140 C21 104, 33 85, 49 79 L71 79 C87 85, 99 104, 102 140 Z"/>
+        <path d="M46 77 L56 98 L49 80 Z"/>
+        <path d="M74 77 L64 98 L71 80 Z"/>
+      </g>
+    </svg>`,
+
+    victor: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Parted executive hair & squared jaw -->
+        <path d="M43 37 C43 21, 77 21, 77 37 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 37 Z"/>
+        <path d="M42 34 C46 23, 66 19, 78 30 C71 24, 52 24, 42 34 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <!-- Broad legal suit shoulders & tie silhouette -->
+        <path d="M12 140 C15 101, 28 84, 46 78 L74 78 C92 84, 105 101, 108 140 Z"/>
+      </g>
+    </svg>`,
+
+    aris: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Close-cropped military cut & angular brow -->
+        <path d="M44 35 C44 21, 76 21, 76 35 L77 51 C77 60, 71 66, 60 67 C49 66, 43 60, 43 51 Z"/>
+        <path d="M49 63 L71 63 L74 80 L46 80 Z"/>
+        <!-- Broad imposing shoulders & high mock-neck under jacket -->
+        <path d="M9 140 C12 99, 25 82, 44 76 L76 76 C95 82, 108 99, 111 140 Z"/>
+        <path d="M48 73 L72 73 L74 84 L46 84 Z"/>
+      </g>
+    </svg>`,
+
+    sonia: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Low sleek ponytail & subtle glasses -->
+        <path d="M45 43 C45 24, 75 24, 75 43 C76 54, 71 63, 60 65 C49 63, 44 54, 45 43 Z"/>
+        <path d="M72 48 C81 51, 83 62, 78 72 C74 64, 74 56, 71 52 Z"/>
+        <rect x="44" y="44" width="32" height="3" rx="1.4"/>
+        <path d="M54 62 L66 62 L67 79 L53 79 Z"/>
+        <!-- Fitted blazer shoulders -->
+        <path d="M23 140 C26 107, 37 87, 51 80 L69 80 C83 87, 94 107, 97 140 Z"/>
+      </g>
+    </svg>`,
+
+    toby: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Youthful tousled hair & lean frame -->
+        <path d="M46 44 C45 27, 75 26, 75 44 C75 56, 70 64, 60 66 C50 64, 46 56, 46 44 Z"/>
+        <path d="M45 36 C49 25, 58 23, 63 27 C67 23, 74 27, 76 36 C71 31, 55 30, 45 36 Z"/>
+        <path d="M54 63 L66 63 L67 80 L53 80 Z"/>
+        <!-- Catering vest & collared shirt -->
+        <path d="M22 140 C25 106, 36 86, 51 80 L69 80 C84 86, 95 106, 98 140 Z"/>
+      </g>
+    </svg>`,
+
+    priya: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Sleek shoulder-length hair swept back -->
+        <path d="M43 43 C43 22, 77 22, 77 43 C79 56, 77 69, 71 75 L66 66 C63 68, 57 68, 54 66 L49 75 C43 69, 41 56, 43 43 Z"/>
+        <path d="M54 64 L66 64 L68 80 L52 80 Z"/>
+        <!-- Structured wool coat collar & tailored shoulders -->
+        <path d="M17 140 C20 104, 33 84, 49 78 L71 78 C87 84, 100 104, 103 140 Z"/>
+        <path d="M44 74 L55 96 L48 79 Z"/>
+        <path d="M76 74 L65 96 L72 79 Z"/>
+      </g>
+    </svg>`,
+
+    darius: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Close-cropped fade & strong jawline -->
+        <path d="M45 36 C45 21, 75 21, 75 36 L76 51 C76 60, 70 67, 60 67 C50 67, 44 60, 44 51 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <!-- High turtleneck under tailored overcoat -->
+        <path d="M12 140 C15 101, 28 83, 46 77 L74 77 C92 83, 105 101, 108 140 Z"/>
+        <path d="M48 73 L72 73 L73 84 L47 84 Z"/>
+      </g>
+    </svg>`,
+
+    elena: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- High chignon / swept executive updo -->
+        <ellipse cx="60" cy="23" rx="11" ry="8"/>
+        <path d="M45 43 C45 25, 75 25, 75 43 C76 55, 71 64, 60 66 C49 64, 44 55, 45 43 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <!-- Trench coat upturned storm collar -->
+        <path d="M16 140 C19 103, 32 83, 48 77 L72 77 C88 83, 101 103, 104 140 Z"/>
+        <path d="M40 71 L53 86 L44 88 L35 76 Z"/>
+        <path d="M80 71 L67 86 L76 88 L85 76 Z"/>
+      </g>
+    </svg>`,
+
+    mireille: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Soft cropped waves & wire-rimmed reading glasses -->
+        <path d="M41 44 C41 24, 79 24, 79 44 C80 55, 76 64, 68 67 L60 66 L52 67 C44 64, 40 55, 41 44 Z"/>
+        <rect x="43" y="45" width="34" height="2.6" rx="1.2"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <!-- Draped travel shawl over knit cardigan -->
+        <path d="M19 140 C22 105, 34 85, 49 79 L71 79 C86 85, 98 105, 101 140 Z"/>
+        <path d="M36 84 C46 96, 74 96, 84 84 L88 94 C74 106, 46 106, 32 94 Z"/>
+      </g>
+    </svg>`,
+
+    benoit: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Neat side-parted attendant hair -->
+        <path d="M45 38 C45 23, 75 23, 75 38 C76 50, 72 61, 66 65 C63 67, 57 67, 54 65 C48 61, 44 50, 45 38 Z"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <!-- Crisp sleeper attendant uniform vest & collar -->
+        <path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/>
+      </g>
+    </svg>`,
+
+    sora: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M42 42 C42 22, 78 22, 78 42 C79 55, 76 66, 70 71 L65 65 C62 67, 58 67, 55 65 L50 71 C44 66, 41 55, 42 42 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M21 140 C24 106, 35 86, 50 79 L70 79 C85 86, 96 106, 99 140 Z"/>
+        <path d="M48 74 L72 74 L73 84 L47 84 Z"/>
+      </g>
+    </svg>`,
+
+    gideon: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 36 C43 20, 77 20, 77 36 C78 48, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 48, 43 36 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/>
+        <path d="M44 76 L55 98 L48 79 Z"/>
+        <path d="M76 76 L65 98 L72 79 Z"/>
+      </g>
+    </svg>`,
+
+    camille: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <circle cx="60" cy="22" r="9"/>
+        <path d="M44 43 C44 25, 76 25, 76 43 C77 55, 72 64, 60 66 C48 64, 43 55, 44 43 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M18 140 C21 104, 34 84, 50 78 L70 78 C86 84, 99 104, 102 140 Z"/>
+      </g>
+    </svg>`,
+
+    hannah: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 44 C43 24, 77 24, 77 44 C78 56, 74 65, 67 68 L60 66 L53 68 C46 65, 42 56, 43 44 Z"/>
+        <rect x="43" y="45" width="34" height="3" rx="1.3"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/>
+      </g>
+    </svg>`,
+
+    tessa: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 42 C44 24, 76 24, 76 42 C76 54, 71 64, 60 66 C49 64, 44 54, 44 42 Z"/>
+        <path d="M72 46 C80 49, 82 58, 77 67 C73 60, 73 53, 71 49 Z"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <path d="M17 140 C20 104, 32 84, 49 78 L71 78 C88 84, 100 104, 103 140 Z"/>
+      </g>
+    </svg>`,
+
+    ingrid: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 43 C43 23, 77 23, 77 43 C78 56, 74 66, 68 70 L60 67 L52 70 C46 66, 42 56, 43 43 Z"/>
+        <path d="M53 63 L67 63 L70 80 L50 80 Z"/>
+        <!-- Heavy thermal parka hood collar -->
+        <path d="M12 140 C15 100, 27 81, 44 74 L76 74 C93 81, 105 100, 108 140 Z"/>
+        <path d="M38 72 C44 84, 76 84, 82 72 L86 84 C74 96, 46 96, 34 84 Z"/>
+      </g>
+    </svg>`,
+
+    rohan: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 38 C44 22, 76 22, 76 38 C76 50, 72 62, 65 66 C62 68, 58 68, 55 66 C48 62, 44 50, 44 38 Z"/>
+        <path d="M51 63 L69 63 L72 80 L48 80 Z"/>
+        <path d="M12 140 C15 100, 27 82, 45 75 L75 75 C93 82, 105 100, 108 140 Z"/>
+      </g>
+    </svg>`,
+
+    tomas: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 37 C43 21, 77 21, 77 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M11 140 C14 100, 26 82, 44 75 L76 75 C94 82, 106 100, 109 140 Z"/>
+      </g>
+    </svg>`,
+
+    callum: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 39 C44 23, 76 23, 76 39 C76 51, 71 62, 60 66 C49 62, 44 51, 44 39 Z"/>
+        <path d="M51 63 L69 63 L72 80 L48 80 Z"/>
+        <path d="M16 140 C19 103, 32 84, 48 78 L72 78 C88 84, 101 103, 104 140 Z"/>
+      </g>
+    </svg>`,
+
+    maeve: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M42 44 C42 24, 78 24, 78 44 C80 57, 77 68, 71 74 L65 66 C62 68, 58 68, 55 66 L49 74 C43 68, 40 57, 42 44 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M22 140 C25 106, 36 86, 51 80 L69 80 C84 86, 95 106, 98 140 Z"/>
+      </g>
+    </svg>`,
+
+    rachel: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 43 C43 23, 77 23, 77 43 C78 55, 74 65, 68 69 L60 66 L52 69 C46 65, 42 55, 43 43 Z"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <!-- Zip hoodie collar -->
+        <path d="M18 140 C21 104, 33 84, 49 78 L71 78 C87 84, 99 104, 102 140 Z"/>
+        <path d="M44 74 C49 85, 71 85, 76 74 L79 84 C70 93, 50 93, 41 84 Z"/>
+      </g>
+    </svg>`,
+
+    devon: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 36 C43 20, 77 20, 77 36 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 36 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M12 140 C15 101, 28 84, 46 78 L74 78 C92 84, 105 101, 108 140 Z"/>
+      </g>
+    </svg>`,
+
+    samira: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M41 44 C41 23, 79 23, 79 44 C81 58, 78 70, 72 76 L66 67 C63 69, 57 69, 54 67 L48 76 C42 70, 39 58, 41 44 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M20 140 C23 105, 35 85, 50 79 L70 79 C85 85, 97 105, 100 140 Z"/>
+      </g>
+    </svg>`,
+
+    walter: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M13 140 C16 101, 29 84, 47 78 L73 78 C91 84, 104 101, 107 140 Z"/>
+      </g>
+    </svg>`,
+
+    maya: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <circle cx="60" cy="24" r="8.5"/>
+        <path d="M45 45 C45 27, 75 27, 75 45 C75 56, 70 64, 60 66 C50 64, 45 56, 45 45 Z"/>
+        <path d="M54 63 L66 63 L67 79 L53 79 Z"/>
+        <path d="M23 140 C26 107, 37 87, 51 81 L69 81 C83 87, 94 107, 97 140 Z"/>
+      </g>
+    </svg>`,
+
+    noah: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M46 44 C45 26, 75 26, 75 44 C75 56, 70 64, 60 66 C50 64, 46 56, 46 44 Z"/>
+        <path d="M45 36 C50 24, 62 22, 75 33 C68 29, 53 30, 45 36 Z"/>
+        <path d="M54 63 L66 63 L67 79 L53 79 Z"/>
+        <!-- Zip hoodie & backpack straps -->
+        <path d="M21 140 C24 105, 36 86, 51 80 L69 80 C84 86, 96 105, 99 140 Z"/>
+        <path d="M43 76 C49 87, 71 87, 77 76 L80 86 C70 95, 50 95, 40 86 Z"/>
+      </g>
+    </svg>`,
+
+    agnes: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M41 44 C41 24, 79 24, 79 44 C80 55, 76 64, 68 67 L60 66 L52 67 C44 64, 40 55, 41 44 Z"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <!-- Wool coat & silk scarf -->
+        <path d="M20 140 C23 106, 35 86, 50 79 L70 79 C85 86, 97 106, 100 140 Z"/>
+        <path d="M42 78 C50 90, 70 90, 78 78 L82 88 C70 98, 50 98, 38 88 Z"/>
+      </g>
+    </svg>`,
+
+    caleb: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <path d="M49 63 L71 63 L74 80 L46 80 Z"/>
+        <path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/>
+      </g>
+    </svg>`,
+
+    tariq: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 38 C44 22, 76 22, 76 38 C77 50, 72 62, 65 66 C62 68, 58 68, 55 66 C48 62, 43 50, 44 38 Z"/>
+        <path d="M51 63 L69 63 L72 80 L48 80 Z"/>
+        <path d="M15 140 C18 103, 30 84, 47 78 L73 78 C90 84, 102 103, 105 140 Z"/>
+      </g>
+    </svg>`,
+
+    mina: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M42 44 C42 24, 78 24, 78 44 C80 57, 77 68, 71 74 L65 66 C62 68, 58 68, 55 66 L49 74 C43 68, 40 57, 42 44 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M23 140 C26 107, 37 87, 51 81 L69 81 C83 87, 94 107, 97 140 Z"/>
+      </g>
+    </svg>`,
+
+    walsh: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 36 C43 20, 77 20, 77 36 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 36 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <!-- Trench coat lapels -->
+        <path d="M10 140 C13 99, 26 82, 44 76 L76 76 C94 82, 107 99, 110 140 Z"/>
+        <path d="M41 72 L53 89 L45 91 L36 77 Z"/>
+        <path d="M79 72 L67 89 L75 91 L84 77 Z"/>
+      </g>
+    </svg>`,
+
+    pratap: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 36 C43 21, 77 21, 77 36 C78 49, 74 60, 67 65 C63 68, 57 68, 53 65 C46 60, 42 49, 43 36 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/>
+        <path d="M44 76 L55 97 L48 79 Z"/>
+        <path d="M76 76 L65 97 L72 79 Z"/>
+      </g>
+    </svg>`,
+
+    farhan: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M45 41 C44 25, 76 25, 76 41 C76 53, 71 63, 60 66 C49 63, 45 53, 45 41 Z"/>
+        <path d="M52 63 L68 63 L70 80 L50 80 Z"/>
+        <path d="M18 140 C21 104, 33 85, 49 79 L71 79 C87 85, 99 104, 102 140 Z"/>
+      </g>
+    </svg>`,
+
+    vikramaditya: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 36 C43 21, 77 21, 77 36 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <path d="M49 63 L71 63 L74 80 L46 80 Z"/>
+        <path d="M10 140 C13 99, 26 82, 44 76 L76 76 C94 82, 107 99, 110 140 Z"/>
+      </g>
+    </svg>`,
+
+    sunita: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M42 43 C42 22, 78 22, 78 43 C80 56, 77 68, 71 74 L65 66 C62 68, 58 68, 55 66 L49 74 C43 68, 40 56, 42 43 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M18 140 C21 104, 33 84, 49 78 L71 78 C87 84, 99 104, 102 140 Z"/>
+      </g>
+    </svg>`,
+
+    nitin: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M45 39 C45 24, 75 24, 75 39 C75 51, 71 62, 60 65 C49 62, 45 51, 45 39 Z"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/>
+      </g>
+    </svg>`,
+
+    meera: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M42 44 C42 24, 78 24, 78 44 C79 55, 75 64, 67 67 L60 66 L53 67 C45 64, 41 55, 42 44 Z"/>
+        <rect x="43" y="45" width="34" height="2.8" rx="1.2"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/>
+      </g>
+    </svg>`,
+
+    siddharth: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M46 42 C45 25, 75 25, 75 42 C75 54, 70 63, 60 65 C50 63, 46 54, 46 42 Z"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <path d="M20 140 C23 105, 35 86, 50 80 L70 80 C85 86, 97 105, 100 140 Z"/>
+      </g>
+    </svg>`,
+
+    nikhil: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <path d="M49 63 L71 63 L74 80 L46 80 Z"/>
+        <path d="M12 140 C15 100, 27 83, 45 77 L75 77 C93 83, 105 100, 108 140 Z"/>
+      </g>
+    </svg>`,
+
+    devraj: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M43 36 C43 21, 77 21, 77 36 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 36 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/>
+      </g>
+    </svg>`,
+
+    kavita: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <circle cx="60" cy="23" r="9"/>
+        <path d="M44 43 C44 25, 76 25, 76 43 C77 55, 72 64, 60 66 C48 64, 43 55, 44 43 Z"/>
+        <rect x="44" y="45" width="32" height="2.6" rx="1.2"/>
+        <path d="M53 63 L67 63 L69 79 L51 79 Z"/>
+        <path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/>
+      </g>
+    </svg>`,
+
+    rina: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <path d="M42 44 C42 24, 78 24, 78 44 C80 57, 77 68, 71 74 L65 66 C62 68, 58 68, 55 66 L49 74 C43 68, 40 57, 42 44 Z"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/>
+        <path d="M36 84 C46 96, 74 96, 84 84 L88 94 C74 106, 46 106, 32 94 Z"/>
+      </g>
+    </svg>`,
+
+    pranabesh: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Elderly thin-haired silhouette with spectacles & Nehru vest collar -->
+        <path d="M45 40 C45 25, 75 25, 75 40 C75 52, 71 62, 60 66 C49 62, 45 52, 45 40 Z"/>
+        <rect x="44" y="45" width="32" height="2.6" rx="1.2"/>
+        <path d="M53 63 L67 63 L69 80 L51 80 Z"/>
+        <path d="M20 140 C23 106, 35 86, 50 80 L70 80 C85 86, 97 106, 100 140 Z"/>
+        <path d="M49 76 L71 76 L72 84 L48 84 Z"/>
+      </g>
+    </svg>`,
+
+    indranil: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Swept-back academic mane & cardigan collar -->
+        <path d="M41 42 C41 21, 79 21, 79 42 C80 54, 75 64, 67 68 L60 67 L53 68 C45 64, 40 54, 41 42 Z"/>
+        <path d="M52 63 L68 63 L70 80 L50 80 Z"/>
+        <path d="M17 140 C20 104, 32 85, 49 79 L71 79 C88 85, 100 104, 103 140 Z"/>
+      </g>
+    </svg>`,
+
+    anirban: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Neat side-parted hair, gold-rimmed glasses edge, safari suit -->
+        <path d="M44 38 C44 23, 76 23, 76 38 C77 50, 72 61, 66 65 C63 67, 57 67, 54 65 C48 61, 43 50, 44 38 Z"/>
+        <rect x="44" y="45" width="32" height="2.6" rx="1.2"/>
+        <path d="M51 63 L69 63 L72 80 L48 80 Z"/>
+        <path d="M14 140 C17 102, 29 84, 47 78 L73 78 C91 84, 103 102, 106 140 Z"/>
+      </g>
+    </svg>`,
+
+    satyajit: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Upright stern jaw, cropped military/police hair, tweed jacket -->
+        <path d="M44 36 C44 21, 76 21, 76 36 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M13 140 C16 101, 28 83, 46 77 L74 77 C92 83, 104 101, 107 140 Z"/>
+        <path d="M44 76 L54 96 L48 79 Z"/>
+        <path d="M76 76 L66 96 L72 79 Z"/>
+      </g>
+    </svg>`,
+
+    rajarshi: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Crisp DCP uniform shoulders & structured collar -->
+        <path d="M44 36 C44 21, 76 21, 76 36 L77 51 C77 60, 71 66, 60 67 C49 66, 43 60, 43 51 Z"/>
+        <path d="M50 63 L70 63 L73 80 L47 80 Z"/>
+        <path d="M10 140 C13 99, 26 82, 44 76 L76 76 C94 82, 107 99, 110 140 Z"/>
+        <rect x="23" y="81" width="16" height="5" rx="1.5"/>
+        <rect x="81" y="81" width="16" height="5" rx="1.5"/>
+      </g>
+    </svg>`,
+
+    malati: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <!-- Traditional low bun, spectacles, draped cotton saree & shawl -->
+        <circle cx="60" cy="60" r="8"/>
+        <path d="M44 45 C44 27, 76 27, 76 45 C76 56, 71 64, 60 66 C49 64, 44 56, 44 45 Z"/>
+        <rect x="44" y="46" width="32" height="2.4" rx="1.2"/>
+        <path d="M54 63 L66 63 L68 79 L52 79 Z"/>
+        <path d="M21 140 C24 106, 36 87, 51 81 L69 81 C84 87, 96 106, 99 140 Z"/>
+        <path d="M35 84 C47 97, 73 97, 85 84 L89 95 C75 108, 45 108, 31 95 Z"/>
+      </g>
+    </svg>`,
+
+    rhea: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 43 C43 23, 77 23, 77 43 C78 55, 74 65, 68 69 L60 66 L52 69 C46 65, 42 55, 43 43 Z"/><path d="M53 63 L67 63 L69 79 L51 79 Z"/><path d="M20 140 C23 105, 35 85, 50 79 L70 79 C85 85, 97 105, 100 140 Z"/></g></svg>`,
+    kabir: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 38 C44 22, 76 22, 76 38 C77 50, 72 62, 65 66 C62 68, 58 68, 55 66 C48 62, 43 50, 44 38 Z"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M16 140 C19 103, 31 84, 48 78 L72 78 C89 84, 101 103, 104 140 Z"/></g></svg>`,
+    vikram_m: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 36 C43 20, 77 20, 77 36 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 36 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/><path d="M44 76 L55 96 L48 79 Z"/><path d="M76 76 L65 96 L72 79 Z"/></g></svg>`,
+    ananya: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 44 C42 24, 78 24, 78 44 C80 57, 77 68, 71 74 L65 66 C62 68, 58 68, 55 66 L49 74 C43 68, 40 57, 42 44 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M22 140 C25 106, 36 86, 51 80 L69 80 C84 86, 95 106, 98 140 Z"/></g></svg>`,
+    subramanian: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M45 39 C45 24, 75 24, 75 39 C75 51, 71 62, 60 66 C49 62, 45 51, 45 39 Z"/><rect x="44" y="45" width="32" height="2.6" rx="1.2"/><path d="M52 63 L68 63 L70 80 L50 80 Z"/><path d="M18 140 C21 104, 33 85, 49 79 L71 79 C87 85, 99 104, 102 140 Z"/><path d="M49 76 L71 76 L72 84 L48 84 Z"/></g></svg>`,
+    henri: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M12 140 C15 101, 28 84, 46 78 L74 78 C92 84, 105 101, 108 140 Z"/></g></svg>`,
+    elena_m: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><circle cx="60" cy="23" r="9"/><path d="M44 43 C44 25, 76 25, 76 43 C77 55, 72 64, 60 66 C48 64, 43 55, 44 43 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/></g></svg>`,
+    lucas: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 36 C44 21, 76 21, 76 36 C77 48, 74 60, 67 65 C63 68, 57 68, 53 65 C46 60, 43 48, 44 36 Z"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M12 140 C15 101, 28 84, 46 78 L74 78 C92 84, 105 101, 108 140 Z"/><path d="M48 73 L72 73 L73 84 L47 84 Z"/></g></svg>`,
+    claire_b: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 44 C42 24, 78 24, 78 44 C79 55, 75 64, 67 67 L60 66 L53 67 C45 64, 41 55, 42 44 Z"/><rect x="43" y="45" width="34" height="2.6" rx="1.2"/><path d="M53 63 L67 63 L69 79 L51 79 Z"/><path d="M17 140 C20 104, 32 84, 49 78 L71 78 C88 84, 100 104, 103 140 Z"/></g></svg>`,
+    marta: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><circle cx="60" cy="60" r="8"/><path d="M44 45 C44 27, 76 27, 76 45 C76 56, 71 64, 60 66 C49 64, 44 56, 44 45 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M21 140 C24 106, 36 87, 51 81 L69 81 C84 87, 96 106, 99 140 Z"/></g></svg>`,
+    kavya: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 43 C43 23, 77 23, 77 43 C78 56, 75 66, 69 71 L64 65 C61 67, 59 67, 56 65 L51 71 C45 66, 42 56, 43 43 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/><path d="M44 74 C49 85, 71 85, 76 74 L79 84 C70 93, 50 93, 41 84 Z"/></g></svg>`,
+    rohan_d: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M13 140 C16 101, 28 84, 46 78 L74 78 C92 84, 104 101, 107 140 Z"/></g></svg>`,
+    arjun: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 35 C44 21, 76 21, 76 35 L77 51 C77 60, 71 66, 60 67 C49 66, 43 60, 43 51 Z"/><path d="M49 63 L71 63 L74 80 L46 80 Z"/><path d="M9 140 C12 99, 25 82, 44 76 L76 76 C95 82, 108 99, 111 140 Z"/></g></svg>`,
+    meera_i: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 42 C42 22, 78 22, 78 42 C79 54, 75 64, 69 68 L65 64 C62 66, 58 66, 55 64 L51 68 C45 64, 41 54, 42 42 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/></g></svg>`,
+    devika: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 43 C44 24, 76 24, 76 43 C76 54, 71 64, 60 66 C49 64, 44 54, 44 43 Z"/><path d="M72 47 C80 50, 82 59, 77 68 C73 61, 73 54, 71 50 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M21 140 C24 106, 36 86, 51 80 L69 80 C84 86, 96 106, 99 140 Z"/></g></svg>`,
+    priya_nair: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><circle cx="60" cy="23" r="8.5"/><path d="M44 43 C44 25, 76 25, 76 43 C77 55, 72 64, 60 66 C48 64, 43 55, 44 43 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M21 140 C24 106, 35 86, 50 80 L70 80 C85 86, 96 106, 99 140 Z"/></g></svg>`,
+    vikram_d: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M45 40 C44 24, 76 24, 76 40 C76 52, 71 62, 60 66 C49 62, 45 52, 45 40 Z"/><path d="M52 63 L68 63 L70 80 L50 80 Z"/><path d="M18 140 C21 104, 33 85, 49 79 L71 79 C87 85, 99 104, 102 140 Z"/></g></svg>`,
+    karan: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M45 40 C44 23, 76 23, 76 40 C76 52, 71 63, 60 66 C49 63, 45 52, 45 40 Z"/><path d="M44 34 C49 23, 62 21, 76 31 C69 27, 53 28, 44 34 Z"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M15 140 C18 102, 30 84, 47 78 L73 78 C90 84, 102 102, 105 140 Z"/></g></svg>`,
+    ashok: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 37 C43 22, 77 22, 77 37 C78 49, 74 60, 67 65 C63 68, 57 68, 53 65 C46 60, 42 49, 43 37 Z"/><rect x="44" y="45" width="32" height="2.6" rx="1.2"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M13 140 C16 101, 28 84, 46 78 L74 78 C92 84, 104 101, 107 140 Z"/></g></svg>`,
+    neha_k: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 43 C42 23, 78 23, 78 43 C79 55, 75 64, 67 67 L60 66 L53 67 C45 64, 41 55, 42 43 Z"/><rect x="43" y="45" width="34" height="2.6" rx="1.2"/><path d="M53 63 L67 63 L69 79 L51 79 Z"/><path d="M20 140 C23 105, 35 85, 50 79 L70 79 C85 85, 97 105, 100 140 Z"/></g></svg>`,
+    rakesh: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M13 140 C16 101, 28 84, 46 78 L74 78 C92 84, 104 101, 107 140 Z"/></g></svg>`,
+    sonal: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 42 C42 22, 78 22, 78 42 C79 55, 76 66, 70 71 L65 65 C62 67, 58 67, 55 65 L50 71 C44 66, 41 55, 42 42 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/><path d="M48 74 L72 74 L73 84 L47 84 Z"/></g></svg>`,
+    aditi: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 44 C42 24, 78 24, 78 44 C80 57, 77 68, 71 74 L65 66 C62 68, 58 68, 55 66 L49 74 C43 68, 40 57, 42 44 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M21 140 C24 106, 35 86, 50 80 L70 80 C85 86, 96 106, 99 140 Z"/></g></svg>`,
+    sameer: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 52 C77 61, 71 67, 60 67 C49 67, 43 61, 43 52 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M14 140 C17 102, 29 84, 47 78 L73 78 C91 84, 103 102, 106 140 Z"/></g></svg>`,
+    deepak: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 51 C77 60, 71 66, 60 67 C49 66, 43 60, 43 51 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M12 140 C15 100, 27 83, 45 77 L75 77 C93 83, 105 100, 108 140 Z"/><rect x="23" y="81" width="15" height="4.5" rx="1.2"/><rect x="82" y="81" width="15" height="4.5" rx="1.2"/></g></svg>`,
+    kunal: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 38 C44 22, 76 22, 76 38 C76 50, 71 62, 60 66 C49 62, 44 50, 44 38 Z"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M15 140 C18 103, 30 84, 47 78 L73 78 C90 84, 102 103, 105 140 Z"/><path d="M48 75 L72 75 L73 84 L47 84 Z"/></g></svg>`,
+    aarohi: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><circle cx="60" cy="23" r="8"/><path d="M45 45 C45 27, 75 27, 75 45 C75 56, 70 64, 60 66 C50 64, 45 56, 45 45 Z"/><path d="M54 63 L66 63 L67 79 L53 79 Z"/><path d="M21 140 C24 106, 36 86, 51 80 L69 80 C84 86, 96 106, 99 140 Z"/><path d="M43 76 C49 87, 71 87, 77 76 L80 86 C70 95, 50 95, 40 86 Z"/></g></svg>`,
+    nandini: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M41 44 C41 23, 79 23, 79 44 C81 58, 78 70, 72 76 L66 67 C63 69, 57 69, 54 67 L48 76 C42 70, 39 58, 41 44 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M18 140 C21 104, 34 85, 50 79 L70 79 C86 85, 99 104, 102 140 Z"/><path d="M35 84 C47 97, 73 97, 85 84 L89 95 C75 108, 45 108, 31 95 Z"/></g></svg>`,
+    raghav: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 36 C43 20, 77 20, 77 36 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 36 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/><path d="M44 76 L55 96 L48 79 Z"/><path d="M76 76 L65 96 L72 79 Z"/></g></svg>`,
+    devika_sg: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><circle cx="60" cy="60" r="8"/><path d="M44 45 C44 27, 76 27, 76 45 C76 56, 71 64, 60 66 C49 64, 44 56, 44 45 Z"/><rect x="44" y="46" width="32" height="2.4" rx="1.2"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M20 140 C23 106, 35 86, 50 80 L70 80 C85 86, 97 106, 100 140 Z"/><path d="M35 84 C47 97, 73 97, 85 84 L89 95 C75 108, 45 108, 31 95 Z"/></g></svg>`,
+    roshni: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 43 C42 23, 78 23, 78 43 C79 56, 76 66, 70 72 L65 65 C62 67, 58 67, 55 65 L50 72 C44 66, 41 56, 42 43 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M20 140 C23 105, 35 85, 50 79 L70 79 C85 85, 97 105, 100 140 Z"/></g></svg>`,
+    subrata: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 38 C44 22, 76 22, 76 38 C77 50, 72 61, 65 65 C62 67, 58 67, 55 65 C48 61, 43 50, 44 38 Z"/><rect x="44" y="45" width="32" height="2.6" rx="1.2"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M13 140 C16 101, 28 84, 46 78 L74 78 C92 84, 104 101, 107 140 Z"/></g></svg>`,
+
+    default: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#0c0d0f">
+        <circle cx="60" cy="45" r="18"/>
+        <path d="M20 140 C24 102, 38 84, 60 84 C82 84, 96 102, 100 140 Z"/>
+      </g>
+    </svg>`
+  };
+
+  let caseCatalog = [];
+  let currentCase = null;
+  let state = null;
+  let activeTab = 'briefing';
+  let activeNpcId = null;
+  let activeArchiveSeason = 1;
+  let deferredInstallPrompt = null;
+  let toastTimer = null;
+  const META_STORAGE_KEY = 'casefile_noir_meta_v1';
+
+  function loadProgressMeta() {
+    try {
+      const raw = localStorage.getItem(META_STORAGE_KEY);
+      if (raw) return JSON.parse(raw) || {};
+    } catch (e) {}
+    return {};
+  }
+
+  function saveProgressMeta(meta) {
+    try {
+      localStorage.setItem(META_STORAGE_KEY, JSON.stringify(meta));
+    } catch (e) {}
+  }
+
+  function syncLegacySavesToMeta() {
+    const meta = loadProgressMeta();
+    let changed = false;
+    caseCatalog.forEach((c) => {
+      if (!meta[c.id]) {
+        try {
+          const raw = localStorage.getItem(storageKey(c.id));
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.verdict) {
+              if (parsed.verdict.status === 'solved') {
+                meta[c.id] = { solved: true, everFailed: false, firstTrySolved: true };
+                changed = true;
+              } else if (parsed.verdict.status === 'failed') {
+                meta[c.id] = { solved: false, everFailed: true, firstTrySolved: false };
+                changed = true;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    });
+    if (changed) saveProgressMeta(meta);
+    return meta;
+  }
+
+  function markCaseFailed(caseId) {
+    const meta = loadProgressMeta();
+    const rec = meta[caseId] || { solved: false, everFailed: false, firstTrySolved: false };
+    rec.everFailed = true;
+    meta[caseId] = rec;
+    saveProgressMeta(meta);
+  }
+
+  function markCaseSolved(caseId) {
+    const meta = loadProgressMeta();
+    const rec = meta[caseId] || { solved: false, everFailed: false, firstTrySolved: false };
+    if (!rec.solved && !rec.everFailed) {
+      rec.firstTrySolved = true;
+    }
+    rec.solved = true;
+    meta[caseId] = rec;
+    saveProgressMeta(meta);
+  }
+
+  function getSeason1Stats() {
+    const meta = syncLegacySavesToMeta();
+    const s1Cases = caseCatalog.filter((c) => (c.season || 1) === 1);
+    const solvedCount = s1Cases.filter((c) => meta[c.id] && meta[c.id].solved).length;
+    return {
+      total: s1Cases.length,
+      solved: solvedCount,
+      allSolved: s1Cases.length > 0 && solvedCount === s1Cases.length,
+      meta
+    };
+  }
+
+  function renderTickBadge(rec) {
+    if (!rec || !rec.solved) return '';
+    if (rec.firstTrySolved) {
+      return `<span class="tick-badge tick-double" title="Solved on First Try" aria-label="Solved on First Try">
+        <svg width="16" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1.5 7.5 5.5 11.5 12.5 2.5"/>
+          <polyline points="8.5 7.5 12.5 11.5 20 2.5"/>
+        </svg>
+      </span>`;
+    }
+    return `<span class="tick-badge tick-single" title="Solved" aria-label="Solved">
+      <svg width="13" height="14" viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="2 7.5 6 11.5 13 2.5"/>
+      </svg>
+    </span>`;
+  }
+
+  const mainView = document.getElementById('main-view');
+  const bottomNav = document.getElementById('bottom-nav');
+  const toastEl = document.getElementById('toast');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalCard = document.getElementById('modal-card');
+
+  // Utilities
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderDossierMeta(dossier) {
+    return `
+      <div class="dossier-meta">
+        <div>${escapeHtml(dossier.vitals)}</div>
+        <div>${escapeHtml(dossier.occupation)}</div>
+        <div>${escapeHtml(dossier.record)}</div>
+        ${dossier.attire ? `<div>${escapeHtml(dossier.attire)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function storageKey(caseId) {
+    return `casefile_noir_save_${caseId}`;
+  }
+
+  function createFreshState(caseData) {
+    const npcsState = {};
+    caseData.npcs.forEach((npc) => {
+      npcsState[npc.id] = {
+        currentNode: npc.startNode,
+        patience: npc.maxPatience,
+        stonewalled: false,
+        deceased: false,
+        askedTopics: [],
+        lastReply: npc.openingLine,
+        lastClueId: null,
+        activeFollowUpId: null,
+        activeFollowUpNode: null,
+        completedFollowUps: []
+      };
+    });
+
+    return {
+      caseId: caseData.id,
+      currentAct: 1,
+      interruptFired: false,
+      verdictInterruptArmed: false,
+      archiveUnlocked: false,
+      talkedToNpcs: [],
+      clips: [], // { id, text, source, clueId }
+      scratchpad: '',
+      npcs: npcsState,
+      verdict: {
+        victimIndex: 0,
+        stage: 1, // 1: culprit, 2: motive (or patsy), 3: procedure (or method), 4: locationTime
+        status: 'pending', // 'pending' | 'solved' | 'failed'
+        selectedCulprit: null,
+        selectedCulprits: [],
+        selectedPatsy: null,
+        selectedMotive: null,
+        selectedProcedure: null,
+        failedReason: '',
+        culpritOrder: shuffleArray(caseData.npcs.map((n) => n.id)),
+        patsyOrder: shuffleArray(caseData.npcs.map((n) => n.id)),
+        motiveOrder: shuffleArray((caseData.verdict.motives || []).map((m) => m.id)),
+        procedureOrder: shuffleArray((caseData.verdict.procedures || []).map((p) => p.id)),
+        multiVictimOrders: Array.isArray(caseData.verdict.victims)
+          ? caseData.verdict.victims.map((vobj) => ({
+              culpritOrder: shuffleArray(caseData.npcs.map((n) => n.id)),
+              motiveOrder: shuffleArray(vobj.motives.map((m) => m.id)),
+              procedureOrder: shuffleArray(vobj.procedures.map((p) => p.id))
+            }))
+          : []
+      }
+    };
+  }
+
+  function saveState() {
+    if (!state) return;
+    try {
+      localStorage.setItem(storageKey(state.caseId), JSON.stringify(state));
+    } catch (e) {
+      // Ignore quota errors
+    }
+  }
+
+  function loadState(caseData) {
+    try {
+      const raw = localStorage.getItem(storageKey(caseData.id));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.caseId === caseData.id && parsed.npcs && parsed.verdict) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      // Fallback to fresh
+    }
+    return createFreshState(caseData);
+  }
+
+  function getClippedClueIds() {
+    return new Set(state.clips.map((c) => c.clueId).filter(Boolean));
+  }
+
+  function isTextClipped(text, source) {
+    return state.clips.some((c) => c.text === text && c.source === source);
+  }
+
+  function clipToNotebook(text, source, clueId = null) {
+    if (isTextClipped(text, source)) {
+      showToast('Already in Notebook');
+      return false;
+    }
+    state.clips.unshift({
+      id: `clip_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      text,
+      source,
+      clueId: clueId || null
+    });
+    saveState();
+    showToast('Saved to Notebook');
+
+    // Check Mid-Game Interrupt Event (legacy onClipInterrupt)
+    if (
+      currentCase &&
+      currentCase.onClipInterrupt &&
+      !state.interruptFired &&
+      clueId === currentCase.onClipInterrupt.triggerClueId
+    ) {
+      triggerMidGameInterrupt(currentCase.onClipInterrupt);
+    }
+    // Check Client-Side Phase Interrupt (e.g., S2-06 Banyan House Murder #2)
+    checkPhaseInterrupt();
+    return true;
+  }
+
+  function checkPhaseInterrupt() {
+    if (!currentCase || !currentCase.onPhaseInterrupt || !state || state.interruptFired) return false;
+    const cfg = currentCase.onPhaseInterrupt;
+    const clues = getClippedClueIds();
+    if (!clues.has(cfg.triggerClueId)) return false;
+    if (cfg.requireTalkedToNpcId) {
+      const talked = Array.isArray(state.talkedToNpcs) ? state.talkedToNpcs : [];
+      if (!talked.includes(cfg.requireTalkedToNpcId)) return false;
+      // Do not interrupt while actively inside that NPC's interrogation screen; wait until they exit
+      if (activeTab === 'people' && activeNpcId === cfg.requireTalkedToNpcId) return false;
+    }
+    triggerPhaseInterrupt(cfg);
+    return true;
+  }
+
+  function triggerPhaseInterrupt(cfg) {
+    state.interruptFired = true;
+    if (cfg.killNpcId && state.npcs[cfg.killNpcId]) {
+      state.npcs[cfg.killNpcId].deceased = true;
+      state.npcs[cfg.killNpcId].stonewalled = true;
+    }
+    if (cfg.grantClueId) {
+      state.clips.unshift({
+        id: `clip_phase_${Date.now()}`,
+        text: cfg.addBriefingNote || cfg.modalBody,
+        source: 'Breaking House Alarm',
+        clueId: cfg.grantClueId
+      });
+    }
+    state.currentAct = cfg.advanceToAct || 2;
+    currentCase.npcs.forEach((npc) => {
+      const ns = state.npcs[npc.id];
+      if (ns && !ns.deceased && npc.act2StartNode && npc.nodes[npc.act2StartNode]) {
+        ns.currentNode = npc.act2StartNode;
+        ns.stonewalled = false;
+        ns.patience = npc.maxPatience;
+        if (npc.nodes[npc.act2StartNode].reply) {
+          ns.lastReply = npc.nodes[npc.act2StartNode].reply;
+        }
+      }
+    });
+    saveState();
+
+    modalCard.innerHTML = `
+      <div class="outcome-badge" style="color:#a85656;margin-bottom:6px;">${escapeHtml(cfg.modalBadge || 'BREAKING DISPATCH')}</div>
+      <h2 class="modal-title">${escapeHtml(cfg.modalTitle)}</h2>
+      <p class="modal-text">${escapeHtml(cfg.modalBody)}</p>
+      <button id="modal-phase-ack" class="primary-btn">Inspect Phase 2 Briefing</button>
+    `;
+    modalOverlay.classList.remove('hidden');
+    document.getElementById('modal-phase-ack').addEventListener('click', () => {
+      closeModal();
+      activeNpcId = null;
+      activeTab = 'briefing';
+      render();
+    });
+  }
+
+  function triggerMidGameInterrupt(cfg) {
+    state.interruptFired = true;
+    if (cfg.killNpcId && state.npcs[cfg.killNpcId]) {
+      state.npcs[cfg.killNpcId].deceased = true;
+      state.npcs[cfg.killNpcId].stonewalled = true;
+    }
+    if (cfg.grantClueId) {
+      state.clips.unshift({
+        id: `clip_dispatch_${Date.now()}`,
+        text: cfg.addBriefingNote || cfg.modalBody,
+        source: 'Breaking Dispatch',
+        clueId: cfg.grantClueId
+      });
+    }
+    saveState();
+
+    modalCard.innerHTML = `
+      <div class="outcome-badge" style="color:#a85656;margin-bottom:6px;">BREAKING DISPATCH</div>
+      <h2 class="modal-title">${escapeHtml(cfg.modalTitle)}</h2>
+      <p class="modal-text">${escapeHtml(cfg.modalBody)}</p>
+      <button id="modal-dispatch-ack" class="primary-btn">Proceed to Precinct Review</button>
+    `;
+    modalOverlay.classList.remove('hidden');
+    document.getElementById('modal-dispatch-ack').addEventListener('click', () => {
+      closeModal();
+      if (currentCase.act1CloseFork) {
+        openAct1CloseForkModal();
+      } else {
+        render();
+      }
+    });
+  }
+
+  function openAct1CloseForkModal() {
+    const fork = currentCase.act1CloseFork;
+    if (!fork) return;
+    modalCard.innerHTML = `
+      <div class="outcome-badge" style="color:#b8955a;margin-bottom:6px;">PRECINCT DECISION</div>
+      <h2 class="modal-title">${escapeHtml(fork.title)}</h2>
+      <p class="modal-text">${escapeHtml(fork.body)}</p>
+      <button id="btn-fork-refuse" class="primary-btn">Refuse Closure &amp; Pull Archives</button>
+      <button id="btn-fork-close" class="secondary-btn" style="border-color:#a85656;color:#d68a8a;">Sign Off &amp; Close Case</button>
+    `;
+    modalOverlay.classList.remove('hidden');
+
+    document.getElementById('btn-fork-close').addEventListener('click', () => {
+      closeModal();
+      state.verdict.status = 'failed';
+      state.verdict.failedReason = fork.badEndingBody;
+      markCaseFailed(currentCase.id);
+      activeTab = 'verdict';
+      saveState();
+      render();
+    });
+
+    document.getElementById('btn-fork-refuse').addEventListener('click', () => {
+      closeModal();
+      advanceToAct2();
+    });
+  }
+
+  function advanceToAct2() {
+    state.currentAct = 2;
+    state.archiveUnlocked = true;
+    currentCase.npcs.forEach((npc) => {
+      const ns = state.npcs[npc.id];
+      if (ns && !ns.deceased && npc.act2StartNode && npc.nodes[npc.act2StartNode]) {
+        ns.currentNode = npc.act2StartNode;
+        ns.stonewalled = false;
+        ns.patience = npc.maxPatience;
+        if (npc.nodes[npc.act2StartNode].reply) {
+          ns.lastReply = npc.nodes[npc.act2StartNode].reply;
+        }
+      }
+    });
+    activeNpcId = null;
+    activeTab = 'briefing';
+    saveState();
+    showToast('Act 2 Unlocked — Archive Pulled');
+    render();
+  }
+
+  function removeClip(clipId) {
+    state.clips = state.clips.filter((c) => c.id !== clipId);
+    saveState();
+    render();
+  }
+
+  // Silently check if an NPC has an available Notebook-triggered follow-up tree
+  function resolveActiveFollowUp(npc, npcState) {
+    const clues = getClippedClueIds();
+    if (npcState.activeFollowUpId) {
+      const existing = (npc.followUpTrees || []).find((f) => f.id === npcState.activeFollowUpId);
+      if (existing && !npcState.completedFollowUps.includes(existing.id)) {
+        return existing;
+      }
+      npcState.activeFollowUpId = null;
+      npcState.activeFollowUpNode = null;
+    }
+
+    const eligible = (npc.followUpTrees || []).find((f) => {
+      if (npcState.completedFollowUps.includes(f.id)) return false;
+      if (Array.isArray(f.requiredClueIds) && f.requiredClueIds.length > 0) {
+        return f.requiredClueIds.every((id) => clues.has(id));
+      }
+      return f.requiredClueId ? clues.has(f.requiredClueId) : false;
+    });
+    if (eligible) {
+      npcState.activeFollowUpId = eligible.id;
+      npcState.activeFollowUpNode = eligible.startNode;
+      saveState();
+      return eligible;
+    }
+    return null;
+  }
+
+  // Handle asking a question to an NPC
+  function askQuestion(npc, option) {
+    if (!Array.isArray(state.talkedToNpcs)) state.talkedToNpcs = [];
+    if (!state.talkedToNpcs.includes(npc.id)) {
+      state.talkedToNpcs.push(npc.id);
+    }
+    const npcState = state.npcs[npc.id];
+    const activeFu = resolveActiveFollowUp(npc, npcState);
+
+    if (activeFu) {
+      const nextNode = activeFu.nodes[option.next];
+      npcState.lastReply = nextNode.reply || getStonewallLine(npc);
+      npcState.lastClueId = nextNode.clueId || null;
+      npcState.activeFollowUpNode = option.next;
+
+      if (!nextNode.options || nextNode.options.length === 0) {
+        npcState.completedFollowUps.push(activeFu.id);
+        npcState.activeFollowUpId = null;
+        npcState.activeFollowUpNode = null;
+      }
+      saveState();
+      render();
+      if (option.armVerdictInterrupt && currentCase.onVerdictInterrupt && !state.interruptFired) {
+        state.verdictInterruptArmed = true;
+        saveState();
+        showToast('Open Verdict tab to flag Tariq Mansour');
+      }
+      if (option.triggerFork && currentCase.act1CloseFork && state.currentAct === 1) {
+        openAct1CloseForkModal();
+      }
+      return;
+    }
+
+    if (npcState.stonewalled) {
+      npcState.lastReply = getStonewallLine(npc);
+      npcState.lastClueId = null;
+      saveState();
+      render();
+      return;
+    }
+
+    if (npc.behavior === 'no_repeat') {
+      const topic = option.topic || option.id;
+      if (npcState.askedTopics.includes(topic)) {
+        npcState.stonewalled = true;
+        npcState.lastReply = getStonewallLine(npc);
+        npcState.lastClueId = null;
+        saveState();
+        render();
+        return;
+      }
+      npcState.askedTopics.push(topic);
+    } else {
+      const cost = typeof option.patienceCost === 'number' ? option.patienceCost : 1;
+      npcState.patience = Math.max(0, npcState.patience - cost);
+    }
+
+    const nextNode = npc.nodes[option.next];
+    npcState.currentNode = option.next;
+    npcState.lastReply = nextNode.reply || getStonewallLine(npc);
+    npcState.lastClueId = nextNode.clueId || null;
+
+    if (
+      (npc.behavior !== 'no_repeat' && npcState.patience <= 0) ||
+      !nextNode.options ||
+      nextNode.options.length === 0
+    ) {
+      npcState.stonewalled = true;
+    }
+
+    saveState();
+    render();
+  }
+
+  function getStonewallLine(npc) {
+    if (state && (state.currentAct || 1) >= 2 && npc.act2StonewallLine) {
+      return npc.act2StonewallLine;
+    }
+    return npc.stonewallLine;
+  }
+
+  function getStonewallQuestions(npc) {
+    if (state && (state.currentAct || 1) >= 2 && Array.isArray(npc.act2StonewallQuestions)) {
+      return npc.act2StonewallQuestions;
+    }
+    return npc.stonewallQuestions || [];
+  }
+
+  function askStonewallLoop(npc) {
+    const npcState = state.npcs[npc.id];
+    npcState.lastReply = getStonewallLine(npc);
+    npcState.lastClueId = null;
+    saveState();
+    render();
+  }
+
+  // Rendering Views
+  function renderBriefing() {
+    const b =
+      currentCase.multiAct && currentCase.briefingsByAct
+        ? currentCase.briefingsByAct[String(state.currentAct || 1)] || currentCase.briefing
+        : currentCase.briefing;
+    const evHtml = b.evidence
+      .map((ev) => {
+        const clipped = isTextClipped(`${ev.title}: ${ev.summary}`, 'Crime Scene Briefing');
+        return `
+          <button class="evidence-item ${clipped ? 'clipped' : ''}" data-ev-id="${ev.id}">
+            <div class="evidence-header">
+              <span class="evidence-title">${escapeHtml(ev.title)}</span>
+              <span class="clip-tag">${clipped ? 'Saved' : 'Tap to Note'}</span>
+            </div>
+            <p class="evidence-summary">${escapeHtml(ev.summary)}</p>
+          </button>
+        `;
+      })
+      .join('');
+
+    mainView.innerHTML = `
+      <div class="section-label">Incident Summary — ${escapeHtml(b.location)}</div>
+      <div class="dossier-card">
+        <div class="briefing-row">
+          <div class="briefing-key">Victim</div>
+          <div class="briefing-val">${escapeHtml(b.victim)}</div>
+        </div>
+        <div class="briefing-row">
+          <div class="briefing-key">Discovery</div>
+          <div class="briefing-val">${escapeHtml(b.discovery)}</div>
+        </div>
+        <div class="briefing-row">
+          <div class="briefing-key">Forensic Report</div>
+          <div class="briefing-val">${escapeHtml(b.forensics)}</div>
+        </div>
+        <div class="briefing-row">
+          <div class="briefing-key">Atmosphere Note</div>
+          <div class="briefing-val">${escapeHtml(b.atmosphere)}</div>
+        </div>
+      </div>
+
+      <div class="section-label">Preliminary Scene Evidence</div>
+      <p class="section-hint">Tap any evidence file to clip it into your Notebook. Not everything recovered at the scene is reliable.</p>
+      <div class="evidence-list">${evHtml}</div>
+      ${
+        state.archiveUnlocked && currentCase.archiveFile
+          ? (() => {
+              const af = currentCase.archiveFile;
+              const clippedAf = isTextClipped(`${af.title}: ${af.summary}`, 'Precinct Archive');
+              return `
+                <div class="section-label" style="margin-top:20px;">Unlocked Precinct Archive</div>
+                <button class="evidence-item archive-card ${clippedAf ? 'clipped' : ''}" id="btn-archive-clip">
+                  <div class="evidence-header">
+                    <span class="evidence-title">${escapeHtml(af.title)}</span>
+                    <span class="clip-tag">${clippedAf ? 'Saved' : 'Tap to Note'}</span>
+                  </div>
+                  <p class="evidence-summary">${escapeHtml(af.summary)}</p>
+                </button>
+              `;
+            })()
+          : ''
+      }
+      ${
+        currentCase.multiAct && state.interruptFired && state.currentAct === 1
+          ? `<button id="btn-open-fork-briefing" class="primary-btn" style="margin-top:16px;">Review Inspector Walsh's Closure Order</button>`
+          : ''
+      }
+    `;
+
+    const afBtn = document.getElementById('btn-archive-clip');
+    if (afBtn && currentCase.archiveFile) {
+      afBtn.addEventListener('click', () => {
+        const af = currentCase.archiveFile;
+        clipToNotebook(`${af.title}: ${af.summary}`, 'Precinct Archive', af.clueId);
+        renderBriefing();
+      });
+    }
+    const forkBtn = document.getElementById('btn-open-fork-briefing');
+    if (forkBtn) {
+      forkBtn.addEventListener('click', openAct1CloseForkModal);
+    }
+
+    mainView.querySelectorAll('.evidence-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ev = b.evidence.find((e) => e.id === btn.dataset.evId);
+        if (ev) {
+          clipToNotebook(`${ev.title}: ${ev.summary}`, 'Crime Scene Briefing', ev.clueId);
+          renderBriefing();
+        }
+      });
+    });
+  }
+
+  function renderPeopleList() {
+    const visibleNpcs = currentCase.npcs.filter((npc) => {
+      if (!Array.isArray(npc.availableInActs)) return true;
+      return npc.availableInActs.includes(state.currentAct || 1);
+    });
+    const cardsHtml = visibleNpcs
+      .map((npc) => {
+        const svg = SILHOUETTES[npc.silhouette] || SILHOUETTES.default;
+        const isDead = state.npcs[npc.id] && state.npcs[npc.id].deceased;
+        return `
+          <button class="npc-card ${isDead ? 'deceased' : ''}" data-npc-id="${npc.id}">
+            <div class="silhouette-frame">${svg}</div>
+            <div class="npc-info">
+              <div class="npc-name">
+                ${escapeHtml(npc.name)}
+                ${isDead ? '<span class="deceased-badge">DECEASED</span>' : ''}
+              </div>
+              ${renderDossierMeta(npc.dossier)}
+            </div>
+          </button>
+        `;
+      })
+      .join('');
+
+    mainView.innerHTML = `
+      <div class="section-label">Persons Connected to the Scene</div>
+      <p class="section-hint">Public records reflect only what authorities know. Official files never tell the whole story.</p>
+      <div class="npc-list">${cardsHtml}</div>
+    `;
+
+    mainView.querySelectorAll('.npc-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const nid = card.dataset.npcId;
+        if (state.npcs[nid] && state.npcs[nid].deceased) {
+          showToast('Deceased — past quotes remain in Notebook');
+          return;
+        }
+        activeNpcId = nid;
+        render();
+      });
+    });
+  }
+
+  function renderInterrogation(npcId) {
+    const npc = currentCase.npcs.find((n) => n.id === npcId);
+    if (!npc) {
+      activeNpcId = null;
+      renderPeopleList();
+      return;
+    }
+
+    const npcState = state.npcs[npc.id];
+    const activeFu = resolveActiveFollowUp(npc, npcState);
+    const svg = SILHOUETTES[npc.silhouette] || SILHOUETTES.default;
+    const clipped = isTextClipped(npcState.lastReply, npc.name);
+
+    let options = [];
+    let isLoopMode = false;
+
+    if (activeFu) {
+      const node = activeFu.nodes[npcState.activeFollowUpNode];
+      options = node ? node.options || [] : [];
+    } else if (!npcState.stonewalled) {
+      const node = npc.nodes[npcState.currentNode];
+      options = node ? node.options || [] : [];
+      if (options.length === 0) {
+        npcState.stonewalled = true;
+        isLoopMode = true;
+      }
+    } else {
+      isLoopMode = true;
+    }
+
+    const questionsHtml = isLoopMode
+      ? getStonewallQuestions(npc)
+          .map(
+            (q, idx) =>
+              `<button class="question-btn" data-loop-idx="${idx}">${escapeHtml(q)}</button>`
+          )
+          .join('')
+      : options
+          .map(
+            (opt, idx) =>
+              `<button class="question-btn" data-opt-idx="${idx}">${escapeHtml(opt.text)}</button>`
+          )
+          .join('');
+
+    mainView.innerHTML = `
+      <div class="back-row">
+        <button id="btn-back-people" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          All People
+        </button>
+      </div>
+
+      <div class="interrogation-header">
+        <div class="silhouette-frame large">${svg}</div>
+        <div class="npc-info">
+          <div class="npc-name">${escapeHtml(npc.name)}</div>
+          ${renderDossierMeta(npc.dossier)}
+        </div>
+      </div>
+
+      <div id="dialogue-card" class="dialogue-box ${clipped ? 'clipped' : ''}" role="button" tabindex="0">
+        <div class="dialogue-text">“${escapeHtml(npcState.lastReply)}”</div>
+        <div class="dialogue-footer">
+          <span>— ${escapeHtml(npc.name)}</span>
+          <span>${clipped ? 'Saved in Notebook' : 'Tap quote to save'}</span>
+        </div>
+      </div>
+
+      <div class="options-label">Questions</div>
+      <div class="question-list">${questionsHtml}</div>
+    `;
+
+    document.getElementById('btn-back-people').addEventListener('click', () => {
+      activeNpcId = null;
+      render();
+      checkPhaseInterrupt();
+    });
+
+    const dialogueCard = document.getElementById('dialogue-card');
+    dialogueCard.addEventListener('click', () => {
+      clipToNotebook(npcState.lastReply, npc.name, npcState.lastClueId);
+      renderInterrogation(npc.id);
+    });
+
+    if (isLoopMode) {
+      mainView.querySelectorAll('.question-btn').forEach((btn) => {
+        btn.addEventListener('click', () => askStonewallLoop(npc));
+      });
+    } else {
+      mainView.querySelectorAll('.question-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = options[Number(btn.dataset.optIdx)];
+          if (opt) askQuestion(npc, opt);
+        });
+      });
+    }
+  }
+
+  function renderNotebook() {
+    const clipsHtml =
+      state.clips.length === 0
+        ? `<div class="empty-state">No statements or evidence clipped yet.<br/>Tap any evidence card or NPC reply to save it here automatically.</div>`
+        : `<div class="clip-list">
+            ${state.clips
+              .map(
+                (clip) => `
+              <div class="clip-card">
+                <button class="clip-remove" data-clip-id="${clip.id}" aria-label="Remove note">&times;</button>
+                <div class="clip-quote">“${escapeHtml(clip.text)}”</div>
+                <div class="clip-source">— ${escapeHtml(clip.source)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>`;
+
+    mainView.innerHTML = `
+      <div class="section-label">Clipped Statements & Evidence (${state.clips.length})</div>
+      ${clipsHtml}
+
+      <div class="section-label">Detective's Scratchpad</div>
+      <p class="section-hint">Track contradictions, timelines, and theories. Saves automatically on your device.</p>
+      <textarea id="scratchpad-input" class="scratchpad" placeholder="Write your deductions here...">${escapeHtml(state.scratchpad)}</textarea>
+    `;
+
+    mainView.querySelectorAll('.clip-remove').forEach((btn) => {
+      btn.addEventListener('click', () => removeClip(btn.dataset.clipId));
+    });
+
+    const pad = document.getElementById('scratchpad-input');
+    pad.addEventListener('input', () => {
+      state.scratchpad = pad.value;
+      saveState();
+    });
+  }
+
+  function renderVerdict() {
+    const v = state.verdict;
+    const verdictData = currentCase.verdict;
+
+    if (v.status === 'solved') {
+      const arrestedNames = Array.isArray(verdictData.victims)
+        ? Array.from(new Set(verdictData.victims.map((x) => x.culpritId)))
+            .map((id) => {
+              const n = currentCase.npcs.find((x) => x.id === id);
+              return n ? n.name : id;
+            })
+            .join(' & ')
+        : Array.isArray(verdictData.culpritIds)
+          ? verdictData.culpritIds
+              .map((id) => {
+                const n = currentCase.npcs.find((x) => x.id === id);
+                return n ? n.name : id;
+              })
+              .join(' & ')
+          : (currentCase.npcs.find((n) => n.id === verdictData.culpritId) || { name: 'Culprit' }).name;
+      const timelineHtml = verdictData.solutionBreakdown
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join('');
+      mainView.innerHTML = `
+        <div class="outcome-card solved">
+          <div class="outcome-badge">Case Closed — Conviction Secured</div>
+          <h2 class="outcome-title">${escapeHtml(arrestedNames)} Arrested</h2>
+          <p class="section-hint" style="margin-bottom:0;">Every piece of the timeline aligned. Your deduction dismantled the staged evidence and exposed the true sequence of events.</p>
+          <ul class="timeline-list">${timelineHtml}</ul>
+        </div>
+        <button id="btn-replay" class="secondary-btn">Replay Case From Scratch</button>
+      `;
+      document.getElementById('btn-replay').addEventListener('click', confirmResetModal);
+      return;
+    }
+
+    if (v.status === 'failed') {
+      mainView.innerHTML = `
+        <div class="outcome-card failed">
+          <div class="outcome-badge">Case Dismissed — Wrong Submission</div>
+          <h2 class="outcome-title">Investigation Failed</h2>
+          <p class="section-hint" style="margin-bottom:0;">${escapeHtml(v.failedReason)}</p>
+        </div>
+        <p class="section-hint">The case has been closed due to an incorrect charge. To attempt this mystery again, restart the investigation from scratch.</p>
+        <button id="btn-restart-failed" class="primary-btn">Restart Case From Scratch</button>
+      `;
+      document.getElementById('btn-restart-failed').addEventListener('click', () => {
+        resetCurrentCase();
+      });
+      return;
+    }
+
+    if (currentCase.verdictMode === 'INTERCEPT_AMBUSH') {
+      if (state.currentAct < 2) {
+        mainView.innerHTML = `
+          <div class="outcome-card">
+            <div class="outcome-badge" style="color:#b8955a;">INTERCEPT LOCKED — ACT 1 IN PROGRESS</div>
+            <h2 class="outcome-title">Complete Act 1 First</h2>
+            <p class="section-hint" style="margin-bottom:0;">Investigate Beatrice Lin's death, clip the evidence, and report your prime suspect to Inspector Greg Walsh before filing a verdict.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const livingIds = v.culpritOrder.filter((id) => !(state.npcs[id] && state.npcs[id].deceased));
+      const livingPatsyIds = (v.patsyOrder || v.culpritOrder).filter((id) => !(state.npcs[id] && state.npcs[id].deceased));
+      const ambushStepper = `
+        <div class="verdict-stepper">
+          <div class="step-pill ${v.stage === 1 ? 'active' : v.stage > 1 ? 'done' : ''}">1. Killer</div>
+          <div class="step-pill ${v.stage === 2 ? 'active' : v.stage > 2 ? 'done' : ''}">2. Patsy</div>
+          <div class="step-pill ${v.stage === 3 ? 'active' : v.stage > 3 ? 'done' : ''}">3. Method</div>
+          <div class="step-pill ${v.stage === 4 ? 'active' : ''}">4. Ambush</div>
+        </div>
+        <div class="verdict-warning">Live Intercept Ambush: any wrong selection lets the killer finish staging the scene and vanish.</div>
+      `;
+
+      if (v.stage === 1) {
+        const html = livingIds.map((id) => {
+          const npc = currentCase.npcs.find((n) => n.id === id);
+          return `<button class="choice-item ${v.selectedCulprit === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(npc.name)}</button>`;
+        }).join('');
+        mainView.innerHTML = `${ambushStepper}<div class="section-label">Stage 1 — Identify the Real Killer</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedCulprit ? '' : 'disabled'}>Confirm Killer</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) => btn.addEventListener('click', () => { v.selectedCulprit = btn.dataset.val; saveState(); renderVerdict(); }));
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedCulprit === verdictData.culpritId) { v.stage = 2; saveState(); showToast('Killer locked. Who is the next patsy?'); renderVerdict(); }
+          else { v.status = 'failed'; v.failedReason = 'You targeted the wrong suspect. The real killer staged Mina Park\'s death and vanished.'; markCaseFailed(currentCase.id); saveState(); renderVerdict(); }
+        });
+        return;
+      }
+      if (v.stage === 2) {
+        const html = livingPatsyIds.map((id) => {
+          const npc = currentCase.npcs.find((n) => n.id === id);
+          return `<button class="choice-item ${v.selectedPatsy === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(npc.name)}</button>`;
+        }).join('');
+        mainView.innerHTML = `${ambushStepper}<div class="section-label">Stage 2 — Next Patsy to Save Tonight</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedPatsy ? '' : 'disabled'}>Confirm Patsy</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) => btn.addEventListener('click', () => { v.selectedPatsy = btn.dataset.val; saveState(); renderVerdict(); }));
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedPatsy === verdictData.correctPatsyId) { v.stage = 3; saveState(); showToast('Patsy confirmed. Identify the method.'); renderVerdict(); }
+          else { v.status = 'failed'; v.failedReason = 'You sent protection to the wrong person. The true patsy was staged before police arrived.'; markCaseFailed(currentCase.id); saveState(); renderVerdict(); }
+        });
+        return;
+      }
+      if (v.stage === 3) {
+        const html = v.motiveOrder.map((id) => {
+          const m = verdictData.motives.find((item) => item.id === id);
+          return `<button class="choice-item ${v.selectedMotive === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(m.text)}</button>`;
+        }).join('');
+        mainView.innerHTML = `${ambushStepper}<div class="section-label">Stage 3 — Exact Method &amp; Staging (10 Options)</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedMotive ? '' : 'disabled'}>Confirm Method</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) => btn.addEventListener('click', () => { v.selectedMotive = btn.dataset.val; saveState(); renderVerdict(); }));
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedMotive === verdictData.correctMethodId) { v.stage = 4; saveState(); showToast('Method confirmed. Set the ambush coordinates.'); renderVerdict(); }
+          else { v.status = 'failed'; v.failedReason = 'Your forensic brief was wrong, and the precinct stalled the raid until it was too late.'; markCaseFailed(currentCase.id); saveState(); renderVerdict(); }
+        });
+        return;
+      }
+      if (v.stage === 4) {
+        const html = v.procedureOrder.map((id) => {
+          const p = verdictData.procedures.find((item) => item.id === id);
+          return `<button class="choice-item ${v.selectedProcedure === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(p.text)}</button>`;
+        }).join('');
+        mainView.innerHTML = `${ambushStepper}<div class="section-label">Stage 4 — Intercept Location &amp; Time (10 Options)</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedProcedure ? '' : 'disabled'}>Launch Red-Handed Ambush</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) => btn.addEventListener('click', () => { v.selectedProcedure = btn.dataset.val; saveState(); renderVerdict(); }));
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedProcedure === verdictData.correctLocationId) { v.status = 'solved'; markCaseSolved(currentCase.id); saveState(); renderVerdict(); }
+          else { v.status = 'failed'; v.failedReason = 'The raid hit an empty address. At 9:32 PM across town, Noah Kells finished staging Mina Park and vanished.'; markCaseFailed(currentCase.id); saveState(); renderVerdict(); }
+        });
+        return;
+      }
+    }
+
+    if (currentCase.verdictMode === 'MULTI_VICTIM' && Array.isArray(verdictData.victims)) {
+      if (currentCase.multiAct && state.currentAct < 2) {
+        mainView.innerHTML = `
+          <div class="outcome-card">
+            <div class="outcome-badge" style="color:#b8955a;">VERDICT LOCKED — INVESTIGATION IN PROGRESS</div>
+            <h2 class="outcome-title">Continue Your Investigation First</h2>
+            <p class="section-hint" style="margin-bottom:0;">Question the household and clip the key forensic evidence before submitting your final verdict.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const vIdx = v.victimIndex || 0;
+      const totalVictims = verdictData.victims.length;
+      const activeV = verdictData.victims[vIdx];
+      const orders = (v.multiVictimOrders && v.multiVictimOrders[vIdx]) || {
+        culpritOrder: v.culpritOrder,
+        motiveOrder: activeV.motives.map((m) => m.id),
+        procedureOrder: activeV.procedures.map((p) => p.id)
+      };
+
+      const mvHeader = `
+        <div class="outcome-badge" style="color:#b8955a;margin-bottom:8px;">
+          VICTIM ${vIdx + 1} OF ${totalVictims} — ${escapeHtml(activeV.victimName)}
+        </div>
+        <div class="verdict-stepper">
+          <div class="step-pill ${v.stage === 1 ? 'active' : v.stage > 1 ? 'done' : ''}">1. Culprit</div>
+          <div class="step-pill ${v.stage === 2 ? 'active' : v.stage > 2 ? 'done' : ''}">2. Motive</div>
+          <div class="step-pill ${v.stage === 3 ? 'active' : ''}">3. Procedure</div>
+        </div>
+        <div class="verdict-warning">Sudden-death multi-murder verdict: solve each victim's Culprit, Motive, and Procedure independently. Any single wrong pick fails the case.</div>
+      `;
+
+      if (v.stage === 1) {
+        const html = orders.culpritOrder
+          .map((id) => {
+            const npc = currentCase.npcs.find((n) => n.id === id);
+            return `<button class="choice-item ${v.selectedCulprit === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(npc.name)}</button>`;
+          })
+          .join('');
+        mainView.innerHTML = `${mvHeader}<div class="section-label">Stage 1 — Who Killed This Victim?</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedCulprit ? '' : 'disabled'}>Submit Culprit</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            v.selectedCulprit = btn.dataset.val;
+            saveState();
+            renderVerdict();
+          })
+        );
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedCulprit === activeV.culpritId) {
+            v.stage = 2;
+            saveState();
+            showToast('Culprit confirmed. State the motive.');
+            renderVerdict();
+          } else {
+            v.status = 'failed';
+            v.failedReason = `You indicted the wrong person for ${activeV.victimName}. The real killer escaped before warrants could be corrected.`;
+            markCaseFailed(currentCase.id);
+            saveState();
+            renderVerdict();
+          }
+        });
+        return;
+      }
+
+      if (v.stage === 2) {
+        const html = orders.motiveOrder
+          .map((id) => {
+            const m = activeV.motives.find((item) => item.id === id);
+            return `<button class="choice-item ${v.selectedMotive === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(m.text)}</button>`;
+          })
+          .join('');
+        mainView.innerHTML = `${mvHeader}<div class="section-label">Stage 2 — Motive (10 Options)</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedMotive ? '' : 'disabled'}>Submit Motive</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            v.selectedMotive = btn.dataset.val;
+            saveState();
+            renderVerdict();
+          })
+        );
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedMotive === activeV.correctMotiveId) {
+            v.stage = 3;
+            saveState();
+            showToast('Motive confirmed. Reconstruct the procedure.');
+            renderVerdict();
+          } else {
+            v.status = 'failed';
+            v.failedReason = `Your stated motive for ${activeV.victimName} collapsed under cross-examination.`;
+            markCaseFailed(currentCase.id);
+            saveState();
+            renderVerdict();
+          }
+        });
+        return;
+      }
+
+      if (v.stage === 3) {
+        const html = orders.procedureOrder
+          .map((id) => {
+            const p = activeV.procedures.find((item) => item.id === id);
+            return `<button class="choice-item ${v.selectedProcedure === id ? 'selected' : ''}" data-val="${id}">${escapeHtml(p.text)}</button>`;
+          })
+          .join('');
+        const isLast = vIdx + 1 >= totalVictims;
+        mainView.innerHTML = `${mvHeader}<div class="section-label">Stage 3 — Exact Procedure (10 Options)</div><div class="choice-list">${html}</div><button id="btn-submit-verdict" class="primary-btn" ${v.selectedProcedure ? '' : 'disabled'}>${isLast ? 'Submit Final Reconstruction' : `Confirm & Proceed to Victim ${vIdx + 2}`}</button>`;
+        mainView.querySelectorAll('.choice-item').forEach((btn) =>
+          btn.addEventListener('click', () => {
+            v.selectedProcedure = btn.dataset.val;
+            saveState();
+            renderVerdict();
+          })
+        );
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          if (v.selectedProcedure === activeV.correctProcedureId) {
+            if (!isLast) {
+              v.victimIndex = vIdx + 1;
+              v.stage = 1;
+              v.selectedCulprit = null;
+              v.selectedMotive = null;
+              v.selectedProcedure = null;
+              saveState();
+              showToast(`Murder #${vIdx + 1} solved! Now solve Murder #${vIdx + 2}.`);
+              renderVerdict();
+            } else {
+              v.status = 'solved';
+              markCaseSolved(currentCase.id);
+              saveState();
+              renderVerdict();
+            }
+          } else {
+            v.status = 'failed';
+            v.failedReason = `Your reconstruction for ${activeV.victimName} contradicted the forensic evidence. The defense dismantled the case.`;
+            markCaseFailed(currentCase.id);
+            saveState();
+            renderVerdict();
+          }
+        });
+        return;
+      }
+    }
+
+    if (currentCase.verdictMode === 'MULTI_CULPRIT') {
+      const multiStepper = `
+        <div class="verdict-stepper">
+          <div class="step-pill ${v.stage === 1 ? 'active' : v.stage > 1 ? 'done' : ''}">1. Culprits</div>
+          <div class="step-pill ${v.stage === 2 ? 'active' : v.stage > 2 ? 'done' : ''}">2. Motive</div>
+          <div class="step-pill ${v.stage === 3 ? 'active' : ''}">3. Procedure</div>
+        </div>
+        <div class="verdict-warning">Multi-Suspect Sudden-Death Verdict: select ALL true culprits (could be 1, 2, or 3 people). Any missing or wrong pick fails the case.</div>
+      `;
+
+      if (v.stage === 1) {
+        const picked = Array.isArray(v.selectedCulprits) ? v.selectedCulprits : [];
+        const choicesHtml = v.culpritOrder
+          .map((id) => {
+            const npc = currentCase.npcs.find((n) => n.id === id);
+            const isSel = picked.includes(id);
+            return `<button class="choice-item multi-item ${isSel ? 'selected' : ''}" data-val="${id}">
+              <span class="multi-check">${isSel ? '✓' : ''}</span>
+              <span>${escapeHtml(npc.name)}</span>
+            </button>`;
+          })
+          .join('');
+
+        mainView.innerHTML = `
+          ${multiStepper}
+          <div class="section-label">Stage 1 — Select All True Culprits (1–3)</div>
+          <div class="choice-list">${choicesHtml}</div>
+          <button id="btn-submit-verdict" class="primary-btn" ${picked.length > 0 ? '' : 'disabled'}>Submit Selected Culprit${picked.length > 1 ? 's' : ''} (${picked.length})</button>
+        `;
+
+        mainView.querySelectorAll('.choice-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.val;
+            if (!Array.isArray(v.selectedCulprits)) v.selectedCulprits = [];
+            const idx = v.selectedCulprits.indexOf(val);
+            if (idx >= 0) {
+              v.selectedCulprits.splice(idx, 1);
+            } else if (v.selectedCulprits.length < 3) {
+              v.selectedCulprits.push(val);
+            } else {
+              showToast('Maximum 3 suspects can be selected');
+            }
+            saveState();
+            renderVerdict();
+          });
+        });
+
+        document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+          const expected = (verdictData.culpritIds || []).slice().sort().join('|');
+          const actual = (v.selectedCulprits || []).slice().sort().join('|');
+          if (actual === expected) {
+            v.stage = 2;
+            saveState();
+            showToast('Culprits confirmed. State the motive.');
+            renderVerdict();
+          } else {
+            v.status = 'failed';
+            v.failedReason = 'Your indictment missed an accomplice or accused an innocent party. The case collapsed before warrants could be served.';
+            markCaseFailed(currentCase.id);
+            saveState();
+            renderVerdict();
+          }
+        });
+        return;
+      }
+      // Stages 2 & 3 fall through to standard Motive & Procedure below
+    }
+
+    const stepperHtml = `
+      <div class="verdict-stepper">
+        <div class="step-pill ${v.stage === 1 ? 'active' : v.stage > 1 ? 'done' : ''}">1. Culprit</div>
+        <div class="step-pill ${v.stage === 2 ? 'active' : v.stage > 2 ? 'done' : ''}">2. Motive</div>
+        <div class="step-pill ${v.stage === 3 ? 'active' : ''}">3. Procedure</div>
+      </div>
+      <div class="verdict-warning">Sudden-death verdict: submitting an incorrect selection at any stage immediately fails the case.</div>
+    `;
+
+    if (v.stage === 1) {
+      const choicesHtml = v.culpritOrder
+        .map((id) => {
+          const npc = currentCase.npcs.find((n) => n.id === id);
+          const selected = v.selectedCulprit === id;
+          return `<button class="choice-item ${selected ? 'selected' : ''}" data-val="${id}">${escapeHtml(npc.name)}</button>`;
+        })
+        .join('');
+
+      mainView.innerHTML = `
+        ${stepperHtml}
+        <div class="section-label">Stage 1 — Identify the Culprit</div>
+        <div class="choice-list">${choicesHtml}</div>
+        <button id="btn-submit-verdict" class="primary-btn" ${v.selectedCulprit ? '' : 'disabled'}>Submit Culprit</button>
+      `;
+
+      mainView.querySelectorAll('.choice-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          v.selectedCulprit = btn.dataset.val;
+          saveState();
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+        if (v.selectedCulprit === verdictData.culpritId) {
+          v.stage = 2;
+          saveState();
+          showToast('Culprit confirmed. State the motive.');
+          renderVerdict();
+        } else {
+          v.status = 'failed';
+          v.failedReason = 'You indicted the wrong person. The true culprit walked free before the warrant could be corrected.';
+          markCaseFailed(currentCase.id);
+          saveState();
+          renderVerdict();
+        }
+      });
+      return;
+    }
+
+    if (v.stage === 2) {
+      const choicesHtml = v.motiveOrder
+        .map((id) => {
+          const m = verdictData.motives.find((item) => item.id === id);
+          const selected = v.selectedMotive === id;
+          return `<button class="choice-item ${selected ? 'selected' : ''}" data-val="${id}">${escapeHtml(m.text)}</button>`;
+        })
+        .join('');
+
+      mainView.innerHTML = `
+        ${stepperHtml}
+        <div class="section-label">Stage 2 — Reason of Conviction (10 Options)</div>
+        <div class="choice-list">${choicesHtml}</div>
+        <button id="btn-submit-verdict" class="primary-btn" ${v.selectedMotive ? '' : 'disabled'}>Submit Motive</button>
+      `;
+
+      mainView.querySelectorAll('.choice-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          v.selectedMotive = btn.dataset.val;
+          saveState();
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+        if (v.selectedMotive === verdictData.correctMotiveId) {
+          v.stage = 3;
+          saveState();
+          showToast('Motive confirmed. Reconstruct the procedure.');
+          renderVerdict();
+        } else {
+          v.status = 'failed';
+          v.failedReason = 'Your stated motive collapsed under cross-examination. Without a proven reason of conviction, the prosecutor dropped the charge.';
+          markCaseFailed(currentCase.id);
+          saveState();
+          renderVerdict();
+        }
+      });
+      return;
+    }
+
+    if (v.stage === 3) {
+      const choicesHtml = v.procedureOrder
+        .map((id) => {
+          const p = verdictData.procedures.find((item) => item.id === id);
+          const selected = v.selectedProcedure === id;
+          return `<button class="choice-item ${selected ? 'selected' : ''}" data-val="${id}">${escapeHtml(p.text)}</button>`;
+        })
+        .join('');
+
+      mainView.innerHTML = `
+        ${stepperHtml}
+        <div class="section-label">Stage 3 — Exact Procedure of the Crime (10 Options)</div>
+        <div class="choice-list">${choicesHtml}</div>
+        <button id="btn-submit-verdict" class="primary-btn" ${v.selectedProcedure ? '' : 'disabled'}>Submit Final Reconstruction</button>
+      `;
+
+      mainView.querySelectorAll('.choice-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          v.selectedProcedure = btn.dataset.val;
+          saveState();
+          renderVerdict();
+        });
+      });
+
+      document.getElementById('btn-submit-verdict').addEventListener('click', () => {
+        if (v.selectedProcedure === verdictData.correctProcedureId) {
+          v.status = 'solved';
+          markCaseSolved(currentCase.id);
+          saveState();
+          renderVerdict();
+        } else {
+          v.status = 'failed';
+          v.failedReason = 'Your reconstruction of how the crime was committed contradicted the forensic evidence. The defense dismantled the case in court.';
+          markCaseFailed(currentCase.id);
+          saveState();
+          renderVerdict();
+        }
+      });
+    }
+  }
+
+  function render() {
+    if (!currentCase || !state) return;
+
+    bottomNav.querySelectorAll('.nav-item').forEach((item) => {
+      item.classList.toggle('active', item.dataset.tab === activeTab);
+    });
+
+    if (activeTab === 'briefing') {
+      renderBriefing();
+    } else if (activeTab === 'people') {
+      if (activeNpcId) {
+        renderInterrogation(activeNpcId);
+      } else {
+        renderPeopleList();
+      }
+    } else if (activeTab === 'notebook') {
+      renderNotebook();
+    } else if (activeTab === 'verdict') {
+      renderVerdict();
+    }
+  }
+
+  // Modals
+  function closeModal() {
+    modalOverlay.classList.add('hidden');
+  }
+
+  function openCaseSelectModal() {
+    const stats = getSeason1Stats();
+    const s2Unlocked = stats.allSolved;
+    const seasonCases = caseCatalog.filter((c) => (c.season || 1) === activeArchiveSeason);
+    const isViewingLockedS2 = activeArchiveSeason === 2 && !s2Unlocked;
+
+    const lockBannerHtml = isViewingLockedS2
+      ? `<div class="season-lock-banner">
+          <strong>Season 2 Locked</strong><br/>
+          Complete every case in Season 1 to unlock Season 2 (${stats.solved}/${stats.total} solved).
+        </div>`
+      : '';
+
+    const itemsHtml = seasonCases
+      .map((c) => {
+        const rec = stats.meta[c.id];
+        const tickHtml = renderTickBadge(rec);
+        const lockedClass = isViewingLockedS2 ? 'locked' : '';
+        return `
+          <button class="case-select-item ${lockedClass}" data-file="${c.file}" ${isViewingLockedS2 ? 'disabled' : ''}>
+            <div class="case-item-top">
+              <span style="font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#b8955a;">Case ${escapeHtml(c.number)} • ${escapeHtml(c.difficulty)}</span>
+              ${tickHtml}
+            </div>
+            <div style="font-family:Georgia,serif;font-size:16px;margin-bottom:2px;">${escapeHtml(c.title)}</div>
+            <div style="font-size:12.5px;color:#9aa0a8;">${escapeHtml(c.subtitle)}</div>
+          </button>
+        `;
+      })
+      .join('');
+
+    modalCard.innerHTML = `
+      <h2 class="modal-title">Case Archive</h2>
+      <div class="season-tabs">
+        <button class="season-tab ${activeArchiveSeason === 1 ? 'active' : ''}" data-season="1">
+          Season 1 <span class="season-count">(${stats.solved}/${stats.total})</span>
+        </button>
+        <button class="season-tab ${activeArchiveSeason === 2 ? 'active' : ''}" data-season="2">
+          ${s2Unlocked ? '' : '🔒 '}Season 2
+        </button>
+      </div>
+      <p class="modal-text" style="margin-bottom:12px;">
+        <span style="color:#4ade80;">✓</span> Solved &nbsp;•&nbsp; <span style="color:#4ade80;">✓✓</span> Solved First Try
+      </p>
+      ${lockBannerHtml}
+      ${itemsHtml}
+      <button id="modal-close-btn" class="secondary-btn">Close</button>
+    `;
+
+    modalOverlay.classList.remove('hidden');
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+
+    modalCard.querySelectorAll('.season-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeArchiveSeason = Number(tab.dataset.season);
+        openCaseSelectModal();
+      });
+    });
+
+    modalCard.querySelectorAll('.case-select-item:not(.locked)').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        closeModal();
+        await loadCaseFile(btn.dataset.file);
+      });
+    });
+  }
+
+  function confirmResetModal() {
+    modalCard.innerHTML = `
+      <h2 class="modal-title">Restart Investigation?</h2>
+      <p class="modal-text">This clears all clipped notes, scratchpad entries, interrogation progress, and reshuffles the verdict options for this case.</p>
+      <button id="modal-confirm-reset" class="primary-btn">Restart Case</button>
+      <button id="modal-cancel-reset" class="secondary-btn">Cancel</button>
+    `;
+    modalOverlay.classList.remove('hidden');
+    document.getElementById('modal-confirm-reset').addEventListener('click', () => {
+      closeModal();
+      resetCurrentCase();
+    });
+    document.getElementById('modal-cancel-reset').addEventListener('click', closeModal);
+  }
+
+  function resetCurrentCase() {
+    if (!currentCase) return;
+    state = createFreshState(currentCase);
+    activeNpcId = null;
+    activeTab = 'briefing';
+    saveState();
+    render();
+    showToast('Case restarted');
+  }
+
+  async function loadCaseFile(filePath) {
+    const res = await fetch(filePath, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`Failed to load ${filePath}`);
+    currentCase = await res.json();
+    state = loadState(currentCase);
+    activeNpcId = null;
+    activeTab = 'briefing';
+
+    document.getElementById('topbar-case-num').textContent = `CASE ${currentCase.number} • ${currentCase.difficulty.toUpperCase()}`;
+    document.getElementById('topbar-case-title').textContent = currentCase.title;
+    render();
+  }
+
+  // Event Listeners
+  bottomNav.querySelectorAll('.nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.tab;
+      if (targetTab === 'people' && activeTab === 'people') {
+        activeNpcId = null;
+      }
+      activeTab = targetTab;
+      render();
+      if (
+        targetTab === 'verdict' &&
+        currentCase &&
+        currentCase.onVerdictInterrupt &&
+        state &&
+        state.verdictInterruptArmed &&
+        !state.interruptFired
+      ) {
+        triggerMidGameInterrupt(currentCase.onVerdictInterrupt);
+      }
+      checkPhaseInterrupt();
+    });
+  });
+
+  document.getElementById('btn-cases').addEventListener('click', openCaseSelectModal);
+  document.getElementById('btn-reset').addEventListener('click', confirmResetModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  // PWA Install Prompt
+  const installBtn = document.getElementById('btn-install');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installBtn.classList.remove('hidden');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.classList.add('hidden');
+  });
+
+  // Service Worker Registration
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
+  }
+
+  // Boot
+  async function init() {
+    try {
+      const idxRes = await fetch('./cases/index.json', { cache: 'no-cache' });
+      const idxData = await idxRes.json();
+      caseCatalog = idxData.cases || [];
+      if (caseCatalog.length > 0) {
+        await loadCaseFile(caseCatalog[0].file);
+      }
+    } catch (err) {
+      mainView.innerHTML = `<div class="empty-state">Unable to load case files. If testing locally, serve this folder over HTTP or GitHub Pages.</div>`;
+    }
+  }
+
+  init();
+})();

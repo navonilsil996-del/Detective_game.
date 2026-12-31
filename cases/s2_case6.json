@@ -1,0 +1,848 @@
+{
+  "id": "S2_CASE_06_BANYAN",
+  "season": 2,
+  "number": "S2-06",
+  "title": "The Banyan House",
+  "subtitle": "Sen-Gupta Joint Family, Kolkata \u2014 Morning Conservatory",
+  "difficulty": "Brutal",
+  "multiAct": true,
+  "verdictMode": "MULTI_VICTIM",
+  "onPhaseInterrupt": {
+    "triggerClueId": "clue_s2c6_ph_swab",
+    "requireTalkedToNpcId": "nandini",
+    "killNpcId": "nandini",
+    "advanceToAct": 2,
+    "modalBadge": "BREAKING HOUSE ALARM \u2014 2:15 PM",
+    "modalTitle": "Scream Upstairs \u2014 Second Murder at Banyan House",
+    "modalBody": "A scream echoes down the mahogany staircase! Nandini Sen-Gupta (43) has just been found dead inside the freshly renovated, airtight upstairs Art Restoration Study\u2014bolted from the inside during her 1:30 PM nap. Her card is now marked DECEASED (your Phase-1 quotes remain in your Notebook). Check the updated Briefing and interrogate the family again.",
+    "addBriefingNote": "2:15 PM SECOND MURDER: Nandini Sen-Gupta found dead inside the locked upstairs Art Restoration Study (bolted from inside). Acute pulmonary edema, clean tox, normal O2 at 2:30 PM.",
+    "grantClueId": "clue_s2c6_murder2_alert"
+  },
+  "briefingsByAct": {
+    "1": {
+      "location": "Banyan House, Kolkata \u2014 8:00 AM",
+      "victim": "Harshvardhan Sen-Gupta (72), patriarch of the wealthy Sen-Gupta joint family.",
+      "discovery": "Found dead at 8:00 AM crushed beneath a 45 kg ancestral brass chandelier directly above his morning reading chair in the Conservatory. All family members were downstairs at breakfast at 8:00 AM.",
+      "forensics": "Instant cranial trauma. The 80-year-old braided hemp suspension rope snapped cleanly 10 feet up in the loft beam\u2014ZERO knife or saw marks; frayed ends look dark and powdery like natural antique dry rot.",
+      "atmosphere": "Every member of the joint family is hiding a secret. Speak with the household and examine the scene evidence carefully.",
+      "evidence": [
+        {
+          "id": "ev_s2c6_ph",
+          "title": "Frayed Hemp Rope pH Swab (pH 1.8)",
+          "summary": "A routine pH litmus swab on the dark, powdery frayed ends of the 80-year-old hemp chandelier rope reads pH 1.8 (strongly acidic), with zero knife or saw marks.",
+          "clueId": "clue_s2c6_ph_swab"
+        },
+        {
+          "id": "ev_s2c6_inverter",
+          "title": "Basement Inverter Sulfuric-Acid Bottle (-25 ml)",
+          "summary": "The basement inverter battery's concentrated sulfuric-acid top-up bottle is missing approximately 25 ml.",
+          "clueId": "clue_s2c6_inverter_acid"
+        },
+        {
+          "id": "ev_s2c6_gate",
+          "title": "Morning Gate & Call Logs (5:15\u20137:15 AM)",
+          "summary": "Raghav Sen-Gupta was on a logged international broker call from 5:15 to 6:00 AM. Aarohi Sen-Gupta arrived from her college hostel at 7:15 AM (verified by Uber receipt & gate log).",
+          "clueId": "clue_s2c6_morning_logs"
+        }
+      ]
+    },
+    "2": {
+      "location": "Banyan House, Kolkata \u2014 Phase 2 (2:15 PM Murder #2)",
+      "victim": "Victim #1: Harshvardhan Sen-Gupta (8:00 AM, Conservatory) | Victim #2: Nandini Sen-Gupta (43, found dead 2:15 PM inside the locked upstairs Art Restoration Study, bolted from inside during her 1:30 PM nap).",
+      "discovery": "Nandini's death looks like a freak severe attack of her chronic allergic asthma. Room air tested 100% normal oxygen when police broke the latch at 2:30 PM.",
+      "forensics": "Victim #2: Acute pulmonary edema & bronchial epithelial necrosis, clean toxicology, zero physical marks. Victim #1: 45 kg chandelier drop at 8:00 AM (pH 1.8 rope swab, -25 ml inverter acid).",
+      "atmosphere": "Do NOT assume both murders share the same killer or motive. Check alibis for BOTH 5:30 AM and 1:35 PM before opening the Dual Verdict.",
+      "evidence": [
+        {
+          "id": "ev_s2c6_ph_p2",
+          "title": "Murder #1: Rope pH 1.8 & Missing 25 ml Inverter Acid",
+          "summary": "Frayed hemp chandelier rope read pH 1.8 with zero cut marks; ~25 ml of concentrated sulfuric acid is missing from the basement inverter bottle.",
+          "clueId": "clue_s2c6_ph_swab"
+        },
+        {
+          "id": "ev_s2c6_mqtt",
+          "title": "Murder #2: Study UV-Ozone Unit LAN MQTT Log (1:35\u20132:05 PM)",
+          "summary": "The airtight Art Study's Wi-Fi commercial UV-Ozone mold-remediation unit logged a remote local-LAN MQTT command at 1:35 PM: 'ozone_shock: override_occupancy=true (1:35\u20132:05 PM)' followed by a 15-min catalytic scrub cycle (2:05\u20132:20 PM). Command originated from a biomedical engineering laptop MAC address connected from the courtyard.",
+          "clueId": "clue_s2c6_mqtt_log"
+        },
+        {
+          "id": "ev_s2c6_rubber",
+          "title": "Murder #2: Cracked Rubber Bands & Thunderstorm Odor",
+          "summary": "A faint bleach/thunderstorm odor clings to the Study's velvet drapes, and every natural rubber band on Nandini's desk has turned brittle and cracked overnight.",
+          "clueId": "clue_s2c6_cracked_rubber"
+        },
+        {
+          "id": "ev_s2c6_bank",
+          "title": "Murder #2: Medical Trust Bank Statements (Nandini's Desk)",
+          "summary": "Printed bank statements locked in Nandini's desk folder show \u20b93.2 Crore secretly drained from the Sen-Gupta family medical charity trust to an anonymous blackmail account\u2014with a sticky note in Nandini's handwriting: 'Hand to Detective after lunch.'",
+          "clueId": "clue_s2c6_trust_drain"
+        },
+        {
+          "id": "ev_s2c6_alibis_p2",
+          "title": "Afternoon Alibis (1:20\u20132:15 PM)",
+          "summary": "Kunal's phone & laptop sat untouched in the parlor with you from 1:20 to 2:15 PM (zero coding/MQTT skill). Raghav was locked in a loud meeting with the estate lawyer in the library from 1:20 to 2:10 PM. Aarohi sat alone in the courtyard with her laptop.",
+          "clueId": "clue_s2c6_afternoon_alibis"
+        }
+      ]
+    }
+  },
+  "briefing": {
+    "location": "Banyan House, Kolkata \u2014 8:00 AM",
+    "victim": "Harshvardhan Sen-Gupta (72).",
+    "discovery": "Found dead at 8:00 AM beneath a 45 kg brass chandelier.",
+    "forensics": "Instant cranial trauma; hemp rope snapped 10 feet up.",
+    "atmosphere": "Investigate Banyan House.",
+    "evidence": []
+  },
+  "npcs": [
+    {
+      "id": "kunal",
+      "name": "Kunal Sen-Gupta",
+      "silhouette": "kunal",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "39, Male \u2022 5'10\" \u2022 172 lbs",
+        "occupation": "Current: Heritage Architect (Younger Son) \u2022 Prior: Restoration Planner",
+        "record": "Record: None \u2022 Official Debt: $40,000",
+        "attire": "Wearing: Charcoal cotton kurta, dark Nehru vest, black trousers, leather sandals"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm an architect, Detective\u201480-year-old hemp rots in Kolkata humidity. Speak to our family solicitor.",
+      "stonewallQuestions": [
+        "Walk me through your morning again.",
+        "Are you sure you didn't go to the basement at 5:30 AM?"
+      ],
+      "openingLine": "A tragic structural failure, Detective. That ancestral brass chandelier hung on 80-year-old hemp rope\u2014I told Baba twice this monsoon that antique dry rot would snap it.",
+      "startNode": "start",
+      "act2StartNode": "act2_start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ksg_morning",
+              "text": "Walk me through your morning before breakfast at 8:00 AM.",
+              "next": "morning_fuzzy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_ksg_disinherit",
+              "text": "Was Harshvardhan planning to disinherit you at 10:00 AM over a forged \u20b914 Crore orchard mortgage?",
+              "next": "disinherit_cold",
+              "patienceCost": 2
+            },
+            {
+              "id": "q_ksg_others",
+              "text": "Who else in this house had a bitter dispute with Harshvardhan?",
+              "next": "others_deflect",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "morning_fuzzy": {
+          "reply": "I was up early sketching elevation drawings in my studio, came down to the dining room before eight, and sat right beside everyone at breakfast when the chandelier crashed. Nobody was up in that ten-foot loft beam at 8:00 AM.",
+          "options": [
+            {
+              "id": "q_ksg_others_2",
+              "text": "Did anyone argue with your father this morning?",
+              "next": "others_deflect",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "disinherit_cold": {
+          "reply": "Family property disputes stay inside the family, Detective. Even if Baba and I disagreed over the orchard land, I was sitting at the breakfast table in front of six witnesses when that rope gave out.",
+          "options": []
+        },
+        "others_deflect": {
+          "reply": "Raghav lost crores in F&O trading and begged Baba for a bailout last night; Maa argued with him at 7:45; and Nandini was terrified Baba would call in her art-gallery loans. Take your pick.",
+          "options": []
+        },
+        "act2_start": {
+          "reply": "First Baba, and now Nandini?! Look\u2014my phone and laptop were sitting right on the parlor table in front of you from 1:20 to 2:15 PM, Detective, and I couldn't write a line of code or MQTT commands if my life depended on it!",
+          "options": [
+            {
+              "id": "q_ksg_a2_acid",
+              "text": "You didn't kill Nandini\u2014you were in the parlor with me. But at 5:30 AM you drew 25 ml of sulfuric acid from the basement inverter and soaked the conservatory hemp rope so acid hydrolysis snapped it at 8:00 AM, hiding your \u20b914 Cr forged orchard mortgage.",
+              "next": "a2_cornered",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "a2_cornered": {
+          "reply": "...Dry rot turns acidic in monsoon timber, Detective. You can't prove I climbed that loft beam at 5:30 AM. I won't say another word without counsel.",
+          "clueId": "clue_s2c6_kunal_cornered",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "aarohi",
+      "name": "Aarohi Sen-Gupta",
+      "silhouette": "aarohi",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "22, Female \u2022 5'4\" \u2022 118 lbs",
+        "occupation": "Current: Biomedical Engineering Grad Student (Raghav's Daughter) \u2022 Prior: Lab Fellow",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Dark grey oversized hoodie, black jeans, white sneakers, hair tie"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I'm still shaking, Detective\u2014I just got back from my hostel.",
+      "stonewallQuestions": [
+        "What time did you arrive from your hostel?"
+      ],
+      "openingLine": "I literally just got back from my college hostel at 7:15 AM, Detective! I barely even got to say good morning to Dadu before the chandelier fell.",
+      "startNode": "start",
+      "act2StartNode": "act2_start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_asg_arrival",
+              "text": "Verify your arrival time this morning.",
+              "next": "arrival_clear",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_asg_nandini",
+              "text": "How do you get along with your stepmother Nandini?",
+              "next": "nandini_sweet",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "arrival_clear": {
+          "reply": "My Uber dropped me at the front gate at 7:15 AM sharp\u2014the security guard logged me in and I have the trip receipt on my phone. I was miles away at my hostel all night.",
+          "clueId": "clue_s2c6_aarohi_715",
+          "options": [
+            {
+              "id": "q_asg_nandini_2",
+              "text": "How are things between you and Nandini?",
+              "next": "nandini_sweet",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "nandini_sweet": {
+          "reply": "We're polite to each other. She's mostly busy with her art gallery and her chronic asthma\u2014I stay out of the grown-ups' money fights.",
+          "options": []
+        },
+        "act2_start": {
+          "reply": "Oh God, Nandini's dead too?! Her asthma must have triggered inside that locked study\u2014I was sitting out in the open courtyard on my laptop from 1:20 PM straight through 2:15 PM! Half the staff saw me out there!",
+          "options": [
+            {
+              "id": "q_asg_a2_trust",
+              "text": "We found the family medical trust bank statements on Nandini's desk\u2014\u20b93.2 Crore drained to an anonymous blackmailer. Did someone catch you fabricating thesis data?",
+              "next": "a2_trust_defensive",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_asg_a2_roshni",
+              "text": "Did you see anyone go upstairs around 1:45 PM?",
+              "next": "a2_roshni_point",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "a2_roshni_point": {
+          "reply": "Actually, yes\u2014I saw Roshni Chachi sneaking down the upstairs corridor outside the Art Study around 1:45 PM looking panicked!",
+          "options": [
+            {
+              "id": "q_asg_a2_trust_2",
+              "text": "Forget Roshni\u2014explain the \u20b93.2 Crore drained from the family medical trust.",
+              "next": "a2_trust_defensive",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "a2_trust_defensive": {
+          "reply": "That's\u2014okay, someone was blackmailing me over my grad thesis dataset, and I panicked and moved \u20b93.2 Crore from the charity trust! Nandini confronted me at 12:30 PM and said she'd hand the statements to you after lunch\u2014but the Study was bolted from the INSIDE and I never left the courtyard!",
+          "clueId": "clue_s2c6_aarohi_motive",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_aarohi_mqtt",
+          "requiredClueIds": [
+            "clue_s2c6_mqtt_log",
+            "clue_s2c6_ozone_physics"
+          ],
+          "startNode": "fu_am_start",
+          "nodes": {
+            "fu_am_start": {
+              "options": [
+                {
+                  "id": "q_asg_fu_1",
+                  "text": "You didn't need to leave the courtyard. At 1:35 PM your engineering laptop sent a local-LAN MQTT command ('ozone_shock: override_occupancy=true') to the locked Study's UV-Ozone unit\u2014flooding it for 30 minutes and running a 15-min scrub cycle so the air tested normal while every rubber band on her desk cracked.",
+                  "next": "fu_am_ans1",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_am_ans1": {
+              "reply": "...I don't know how my laptop MAC address showed up on that broker, Detective. I want a lawyer right now.",
+              "clueId": "clue_s2c6_aarohi_cornered",
+              "options": []
+            }
+          }
+        }
+      ],
+      "act2StonewallLine": "I'm still shaking, Detective\u2014please leave me alone.",
+      "act2StonewallQuestions": [
+        "What time did you arrive from your hostel?",
+        "Where were you during Nandini's nap?"
+      ]
+    },
+    {
+      "id": "nandini",
+      "name": "Nandini Sen-Gupta",
+      "silhouette": "nandini",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "43, Female \u2022 5'6\" \u2022 126 lbs",
+        "occupation": "Current: Contemporary Art Dealer (Raghav's 2nd Wife) \u2022 Prior: Curator",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Deep navy silk saree, dark shawl, silver bangles"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "I'm exhausted and my asthma is flaring up, Detective. Let me rest in the Art Study after lunch and I'll hand you those bank statements.",
+      "stonewallQuestions": [
+        "Tell me again what you smelled at 5:40 AM."
+      ],
+      "openingLine": "Yes, Harshvardhan and I fought over my gallery loans yesterday, Detective\u2014everyone in this poisonous house fights over money. Ask what you need before lunch.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_nsg_morning",
+              "text": "Did you notice anything unusual in the house early this morning before breakfast?",
+              "next": "acid_fumes_clue",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_nsg_secrets",
+              "text": "Who in this house was Harshvardhan about to cut off today?",
+              "next": "kunal_forged_hint",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "acid_fumes_clue": {
+          "reply": "Actually, yes\u2014I woke up early around 5:40 AM for warm water and smelled sharp, choking battery-acid fumes drifting up from the basement stairs! Also, Detective, I'm not the one draining this family dry: I just printed bank statements proving someone in this house stole crores from the charity trust. I'm taking a short nap in the Art Study at 1:30 PM, and I'll hand you the folder right after.",
+          "clueId": "clue_s2c6_nandini_fumes",
+          "options": [
+            {
+              "id": "q_nsg_secrets_2",
+              "text": "Before you rest\u2014who was Harshvardhan planning to disinherit at 10:00 AM?",
+              "next": "kunal_forged_hint",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "kunal_forged_hint": {
+          "reply": "Kunal! Harshvardhan discovered yesterday that Kunal forged Devika's signature to mortgage Banyan House's ancestral orchard for \u20b914 Crore to cover failed real-estate bets. The lawyer was coming at 10:00 AM to disinherit him completely.",
+          "clueId": "clue_s2c6_kunal_motive",
+          "options": [
+            {
+              "id": "q_nsg_morning_2",
+              "text": "Did you see or smell anything strange early this morning?",
+              "next": "acid_fumes_clue",
+              "patienceCost": 0
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "raghav",
+      "name": "Raghav Sen-Gupta",
+      "silhouette": "raghav",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "46, Male \u2022 5'11\" \u2022 188 lbs",
+        "occupation": "Current: Managing Director, Sen-Gupta Textiles (Eldest Son) \u2022 Prior: Operations VP",
+        "record": "Record: None \u2022 Official Debt: $90,000",
+        "attire": "Wearing: Black tailored jacket, charcoal shirt, dark trousers, loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "Check my broker call logs, Detective. I'm done being treated like a suspect.",
+      "stonewallQuestions": [
+        "Where were you at 5:30 AM?"
+      ],
+      "openingLine": "I know how this looks, Detective\u2014I begged my father for a bailout last night and he refused. That doesn't mean I dropped a chandelier on him.",
+      "startNode": "start",
+      "act2StartNode": "act2_start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rsg_alibi1",
+              "text": "Where were you between 5:15 AM and 6:00 AM this morning?",
+              "next": "broker_alibi",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rsg_trading",
+              "text": "Tell me about your \u20b99 Crore F&O trading losses and who else Baba was cutting out.",
+              "next": "trading_and_kunal",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "broker_alibi": {
+          "reply": "Fine\u2014I lost \u20b99 Crore in F&O trading and tried to hide it. From 5:15 AM to 6:00 AM sharp I was on a logged international margin-call line with my Singapore broker\u2014check my phone records, I never left my bedroom.",
+          "clueId": "clue_s2c6_raghav_m1_alibi",
+          "options": [
+            {
+              "id": "q_rsg_trading_2",
+              "text": "Who else in this house was Harshvardhan planning to disinherit at 10:00 AM?",
+              "next": "trading_and_kunal",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "trading_and_kunal": {
+          "reply": "Kunal! Baba caught Kunal forging Maa's signature to mortgage the ancestral orchard for \u20b914 Crore\u2014he was disinheriting Kunal at 10:00 AM sharp. I only got lectured; Kunal was losing everything.",
+          "clueId": "clue_s2c6_kunal_motive",
+          "options": []
+        },
+        "act2_start": {
+          "reply": "My wife is dead?! Look\u2014yes, Nandini caught my affair yesterday and we fought bitterly, I admit it! But from 1:20 PM to 2:10 PM I was locked in a loud meeting with the estate lawyer in the library\u2014and I barely know how to send an email, let alone an MQTT command!",
+          "clueId": "clue_s2c6_raghav_m2_alibi",
+          "options": []
+        }
+      },
+      "followUpTrees": [],
+      "act2StonewallLine": "Check my broker call logs and ask the estate lawyer, Detective. I'm done being treated like a monster.",
+      "act2StonewallQuestions": [
+        "Where were you at 5:30 AM and 1:35 PM?"
+      ]
+    },
+    {
+      "id": "devika_sg",
+      "name": "Devika Sen-Gupta",
+      "silhouette": "devika_sg",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "66, Female \u2022 5'3\" \u2022 130 lbs",
+        "occupation": "Current: Family Matriarch \u2022 Prior: Philanthropist",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Muted maroon cotton saree, grey shawl, reading glasses"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "I have just lost my husband. Do not test my patience further.",
+      "stonewallQuestions": [
+        "Why did you argue with Harshvardhan at 7:45 AM?"
+      ],
+      "openingLine": "My husband is dead beneath an ancestral chandelier, Detective. Ask your questions with respect.",
+      "startNode": "start",
+      "act2StartNode": "act2_start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_dsg_745",
+              "text": "Staff heard you arguing fiercely with Harshvardhan at 7:45 AM near the Conservatory. Why?",
+              "next": "wildlife_will",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_dsg_accuse",
+              "text": "Did you sabotage the chandelier rope after that argument?",
+              "next": "regal_snap",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "wildlife_will": {
+          "reply": "Because I secretly willed my personal jewelry to a wildlife trust instead of my greedy sons. At sixty-six with arthritic knees, I certainly did not climb a ten-foot loft ladder\u2014unlike Kunal, who forged my signature on a \u20b914 Crore orchard mortgage.",
+          "clueId": "clue_s2c6_kunal_motive",
+          "options": []
+        },
+        "regal_snap": {
+          "reply": "How dare you! I can barely climb the porch steps, let alone a ten-foot loft beam. Leave me.",
+          "options": []
+        },
+        "act2_start": {
+          "reply": "Nandini was murdered in a room bolted from the inside? Only one person in this house understands smart-home protocols and medical equipment, Detective\u2014my granddaughter Aarohi installed that UV-Ozone unit's Wi-Fi app last month.",
+          "clueId": "clue_s2c6_aarohi_setup",
+          "options": []
+        }
+      },
+      "followUpTrees": [],
+      "act2StonewallLine": "I have buried my husband and my daughter-in-law in one day. Do not test my patience further."
+    },
+    {
+      "id": "roshni",
+      "name": "Roshni Sen-Gupta",
+      "silhouette": "roshni",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "36, Female \u2022 5'5\" \u2022 122 lbs",
+        "occupation": "Current: Botanical Illustrator (Kunal's Wife) \u2022 Prior: Textile Designer",
+        "record": "Record: None \u2022 Official Debt: $12,000",
+        "attire": "Wearing: Dark olive kurta, black leggings, flat sandals"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "I've told you everything I saw this morning, Detective. I was in the kitchen.",
+      "stonewallQuestions": [
+        "Did you see Kunal before breakfast?"
+      ],
+      "openingLine": "I'm still in shock about Baba, Detective. I was in the kitchen helping set breakfast at 8:00 AM.",
+      "startNode": "start",
+      "act2StartNode": "act2_start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_ros_morning",
+              "text": "Did you see Kunal between 5:30 AM and breakfast?",
+              "next": "kunal_gone",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "kunal_gone": {
+          "reply": "He wasn't in bed when I woke up at 5:30 AM\u2014he told me he was sketching in his studio, though his sandals smelled weirdly sharp like battery fluid when he came back upstairs.",
+          "clueId": "clue_s2c6_kunal_sandals",
+          "options": []
+        },
+        "act2_start": {
+          "reply": "I wasn't anywhere near the upstairs Art Study at 1:45 PM! I was downstairs in my sunroom painting!",
+          "options": [
+            {
+              "id": "q_ros_press_145",
+              "text": "Drop the lie, Roshni\u2014you were spotted sneaking down the upstairs corridor outside the Art Study at 1:45 PM.",
+              "next": "necklace_confess",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "necklace_confess": {
+          "reply": "...Alright, please don't tell Raghav! Yesterday I stole a \u20b960 Lakh antique necklace from Nandini's bedroom dresser in a panic over my debts. At 1:45 PM I snuck upstairs to slip it back into her bedroom before police searched the house! I never touched the locked Art Study door\u2014and I noticed a sharp thunderstorm/bleach smell leaking from under the Study door!",
+          "clueId": "clue_s2c6_roshni_necklace",
+          "options": []
+        }
+      },
+      "followUpTrees": [],
+      "act2StonewallLine": "I've told you the truth, Detective. I didn't touch Nandini!",
+      "act2StonewallQuestions": [
+        "Why were you in the upstairs corridor at 1:45 PM?"
+      ]
+    },
+    {
+      "id": "subrata",
+      "name": "Dr. Subrata Roy",
+      "silhouette": "subrata",
+      "availableInActs": [
+        1,
+        2
+      ],
+      "dossier": {
+        "vitals": "58, Male \u2022 5'8\" \u2022 168 lbs",
+        "occupation": "Current: Senior Physician & Forensic Consultant \u2022 Prior: Medical Examiner",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Grey tweed blazer, white shirt, dark trousers, spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "You already asked me that, Detective. I'm a family physician, not a parrot.",
+      "stonewallQuestions": [
+        "Explain the sulfuric acid hydrolysis again."
+      ],
+      "openingLine": "I've been the Sen-Gupta family physician for twenty years, Detective. Ask sharp forensic questions\u2014and please don't repeat yourself.",
+      "startNode": "start",
+      "act2StartNode": "act2_start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sr6_acid",
+              "text": "Explain the pH 1.8 reading on the frayed hemp chandelier rope\u2014with zero knife marks and 25 ml missing from the basement inverter acid bottle.",
+              "next": "acid_key",
+              "patienceCost": 0,
+              "topic": "acid"
+            },
+            {
+              "id": "q_sr6_rot",
+              "text": "Could 80-year-old hemp rope just snap from natural monsoon dry rot?",
+              "next": "rot_no",
+              "patienceCost": 0,
+              "topic": "rot"
+            }
+          ]
+        },
+        "acid_key": {
+          "reply": "Classic non-tech chemical timer: acid hydrolysis! Concentrated sulfuric acid from an inverter battery eats through hemp cellulose fibers in roughly 2.5 hours\u2014turning the ends dark and powdery just like antique dry rot, with zero cut marks. For it to snap at 8:00 AM, the killer had to soak that loft rope around 5:30 AM\u2014meaning anyone who arrived after 7:00 AM could NOT have killed Harshvardhan!",
+          "clueId": "clue_s2c6_acid_physics",
+          "options": []
+        },
+        "rot_no": {
+          "reply": "Natural dry rot never tests at pH 1.8! .",
+          "options": [
+            {
+              "id": "q_sr6_acid_2",
+              "text": "Explain the pH 1.8 rope swab and the missing 25 ml of inverter sulfuric acid.",
+              "next": "acid_key",
+              "patienceCost": 0,
+              "topic": "acid"
+            }
+          ]
+        },
+        "act2_start": {
+          "reply": "I think Nandini's death is NOT a natural asthma attack, Detective.",
+          "options": [
+            {
+              "id": "q_sr6_ozone",
+              "text": "Explain acute pulmonary edema with clean tox, normal oxygen at 2:30 PM, a thunderstorm odor on the drapes, and brittle cracked rubber bands on her desk.",
+              "next": "ozone_key",
+              "patienceCost": 0,
+              "topic": "ozone"
+            },
+            {
+              "id": "q_sr6_acid_a2",
+              "text": "Remind me\u2014how long does sulfuric acid take to snap a hemp rope?",
+              "next": "acid_key",
+              "patienceCost": 0,
+              "topic": "acid"
+            }
+          ]
+        },
+        "ozone_key": {
+          "reply": "High-concentration OZONE (O3) poisoning! A commercial UV-Ozone mold-remediation unit running for 30 minutes in an airtight room destroys bronchial tissue (causing fatal pulmonary edema mimicking asthma) and rapidly oxidizes natural rubber bands so they turn brittle and crack! Best of all for a killer: a 15-minute catalytic scrub decays O3 right back into normal breathable O2 within 20 minutes\u2014leaving zero chemical trace by 2:30 PM!",
+          "clueId": "clue_s2c6_ozone_physics",
+          "options": []
+        }
+      },
+      "followUpTrees": [],
+      "act2StonewallQuestions": [
+        "Explain the sulfuric acid hydrolysis again.",
+        "Explain the ozone shock again."
+      ]
+    }
+  ],
+  "verdict": {
+    "victims": [
+      {
+        "id": "v1_harshvardhan",
+        "victimName": "Murder #1 \u2014 Harshvardhan Sen-Gupta (8:00 AM)",
+        "culpritId": "kunal",
+        "correctMotiveId": "m1_1",
+        "correctProcedureId": "p1_1",
+        "motives": [
+          {
+            "id": "m1_1",
+            "text": "Stopping Harshvardhan from disinheriting Kunal at 10:00 AM over a \u20b914 Cr forged orchard-land mortgage"
+          },
+          {
+            "id": "m1_2",
+            "text": "Raghav eliminating his father for refusing to bail out his \u20b99 Cr F&O trading losses"
+          },
+          {
+            "id": "m1_3",
+            "text": "Devika silencing Harshvardhan after he threatened to block her wildlife-trust will"
+          },
+          {
+            "id": "m1_4",
+            "text": "Nandini eliminating Harshvardhan to stop him from calling in her art-gallery loans"
+          },
+          {
+            "id": "m1_5",
+            "text": "Aarohi killing her grandfather to hide her \u20b93.2 Cr charity-trust embezzlement"
+          },
+          {
+            "id": "m1_6",
+            "text": "Roshni killing Harshvardhan after he caught her stealing heirloom jewelry"
+          },
+          {
+            "id": "m1_7",
+            "text": "Kunal and Raghav conspiring to split Banyan House before the property audit"
+          },
+          {
+            "id": "m1_8",
+            "text": "Kunal and Aarohi conspiring to eliminate both Harshvardhan and Nandini"
+          },
+          {
+            "id": "m1_9",
+            "text": "Revenge by Dr. Subrata Roy over a suppressed medical negligence dispute"
+          },
+          {
+            "id": "m1_10",
+            "text": "Pure structural accident caused by 80-year-old antique hemp dry rot"
+          }
+        ],
+        "procedures": [
+          {
+            "id": "p1_1",
+            "text": "Kunal soaked the loft hemp rope in basement inverter sulfuric acid at 5:30 AM so acid hydrolysis snapped it at 8:00 AM with zero cut marks"
+          },
+          {
+            "id": "p1_2",
+            "text": "Kunal sawed 90% through the hemp rope at 5:30 AM and rubbed soot on the cut to mimic dry rot"
+          },
+          {
+            "id": "p1_3",
+            "text": "Raghav triggered a hidden remote release latch from the breakfast table at 8:00 AM"
+          },
+          {
+            "id": "p1_4",
+            "text": "Nandini poured household bleach onto the rope at 5:40 AM to weaken the fibers"
+          },
+          {
+            "id": "p1_5",
+            "text": "Aarohi used a heated nichrome wire via Wi-Fi to burn through the rope at 8:00 AM"
+          },
+          {
+            "id": "p1_6",
+            "text": "Devika loosened the loft ceiling hook bolts during her 7:45 AM argument"
+          },
+          {
+            "id": "p1_7",
+            "text": "Kunal tied a heavy ice block to the chandelier hook so it dropped once it melted"
+          },
+          {
+            "id": "p1_8",
+            "text": "Roshni sprayed corrosive art-restoration solvent on the chandelier chain at 7:30 AM"
+          },
+          {
+            "id": "p1_9",
+            "text": "Raghav bribed a servant to cut the rope from the loft during breakfast"
+          },
+          {
+            "id": "p1_10",
+            "text": "Natural monsoon humidity rotted the 80-year-old hemp rope spontaneously at 8:00 AM"
+          }
+        ]
+      },
+      {
+        "id": "v2_nandini",
+        "victimName": "Murder #2 \u2014 Nandini Sen-Gupta (2:15 PM)",
+        "culpritId": "aarohi",
+        "correctMotiveId": "m2_1",
+        "correctProcedureId": "p2_1",
+        "motives": [
+          {
+            "id": "m2_1",
+            "text": "Stopping Nandini from handing over bank statements exposing Aarohi's \u20b93.2 Cr charity-trust drain (thesis blackmail)"
+          },
+          {
+            "id": "m2_2",
+            "text": "Kunal silencing Nandini because she smelled sulfuric acid fumes near the basement stairs at 5:40 AM"
+          },
+          {
+            "id": "m2_3",
+            "text": "Raghav killing his wife after she caught his secret affair and threatened divorce"
+          },
+          {
+            "id": "m2_4",
+            "text": "Roshni killing Nandini after being caught stealing the \u20b960 Lakh antique necklace"
+          },
+          {
+            "id": "m2_5",
+            "text": "Aarohi killing Nandini to avenge her biological mother's memory"
+          },
+          {
+            "id": "m2_6",
+            "text": "Devika eliminating Nandini to stop her from selling ancestral Banyan House paintings"
+          },
+          {
+            "id": "m2_7",
+            "text": "Kunal and Aarohi conspiring so neither would be exposed by Nandini after lunch"
+          },
+          {
+            "id": "m2_8",
+            "text": "Dr. Subrata Roy silencing Nandini over a misprescribed asthma inhaler"
+          },
+          {
+            "id": "m2_9",
+            "text": "Collecting a \u20b910 Crore spousal life-insurance payout on Nandini"
+          },
+          {
+            "id": "m2_10",
+            "text": "Freak natural fatal asthma attack triggered by antique canvas dust"
+          }
+        ],
+        "procedures": [
+          {
+            "id": "p2_1",
+            "text": "Aarohi sent a local-LAN MQTT command ('override_occupancy=true') from the courtyard at 1:35 PM to run the Study's UV-Ozone unit + 15-min catalytic scrub"
+          },
+          {
+            "id": "p2_2",
+            "text": "Roshni slipped into the Study at 1:45 PM, swapped Nandini's asthma inhaler with saline, and bolted the door with a thread"
+          },
+          {
+            "id": "p2_3",
+            "text": "Kunal pumped carbon monoxide through the Study AC duct at 1:35 PM and vented the room at 2:10 PM"
+          },
+          {
+            "id": "p2_4",
+            "text": "Raghav hacked Nandini's smartwatch from the library to mute her asthma alert while sealing the vent"
+          },
+          {
+            "id": "p2_5",
+            "text": "Aarohi pumped liquid nitrogen into the locked Study from the attic pipe at 1:35 PM"
+          },
+          {
+            "id": "p2_6",
+            "text": "Roshni sprayed concentrated sulfuric acid fumes under the Study door at 1:45 PM"
+          },
+          {
+            "id": "p2_7",
+            "text": "Dr. Subrata Roy replaced Nandini's afternoon tea with an untraceable bronchoconstrictor"
+          },
+          {
+            "id": "p2_8",
+            "text": "Kunal manually flipped the UV-Ozone unit's wall switch before Nandini locked the door at 1:30 PM"
+          },
+          {
+            "id": "p2_9",
+            "text": "A faulty occupancy sensor accidentally triggered the UV-Ozone unit while Nandini napped"
+          },
+          {
+            "id": "p2_10",
+            "text": "Aarohi injected a paralytic via a hidden needle in Nandini's desk chair before lunch"
+          }
+        ]
+      }
+    ],
+    "motives": [],
+    "procedures": [],
+    "solutionBreakdown": [
+      "TWO UNRELATED KILLERS (ZERO COLLUSION) \u2014 Kunal Sen-Gupta committed Murder #1 (8:00 AM) and Aarohi Sen-Gupta committed Murder #2 (2:15 PM), each with an airtight alibi for the other's crime.",
+      "MURDER #1 (HARSHVARDHAN, 8:00 AM) \u2014 Facing 10:00 AM disinheritance over a \u20b914 Cr forged orchard mortgage, Kunal soaked the conservatory loft's 80-year-old hemp chandelier rope in 25 ml of basement inverter sulfuric acid at 5:30 AM. Acid hydrolysis snapped it at 8:00 AM with zero cut marks (exposed by the pH 1.8 swab and Nandini's 5:40 AM fumes observation).",
+      "MURDER #2 (NANDINI, 2:15 PM) \u2014 To stop Nandini from handing over bank statements exposing her \u20b93.2 Cr medical-trust drain (thesis blackmail), Aarohi sent a local-LAN MQTT command ('ozone_shock: override_occupancy=true') from her courtyard laptop at 1:35 PM to flood the locked Art Study with ozone and ran a 15-min catalytic scrub (exposed by cracked rubber bands, thunderstorm drape odor, and her laptop MAC address)."
+    ]
+  }
+}lytic scrub (exposed by cracked rubber bands, thunderstorm drape odor, and her laptop MAC address)."
+    ]
+  }
+}

@@ -2736,12 +2736,16 @@
   function openCaseSelectModal() {
     const s1 = getSeasonStats(1);
     const s2 = getSeasonStats(2);
+    const s3 = getSeasonStats(3);
+    const s4 = getSeasonStats(4);
     const s2Unlocked = s1.allSolved;
     const s3Unlocked = s2Unlocked && s2.allSolved;
+    const s4Unlocked = s3Unlocked && s3.allSolved;
     const seasonCases = caseCatalog.filter((c) => (c.season || 1) === activeArchiveSeason);
     const isViewingLockedS2 = activeArchiveSeason === 2 && !s2Unlocked;
     const isViewingLockedS3 = activeArchiveSeason === 3 && !s3Unlocked;
-    const isLockedView = isViewingLockedS2 || isViewingLockedS3;
+    const isViewingLockedS4 = activeArchiveSeason === 4 && !s4Unlocked;
+    const isLockedView = isViewingLockedS2 || isViewingLockedS3 || isViewingLockedS4;
 
     const lockBannerHtml = isViewingLockedS2
       ? `<div class="season-lock-banner">
@@ -2753,7 +2757,12 @@
             <strong>Season 3 Locked</strong><br/>
             Complete every case in Season 2 to unlock Season 3 (${s2.solved}/${s2.total} solved).
           </div>`
-        : '';
+        : isViewingLockedS4
+          ? `<div class="season-lock-banner">
+              <strong>Season 4 Locked</strong><br/>
+              Complete Season 3 (The Final Verdict) to unlock Season 4 (${s3.solved}/${s3.total} solved).
+            </div>`
+          : '';
 
     const itemsHtml = seasonCases
       .map((c) => {
@@ -2786,7 +2795,7 @@
           ${s3Unlocked ? '' : '🔒 '}Season 3
         </button>
         <button class="season-tab ${activeArchiveSeason === 4 ? 'active' : ''}" data-season="4">
-          Season 4 <span class="season-count">(${getSeasonStats(4).solved}/${getSeasonStats(4).total})</span>
+          ${s4Unlocked ? '' : '🔒 '}Season 4 <span class="season-count">(${s4.solved}/${s4.total})</span>
         </button>
       </div>
       <p class="modal-text" style="margin-bottom:12px;">

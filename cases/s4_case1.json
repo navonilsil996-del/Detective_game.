@@ -1,0 +1,598 @@
+{
+  "id": "S4_CASE_01_GHOSTS",
+  "season": 4,
+  "number": "S4-01",
+  "title": "The Fifty Ghosts",
+  "subtitle": "Eastern Bypass Tannery \u2014 20 Years Later",
+  "difficulty": "Brutal",
+  "verdictMode": "MULTI_CULPRIT",
+  "briefing": {
+    "location": "Abandoned Leather Tannery, Eastern Bypass, Kolkata \u2014 48 Hours Prior",
+    "victim": "Roxy Sen (32), high-profile bypass studio actress with dozens of bitter industry rivals and rumoured blackmail targets. Found dead inside an abandoned leather tannery off the EM Bypass.",
+    "discovery": "Zero CCTV at the tannery, zero eyewitnesses, and no murder weapon left behind. Inspector Subir Roy drove forty kilometers through a July squall to pull you out of twenty years of quiet retirement at the land-records office.",
+    "forensics": "Fatal assault and mutilation using heavy industrial leather-shears; standard blood/organ toxicology came back clean. The state forensic DNA panel recovered 48 distinct male DNA profiles across the scene swabs\u2014leading Lalbazar and the press to assume an untraceable fifty-man mob attack.",
+    "atmosphere": "Monsoon rain drums against the shutters. Fifty men do not keep a secret for forty-eight hours in Calcutta. When a crime scene screams mob, look for who needed a smokescreen.",
+    "evidence": [
+      {
+        "id": "ev_s4c1_dna",
+        "title": "State Forensic DNA Panel (48 Distinct Male Profiles)",
+        "summary": "Standard STR DNA extraction on the bypass tannery swabs flagged 48 separate male DNA profiles\u2014none matching any current police database entry. Standard extraction strips out non-DNA chemical buffers automatically.",
+        "clueId": "clue_s4c1_48_dna"
+      },
+      {
+        "id": "ev_s4c1_shears",
+        "title": "Tannery Scene Report (Clean Tox & Industrial Shears)",
+        "summary": "Wounds match heavy industrial leather-shears from the tannery floor. Standard toxicology was 100% clean. Zero footprints of a large crowd in the wet clay outside the single side gate.",
+        "clueId": "clue_s4c1_shears"
+      },
+      {
+        "id": "ev_s4c1_gate",
+        "title": "Ghosh Pictures Gate Register (Missing Sign-Out)",
+        "summary": "On the night of the murder, bodyguard Bhola Nath left the studio compound at 8:10 PM without signing the night gate register.",
+        "clueId": "clue_s4c1_gate_log"
+      },
+      {
+        "id": "ev_s4c1_cooler",
+        "title": "Studio Parking CCTV (9:15 PM Insulated Cooler Box)",
+        "summary": "Grainy exterior parking-lot footage at 9:15 PM shows a studio driver loading a white clinical-style insulated cooler box into the trunk of producer Vikramaditya Ghosh's sedan.",
+        "clueId": "clue_s4c1_cooler_cctv"
+      },
+      {
+        "id": "ev_s4c1_stub",
+        "title": "2019 New Empire Cinema Matinee Stub",
+        "summary": "A faded, dog-eared 2019 matinee ticket stub tucked beneath the glass blotter in Vikramaditya Ghosh's office, completely worn at the edges.",
+        "clueId": "clue_s4c1_cinema_stub"
+      }
+    ]
+  },
+  "npcs": [
+    {
+      "id": "vikram_ghosh",
+      "name": "Vikramaditya Ghosh",
+      "silhouette": "vikram_ghosh",
+      "dossier": {
+        "vitals": "48, Male \u2022 5'10\" \u2022 180 lbs",
+        "occupation": "Current: Film Producer, Ghosh Pictures \u2022 Prior: Studio Distributor",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Crisp charcoal safari jacket, white collared shirt, dark trousers, leather loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "[Dabs his forehead with a folded silk handkerchief] Kindly note I have cooperated fully, Detective. Direct any further questions to my High Court counsel.",
+      "stonewallQuestions": [
+        "Walk me through your evening two nights ago.",
+        "What was inside the insulated cooler box at 9:15 PM?"
+      ],
+      "openingLine": "[Adjusts a slightly crooked 2004 theater award behind his glass desk] Detective, kindly appreciate that I run a registered production house. Roxy was brilliant on camera and impossible off it\u2014a hundred men along the bypass had reason to resent her.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_vg_evening",
+              "text": "Walk me through your evening at the studio two nights ago.",
+              "next": "evening_smooth",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vg_enemies",
+              "text": "You mentioned a hundred men had reason to resent Roxy. Who specifically was hovering around her this week?",
+              "next": "jab_bhola",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vg_cooler",
+              "text": "Studio parking CCTV shows your driver loading a white insulated cooler box into your sedan at 9:15 PM. What was in it?",
+              "next": "cooler_excuse",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "evening_smooth": {
+          "reply": "[Pours himself a glass of mineral water without spilling a drop] I stayed in my editing suite reviewing rough cuts until late, then went straight home to Ballygunge. Tragic what happened at that tannery\u2014clearly the work of a furious mob.",
+          "options": [
+            {
+              "id": "q_vg_enemies_2",
+              "text": "Did anyone around the studio have a bitter falling-out with Roxy recently?",
+              "next": "jab_bhola",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_vg_cooler_2",
+              "text": "What was inside the white insulated cooler box your driver loaded into your trunk at 9:15 PM?",
+              "next": "cooler_excuse",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "jab_bhola": {
+          "reply": "[Smiles thinly, folding his silk handkerchief] Why are you wasting time in my air-conditioned cabin when you haven't pressed her bodyguard, Bhola Nath? That brute hovered outside her vanity van like a starving dog even after she docked his wages\u2014and two nights ago he slipped out of the studio compound without signing the night gate register.",
+          "clueId": "clue_s4c1_vikram_jab",
+          "options": [
+            {
+              "id": "q_vg_cooler_3",
+              "text": "Before I talk to Bhola\u2014explain the white insulated cooler box loaded into your sedan at 9:15 PM.",
+              "next": "cooler_excuse",
+              "patienceCost": 1
+            }
+          ]
+        },
+        "cooler_excuse": {
+          "reply": "[Chuckles dryly, gesturing toward an untouched tray of sweets] Chilled imported sandesh and champagne for a private distributor dinner, Detective. Surely a producer is allowed a picnic cooler in July humidity.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_vikram_glycerol",
+          "requiredClueIds": [
+            "clue_s4c1_glycerol",
+            "clue_s4c1_tapas_sale",
+            "clue_s4c1_blackmail_tape"
+          ],
+          "startNode": "fu_vg_start",
+          "nodes": {
+            "fu_vg_start": {
+              "options": [
+                {
+                  "id": "q_vg_confront",
+                  "text": "Drop the fifty-man mob story, Vikram. Roxy threatened to leak the uncut party tape and land-shell ledger tying you and Rajib Chatterjee together. Your driver paid \u20b950,000 to Tapas Mondal at the City Fertility & Bio-Bank for fifty discarded donor vials, loaded them in that insulated cooler box, and you doused the tannery scene\u2014forgetting that lab gas chromatography flags cryoprotectant glycerol in every single swab.",
+                  "next": "fu_vg_deny",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_vg_deny": {
+              "reply": "[Jaw tightens for a split second before his composed mask snaps back; he adjusts his cuffs] Laboratory contamination, Detective, and the panicked babbling of a broke lab cleaner and a bitter bodyguard. You have zero confession from me\u2014speak to my High Court counsel.",
+              "clueId": "clue_s4c1_vikram_cornered",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bhola_nath",
+      "name": "Bhola Nath",
+      "silhouette": "bhola_nath",
+      "dossier": {
+        "vitals": "38, Male \u2022 6'1\" \u2022 215 lbs",
+        "occupation": "Current: Personal Bodyguard \u2022 Prior: Akhara Wrestler",
+        "record": "Record: 1 Prior (Street Brawl, age 24) \u2022 Official Debt: $8,000",
+        "attire": "Wearing: Faded grey athletic vest, dark utility trousers, worn sandals, brass keychain on wrist"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "[Tears a soggy biscuit in half for the yellow street pup at his ankles] I told you what I know, Dada. Leave an old wrestler alone.",
+      "stonewallQuestions": [
+        "Why did you skip the studio gate register?",
+        "Who did Roxy argue with last week?"
+      ],
+      "openingLine": "[Sits on an overturned plastic crate behind the generator shed, stroking a thin yellow street pup; Roxy's old brass keychain hangs from his wrist] Another policeman? Sit down if you want, Dada, just don't step on the pup. Didi fed him every morning before shoot.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_bn_roxy",
+              "text": "I'm not here to bully you, Bhola. Tell me honestly what Roxy was like off-camera.",
+              "next": "roxy_human",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_bn_gate",
+              "text": "The studio gate register shows you left at 8:10 PM without signing out two nights ago. Where did you go?",
+              "next": "gate_alibi",
+              "patienceCost": 1
+            },
+            {
+              "id": "q_bn_accuse",
+              "text": "She docked your wages, you have a prior assault record, and you skipped the gate log. You snapped, didn't you?",
+              "next": "bhola_snap",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "roxy_human": {
+          "reply": "[Eyes reddening slightly; he adjusts the brass keychain on his wrist] Didi was no saint, Sahib\u2014she bled rich men dry because they treated her like dirt when she was nineteen and broke in Shyambazar. Took two spoons of sugar in her morning cha, snapped at everyone on set, and quietly paid every rupee of my mother's cataract surgery without telling a soul. Half the city hated her, yes\u2014not me.",
+          "options": [
+            {
+              "id": "q_bn_gate_2",
+              "text": "Then clear up the 8:10 PM missing sign-out on the studio gate register for me.",
+              "next": "gate_alibi",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "gate_alibi": {
+          "reply": "[Shrugs heavily] My younger sister's train from Burdwan pulled into Howrah Station at 8:45 PM in the downpour. I sprinted out the back lane without signing the register\u2014check Platform 9 CCTV and my auto fare receipt if you don't believe me.",
+          "clueId": "clue_s4c1_bhola_alibi",
+          "options": []
+        },
+        "bhola_snap": {
+          "reply": "[Knuckles whiten around the biscuit packet] Get out of my courtyard, Sahib! Didi paid for my mother's eyes\u2014I'm done talking to you!",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_bhola_friction",
+          "requiredClueId": "clue_s4c1_vikram_jab",
+          "startNode": "fu_bf_start",
+          "nodes": {
+            "fu_bf_start": {
+              "options": [
+                {
+                  "id": "q_bn_vikram_quote",
+                  "text": "Vikramaditya Ghosh just told me you hovered outside Roxy's vanity van like a starving dog after she docked your wages\u2014and pointed straight at your missing gate sign-out.",
+                  "next": "fu_bf_erupt",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_bf_erupt": {
+              "reply": "[Spits a sharp arc of red paan juice into the drainage ditch, rising to his full height] That perfumed snake Vikram is pointing at ME?! Listen, Dada\u2014last Tuesday I stood outside the makeup room while Didi was laughing on the phone with Vikram, telling him she kept the uncut backup tape and land-shell ledger of his private party with cabinet minister's nephew Rajib Chatterjee, and that the price had just doubled! And if you're really a detective, ask why Vikram's driver handed \u20b950,000 in cash to a night-shift lab tech at the City Fertility & Bio-Bank on Thursday night!",
+              "clueId": "clue_s4c1_bhola_biobank",
+              "extraClueId": "clue_s4c1_blackmail_tape",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rajib_chatterjee",
+      "name": "Rajib Chatterjee",
+      "silhouette": "rajib_chatterjee",
+      "dossier": {
+        "vitals": "35, Male \u2022 5'11\" \u2022 178 lbs",
+        "occupation": "Current: Real-Estate Financier (Cabinet Minister's Nephew) \u2022 Prior: Promoter",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Tailored navy linen jacket, open-collar white shirt, gold watch, loafers"
+      },
+      "behavior": "patience",
+      "maxPatience": 3,
+      "stonewallLine": "[Checks his gold watch impatiently] My uncle's office will hear about this harassment, Detective. We are finished.",
+      "stonewallQuestions": [
+        "Where were you two nights ago between 9:00 PM and midnight?"
+      ],
+      "openingLine": "[Leans back in a leather club chair, swirling an iced glass] I barely knew Roxy Sen\u2014invested a small sum in Ghosh Pictures last year, nothing more. Make this brief.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_rc_alibi",
+              "text": "Where were you two nights ago between 9:00 PM and midnight?",
+              "next": "alibi_sketchy",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_rc_vikram",
+              "text": "How close is your business relationship with producer Vikramaditya Ghosh?",
+              "next": "vikram_distance",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "alibi_sketchy": {
+          "reply": "[Stiffens slightly, avoiding eye contact] I was driving alone along the EM Bypass to clear my head after a family dinner\u2014no driver, no bodyguard. Is taking a solitary drive a crime now?",
+          "clueId": "clue_s4c1_rajib_alibi",
+          "options": [
+            {
+              "id": "q_rc_vikram_2",
+              "text": "And your dealings with Vikramaditya Ghosh?",
+              "next": "vikram_distance",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "vikram_distance": {
+          "reply": "Strictly arm's-length film financing. If Ghosh had messy personal disputes with his actresses, that is entirely his headache, not mine.",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_rajib_tape",
+          "requiredClueId": "clue_s4c1_blackmail_tape",
+          "startNode": "fu_rt_start",
+          "nodes": {
+            "fu_rt_start": {
+              "options": [
+                {
+                  "id": "q_rc_fu_tape",
+                  "text": "Drop the arm's-length act, Rajib. Roxy had an uncut party tape and an illegal land-shell ledger tying you and Vikram together\u2014and you have zero witnesses for the night she died on the bypass.",
+                  "next": "fu_rt_reply",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_rt_reply": {
+              "reply": "[Face drains of color; sets his glass down hard] ...Fine! Yes, she was bleeding us dry with that ledger\u2014my uncle's ministry would have collapsed! On Tuesday night I panicked and told Vikram to pay her whatever she demanded and make it disappear. I was driving alone because I was terrified\u2014I never stepped into a leather tannery, and I have never in my life paid a rupee to any fertility clinic!",
+              "clueId": "clue_s4c1_rajib_cleared_biobank",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tapas_mondal",
+      "name": "Tapas Mondal",
+      "silhouette": "tapas_mondal",
+      "dossier": {
+        "vitals": "36, Male \u2022 5'7\" \u2022 150 lbs",
+        "occupation": "Current: Night-Shift Lab Technician, City Fertility & Bio-Bank \u2022 Prior: Pathology Asst.",
+        "record": "Record: None \u2022 Official Debt: $24,000",
+        "attire": "Wearing: Pale blue lab coat over grey shirt, dark trousers, spectacles"
+      },
+      "behavior": "patience",
+      "maxPatience": 4,
+      "stonewallLine": "[Clicks his blue ballpoint pen rapidly] Sorry, sir, truly sorry\u2014as per records I have nothing more to add.",
+      "stonewallQuestions": [
+        "Explain the clinic's bio-waste disposal protocol."
+      ],
+      "openingLine": "[Hunched on a metal stool in the bleach-scented corridor, clicking a blue ballpoint pen\u2014click-click, click-click] Sorry, sir, truly sorry to keep you waiting. This is a private fertility bio-bank\u2014are you here for a routine municipal audit?",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_tm_routine",
+              "text": "Just checking night-shift records, Tapas. How does the clinic dispose of expired donor vials?",
+              "next": "routine_nervous",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_tm_accuse",
+              "text": "You helped stage a murder scene at the Eastern Bypass tannery, didn't you?",
+              "next": "tapas_panic",
+              "patienceCost": 3
+            }
+          ]
+        },
+        "routine_nervous": {
+          "reply": "[Wipes his palms on his pale blue lab coat] As per records, sir, expired liquid-nitrogen vials go into the yellow bio-waste thaw bin every Thursday night and are logged for morning incineration. Everything is strictly sealed\u2014sorry, sir, I really must get back to the freezer logs.",
+          "options": []
+        },
+        "tapas_panic": {
+          "reply": "[Drops his pen; it clatters across the linoleum] Murder?! No, no, sir, I have two daughters in college\u2014I don't know anything about any tannery! Please leave me alone!",
+          "options": []
+        }
+      },
+      "followUpTrees": [
+        {
+          "id": "fu_tapas_biobank",
+          "requiredClueId": "clue_s4c1_bhola_biobank",
+          "startNode": "fu_tb_start",
+          "nodes": {
+            "fu_tb_start": {
+              "options": [
+                {
+                  "id": "q_tm_fu_cash",
+                  "text": "Take a breath, Tapas\u2014I know you didn't kill anyone. Tell me quietly why Vikramaditya Ghosh's driver handed you \u20b950,000 in cash last Thursday night.",
+                  "next": "fu_tb_confess",
+                  "patienceCost": 0
+                }
+              ]
+            },
+            "fu_tb_confess": {
+              "reply": "[Voice cracks; stares at the floor, pen trembling in his fingers] Sorry, sir, truly sorry... my daughters' college fees were overdue, and Mr. Ghosh's studio driver swore they only needed expired, discarded donor vials from the bio-waste thaw bin for a medical-drama film prop! Fifty vials\u2014all marked for incineration anyway\u2014pooled into an insulated white cooler box! I swear on my children's heads I had zero idea anyone was going to be hurt!",
+              "clueId": "clue_s4c1_tapas_sale",
+              "options": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "subir_roy",
+      "name": "Inspector Subir Roy",
+      "silhouette": "subir_roy",
+      "dossier": {
+        "vitals": "41, Male \u2022 5'9\" \u2022 170 lbs",
+        "occupation": "Current: Inspector, Bypass Division (Lalbazar) \u2022 Prior: Sub-Inspector",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Damp khaki police uniform, fogged spectacles, black boots"
+      },
+      "behavior": "patience",
+      "maxPatience": 5,
+      "stonewallLine": "[Wipes his fogged spectacles with the hem of his khaki shirt] Friday evening, Dada\u2014that's all the time the Commissioner gave me.",
+      "stonewallQuestions": [
+        "Repeat the state forensics summary."
+      ],
+      "openingLine": "[Rainwater dripping from his collar onto the manila dossier] Kindly note I would never have disturbed twenty years of retirement if we weren't drowning, sir. Forty-eight DNA profiles, television vans outside Lalbazar, and zero leads. Our deal holds\u2014hand me the real killer by Friday and you get your off-the-books charter.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_sr_lab",
+              "text": "Did the state lab test the tannery swabs for anything besides standard STR DNA profiles?",
+              "next": "lab_rushed",
+              "patienceCost": 0
+            },
+            {
+              "id": "q_sr_tannery",
+              "text": "Could fifty men actually have entered that abandoned tannery without leaving a single track or rumor?",
+              "next": "tannery_doubt",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "lab_rushed": {
+          "reply": "[Sighs, rubbing his temples] No, sir\u2014the Commissioner demanded DNA counts within twelve hours for the press briefing. Standard extraction washes away all non-DNA residue automatically. If you want a deeper chemical screen on those swabs, you'll have to call your old forensic pathologist friend.",
+          "clueId": "clue_s4c1_rushed_lab",
+          "options": [
+            {
+              "id": "q_sr_tannery_2",
+              "text": "And the physical scene around the tannery gate?",
+              "next": "tannery_doubt",
+              "patienceCost": 0
+            }
+          ]
+        },
+        "tannery_doubt": {
+          "reply": "That's what's keeping me awake, sir. The outer yard was ankle-deep monsoon mud, yet we only found tire ruts from ONE sedan and footprints for maybe three men\u2014never fifty.",
+          "clueId": "clue_s4c1_three_men",
+          "options": []
+        }
+      },
+      "followUpTrees": []
+    },
+    {
+      "id": "meera_nair_s4",
+      "name": "Dr. Meera Nair",
+      "silhouette": "meera",
+      "dossier": {
+        "vitals": "54, Female \u2022 5'6\" \u2022 128 lbs",
+        "occupation": "Current: Senior Forensic Pathologist (Consulting) \u2022 Prior: Chief Medical Examiner",
+        "record": "Record: None \u2022 Official Debt: None",
+        "attire": "Wearing: Charcoal linen blazer, cream blouse, reading spectacles"
+      },
+      "behavior": "no_repeat",
+      "maxPatience": 99,
+      "stonewallLine": "[Sets her spectacles down sharply] Twenty years of retirement didn't cure you of repeating questions, Detective. Read your own Notebook.",
+      "stonewallQuestions": [
+        "Explain the cryoprotectant glycerol again."
+      ],
+      "openingLine": "[Faint rustle of lab printouts as rain drums against the window] Twenty years of silence, and you call me past midnight? Either you're dying or Lalbazar has embarrassed itself again. Ask sharp clinical questions\u2014and do not repeat yourself.",
+      "startNode": "start",
+      "nodes": {
+        "start": {
+          "options": [
+            {
+              "id": "q_mn_glycerol",
+              "text": "The state lab pulled 48 male DNA profiles from the tannery swabs but skipped chemical screening. What would a targeted gas-chromatography screen detect if those samples came from thawed fertility bio-bank vials instead of live attackers?",
+              "next": "glycerol_key",
+              "patienceCost": 0,
+              "topic": "glycerol"
+            },
+            {
+              "id": "q_mn_shears",
+              "text": "Could standard toxicology have missed a slow-acting sedative in Roxy's blood?",
+              "next": "tox_clean",
+              "patienceCost": 0,
+              "topic": "tox"
+            }
+          ]
+        },
+        "glycerol_key": {
+          "reply": "[Low, impressed hum; flips a fresh gas-chromatography sheet across the desk] Cryoprotectant glycerol\u2014and egg-yolk citrate buffer salts. Fertility clinics freeze donor samples in a glycerol-based cryoprotectant so the cells survive liquid nitrogen; natural human biological fluid contains ZERO laboratory-grade glycerol. Standard STR extraction washes it away unless someone tests for it. I just ran Subir's reserve tannery swabs\u2014every single one screamed positive for trace cryoprotectant glycerol. There was no fifty-man mob, Detective. Someone poured thawed bio-bank waste over the scene to manufacture forty-eight ghosts.",
+          "clueId": "clue_s4c1_glycerol",
+          "options": []
+        },
+        "tox_clean": {
+          "reply": "Her toxicology was clean\u2014the cause of death was blunt and sharp-force trauma from industrial shears. Stop chasing poisons and ask me what a targeted chemical screen can detect in those 48-profile DNA swabs.",
+          "options": [
+            {
+              "id": "q_mn_glycerol_2",
+              "text": "What would gas chromatography detect in those 48-profile swabs if they came from frozen fertility-bank vials?",
+              "next": "glycerol_key",
+              "patienceCost": 0,
+              "topic": "glycerol"
+            }
+          ]
+        }
+      },
+      "followUpTrees": []
+    }
+  ],
+  "verdict": {
+    "culpritIds": [
+      "vikram_ghosh"
+    ],
+    "correctMotiveId": "m1",
+    "correctProcedureId": "p1",
+    "motives": [
+      {
+        "id": "m1",
+        "text": "Silencing Roxy after she threatened to leak the uncut party tape and illegal land-shell ledger tying Vikram and cabinet minister's nephew Rajib Chatterjee together"
+      },
+      {
+        "id": "m2",
+        "text": "Rajib Chatterjee eliminating Roxy alone on the bypass to protect his uncle's ministry from the blackmail ledger"
+      },
+      {
+        "id": "m3",
+        "text": "Vikram and Rajib conspiring together to buy fertility-bank vials and stage the tannery scene"
+      },
+      {
+        "id": "m4",
+        "text": "Bhola Nath snapping in a jealous rage after Roxy docked his wages and humiliated him outside her vanity van"
+      },
+      {
+        "id": "m5",
+        "text": "Tapas Mondal murdering Roxy to stop her from exposing his illegal donor-vial sales at the bio-bank"
+      },
+      {
+        "id": "m6",
+        "text": "Revenge by 48 rival bypass fixers and studio insiders whom Roxy had blackmailed over three years"
+      },
+      {
+        "id": "m7",
+        "text": "Vikram eliminating Roxy to collect a \u20b920 Crore studio production-insurance payout on her unfinished film"
+      },
+      {
+        "id": "m8",
+        "text": "Inspector Subir Roy covering up a secret personal affair with Roxy before the press exposed him"
+      },
+      {
+        "id": "m9",
+        "text": "Vikram and Bhola conspiring to split Roxy's hidden blackmail fortune and blame Rajib Chatterjee"
+      },
+      {
+        "id": "m10",
+        "text": "A random street-gang robbery inside the abandoned tannery completely unrelated to Ghosh Pictures"
+      }
+    ],
+    "procedures": [
+      {
+        "id": "p1",
+        "text": "Vikram paid \u20b950,000 to Bio-Bank tech Tapas for 50 discarded frozen donor vials (loaded in an insulated cooler box at 9:15 PM), had Roxy murdered at the tannery with hired thugs using leather-shears, and doused the scene with thawed vials (exposed by trace cryoprotectant glycerol)"
+      },
+      {
+        "id": "p2",
+        "text": "Vikram recruited 48 dockyard workers via cash envelopes to stage an untraceable mob assault at the tannery"
+      },
+      {
+        "id": "p3",
+        "text": "Rajib Chatterjee intercepted Roxy on the EM Bypass during his solitary drive, killed her with leather-shears, and bribed the state forensics lab to copy-paste 48 random DNA profiles"
+      },
+      {
+        "id": "p4",
+        "text": "Bhola Nath skipped the 8:10 PM gate register, murdered Roxy at the tannery with shears, and poured stolen clinic waste over the scene to frame Vikram"
+      },
+      {
+        "id": "p5",
+        "text": "Tapas Mondal injected Roxy with lethal cryoprotectant glycerol inside the bio-bank and dumped her body at the abandoned tannery"
+      },
+      {
+        "id": "p6",
+        "text": "Vikram poisoned Roxy's two-sugar morning cha at the studio before staging a fake shear mutilation alone"
+      },
+      {
+        "id": "p7",
+        "text": "Vikram and Rajib used synthetic lab-printed DNA spray ordered from overseas to fool the state forensic panel"
+      },
+      {
+        "id": "p8",
+        "text": "A genuine 48-man syndicate assault where every attacker wore nitrile gloves and walked in single file to leave only three footprints"
+      },
+      {
+        "id": "p9",
+        "text": "Bhola and Tapas conspired to frame Vikram by loading an insulated cooler box into Vikram's trunk on studio CCTV"
+      },
+      {
+        "id": "p10",
+        "text": "Roxy was killed accidentally during a blackmail scuffle with Rajib Chatterjee, and Inspector Subir Roy staged the tannery swabs to stall the Commissioner"
+      }
+    ],
+    "solutionBreakdown": [
+      "THE ILLUSION OF FIFTY GHOSTS \u2014 No 50-man mob ever existed. Muddy tracks at the tannery gate showed only one sedan and three men, and Dr. Meera Nair's gas-chromatography screen detected trace cryoprotectant glycerol and egg-yolk citrate buffer salts in every single swab\u2014proving all 48 DNA profiles came from thawed clinical fertility-bank vials.",
+      "CROSS-SUSPECT FRICTION & MOTIVE \u2014 When Vikramaditya Ghosh tried to deflect blame onto bodyguard Bhola Nath (who was cleared by Howrah Station Platform 9 CCTV), Bhola erupted and exposed both Roxy's Tuesday blackmail call (the uncut party tape and land-shell ledger involving Vikram and Rajib Chatterjee) and Vikram's \u20b950,000 cash payment to the City Fertility & Bio-Bank.",
+      "THE COMEBACK CHARTER \u2014 Unwitting lab tech Tapas Mondal confirmed Vikram's driver bought 50 discarded bio-waste vials packed into the exact white insulated cooler box caught on 9:15 PM studio parking CCTV. Vikramaditya Ghosh was arrested without confessing; Inspector Subir Roy delivered your off-the-books private-investigator charter\u2014launching your new career twenty years after Courtroom 1."
+    ]
+  }
+}

@@ -188,6 +188,15 @@
       "subtitle": "Presidency Lockup \u2192 Calcutta High Court (10-Act Novel)",
       "difficulty": "Unsolvable",
       "file": "./cases/s3_final_verdict.json"
+    },
+    {
+      "id": "S4_CASE_01_GHOSTS",
+      "season": 4,
+      "number": "S4-01",
+      "title": "The Fifty Ghosts",
+      "subtitle": "Eastern Bypass Tannery \u2014 20 Years Later",
+      "difficulty": "Brutal",
+      "file": "./cases/s4_case1.json"
     }
   ]
 }

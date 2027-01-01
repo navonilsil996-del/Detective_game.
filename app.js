@@ -64,6 +64,60 @@
       .annoy-pip.lit { background: #e06c75; }
       .rec-timer-bar { height: 6px; background: #2a2f3a; border-radius: 99px; overflow: hidden; margin: 12px 0; }
       .rec-timer-fill { height: 100%; background: #e06c75; transition: width 0.25s linear; }
+      .judge-verdict-card {
+        background: #14171d;
+        border: 1px solid #3a3123;
+        border-top: 3px solid #b8955a;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 14px;
+        margin-bottom: 14px;
+      }
+      .judge-court {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b8955a;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .judge-title {
+        font-family: Georgia, serif;
+        font-size: 17px;
+        color: #f3efe6;
+        margin: 0 0 10px 0;
+      }
+      .judge-speech {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #e2dfd7;
+        border-left: 2px solid #b8955a;
+        padding-left: 12px;
+        margin: 0 0 12px 0;
+      }
+      .judge-orders {
+        margin: 0 0 12px 0;
+        padding-left: 18px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #cfd5de;
+      }
+      .judge-orders li { margin-bottom: 6px; }
+      .judge-closing {
+        font-family: Georgia, serif;
+        font-size: 13px;
+        color: #e5c07b;
+        font-weight: 600;
+        margin: 0 0 4px 0;
+      }
+      .judge-sign {
+        font-size: 11px;
+        color: #9aa0a8;
+        text-align: right;
+        letter-spacing: 0.04em;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -653,6 +707,11 @@
     ananya_m: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M42 43 C42 23, 78 23, 78 43 C79 56, 76 66, 70 72 L65 65 C62 67, 58 67, 55 65 L50 72 C44 66, 41 56, 42 43 Z"/><path d="M54 63 L66 63 L68 79 L52 79 Z"/><path d="M17 140 C20 104, 33 84, 49 78 L71 78 C87 84, 100 104, 103 140 Z"/></g></svg>`,
     arjun_n: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 38 C44 23, 76 23, 76 38 C76 50, 71 62, 60 66 C49 62, 44 50, 44 38 Z"/><rect x="44" y="45" width="32" height="2.6" rx="1.2"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M13 140 C16 101, 28 84, 46 78 L74 78 C92 84, 104 101, 107 140 Z"/></g></svg>`,
     deepak_p: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 51 C77 60, 71 66, 60 67 C49 66, 43 60, 43 51 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M12 140 C15 100, 27 83, 45 77 L75 77 C93 83, 105 100, 108 140 Z"/><rect x="23" y="81" width="15" height="4.5" rx="1.2"/><rect x="82" y="81" width="15" height="4.5" rx="1.2"/></g></svg>`,
+    vikram_ghosh: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 36 C43 20, 77 20, 77 36 C78 49, 75 60, 68 65 C64 68, 56 68, 52 65 C45 60, 42 49, 43 36 Z"/><path d="M42 33 C47 22, 66 19, 78 29 C71 24, 52 24, 42 33 Z"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M11 140 C14 100, 27 83, 45 77 L75 77 C93 83, 106 100, 109 140 Z"/><path d="M46 75 L74 75 L75 84 L45 84 Z"/></g></svg>`,
+    bhola_nath: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M43 36 C43 21, 77 21, 77 36 L78 52 C78 62, 71 68, 60 68 C49 68, 42 62, 42 52 Z"/><path d="M47 63 L73 63 L78 81 L42 81 Z"/><path d="M6 140 C10 98, 23 80, 42 75 L78 75 C97 80, 110 98, 114 140 Z"/></g></svg>`,
+    rajib_chatterjee: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 21, 76 21, 76 37 C77 49, 73 60, 66 65 C62 67, 58 67, 54 65 C47 60, 43 49, 44 37 Z"/><path d="M51 63 L69 63 L72 80 L48 80 Z"/><path d="M14 140 C17 102, 29 84, 47 78 L73 78 C91 84, 103 102, 106 140 Z"/><path d="M45 77 L56 97 L49 80 Z"/><path d="M75 77 L64 97 L71 80 Z"/></g></svg>`,
+    tapas_mondal: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M45 40 C45 25, 75 25, 75 40 C75 52, 71 62, 60 65 C49 62, 45 52, 45 40 Z"/><rect x="44" y="45" width="32" height="2.6" rx="1.2"/><path d="M53 63 L67 63 L69 80 L51 80 Z"/><path d="M19 140 C22 105, 34 85, 50 79 L70 79 C86 85, 98 105, 101 140 Z"/></g></svg>`,
+    subir_roy: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg"><g fill="#0c0d0f"><path d="M44 37 C44 22, 76 22, 76 37 L77 51 C77 60, 71 66, 60 67 C49 66, 43 60, 43 51 Z"/><rect x="44" y="45" width="32" height="2.6" rx="1.2"/><path d="M50 63 L70 63 L73 80 L47 80 Z"/><path d="M12 140 C15 100, 27 83, 45 77 L75 77 C93 83, 105 100, 108 140 Z"/><rect x="23" y="81" width="15" height="4.5" rx="1.2"/><rect x="82" y="81" width="15" height="4.5" rx="1.2"/></g></svg>`,
 
     default: `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
       <g fill="#0c0d0f">
@@ -788,6 +847,13 @@
       .replace(/"/g, '&quot;');
   }
 
+  function formatDialogueHtml(str) {
+    return escapeHtml(str).replace(
+      /\[([^\]]+)\]/g,
+      '<span style="color:#b8955a;font-style:italic;font-size:0.93em;">[$1]</span>'
+    );
+  }
+
   function renderDossierMeta(dossier) {
     return `
       <div class="dossier-meta">
@@ -905,14 +971,21 @@
   }
 
   function getClippedClueIds() {
-    return new Set(state.clips.map((c) => c.clueId).filter(Boolean));
+    const ids = new Set();
+    state.clips.forEach((c) => {
+      if (c.clueId) ids.add(c.clueId);
+      if (Array.isArray(c.extraClueIds)) {
+        c.extraClueIds.forEach((id) => { if (id) ids.add(id); });
+      }
+    });
+    return ids;
   }
 
   function isTextClipped(text, source) {
     return state.clips.some((c) => c.text === text && c.source === source);
   }
 
-  function clipToNotebook(text, source, clueId = null) {
+  function clipToNotebook(text, source, clueId = null, extraClueId = null) {
     if (isTextClipped(text, source)) {
       showToast('Already in Notebook');
       return false;
@@ -921,7 +994,8 @@
       id: `clip_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       text,
       source,
-      clueId: clueId || null
+      clueId: clueId || null,
+      extraClueIds: extraClueId ? [extraClueId] : []
     });
     saveState();
     showToast('Saved to Notebook');
@@ -1598,6 +1672,7 @@
       const nextNode = activeFu.nodes[option.next];
       npcState.lastReply = nextNode.reply || getStonewallLine(npc);
       npcState.lastClueId = nextNode.clueId || null;
+      npcState.lastExtraClueId = nextNode.extraClueId || null;
       npcState.activeFollowUpNode = option.next;
 
       if (!nextNode.options || nextNode.options.length === 0) {
@@ -1650,6 +1725,7 @@
     npcState.currentNode = option.next;
     npcState.lastReply = nextNode.reply || getStonewallLine(npc);
     npcState.lastClueId = nextNode.clueId || null;
+    npcState.lastExtraClueId = nextNode.extraClueId || null;
 
     if (currentCase.novelMode && state.novel) {
       if (option.quarrelCost) {
@@ -1938,7 +2014,7 @@
       </div>
 
       <div id="dialogue-card" class="dialogue-box ${clipped ? 'clipped' : ''}" role="button" tabindex="0">
-        <div class="dialogue-text">“${escapeHtml(npcState.lastReply)}”</div>
+        <div class="dialogue-text">“${formatDialogueHtml(npcState.lastReply)}”</div>
         <div class="dialogue-footer">
           <span>— ${escapeHtml(npc.name)}</span>
           <span>${clipped ? 'Saved in Notebook' : 'Tap quote to save'}</span>
@@ -1957,7 +2033,7 @@
 
     const dialogueCard = document.getElementById('dialogue-card');
     dialogueCard.addEventListener('click', () => {
-      clipToNotebook(npcState.lastReply, npc.name, npcState.lastClueId);
+      clipToNotebook(npcState.lastReply, npc.name, npcState.lastClueId, npcState.lastExtraClueId || null);
       renderInterrogation(npc.id);
     });
 
@@ -1985,7 +2061,7 @@
                 (clip) => `
               <div class="clip-card">
                 <button class="clip-remove" data-clip-id="${clip.id}" aria-label="Remove note">&times;</button>
-                <div class="clip-quote">“${escapeHtml(clip.text)}”</div>
+                <div class="clip-quote">“${formatDialogueHtml(clip.text)}”</div>
                 <div class="clip-source">— ${escapeHtml(clip.source)}</div>
               </div>
             `
@@ -2038,6 +2114,21 @@
       const timelineHtml = verdictData.solutionBreakdown
         .map((item) => `<li>${escapeHtml(item)}</li>`)
         .join('');
+      const jv = verdictData.judgeVerdict;
+      const judgeHtml = jv
+        ? `
+          <div class="judge-verdict-card">
+            <div class="judge-court">${escapeHtml(jv.court || 'HIGH COURT — BENCH VERDICT')}</div>
+            <h3 class="judge-title">${escapeHtml(jv.rulingTitle || "Judge's Final Verdict")}</h3>
+            <blockquote class="judge-speech">${escapeHtml(jv.speech)}</blockquote>
+            <ul class="judge-orders">
+              ${(jv.orders || []).map((o) => `<li>${escapeHtml(o)}</li>`).join('')}
+            </ul>
+            <p class="judge-closing">${escapeHtml(jv.closing || '')}</p>
+            <div class="judge-sign">— ${escapeHtml(jv.judge || 'Presiding Judge')}</div>
+          </div>
+        `
+        : '';
       mainView.innerHTML = `
         <div class="outcome-card solved">
           <div class="outcome-badge">Case Closed — Conviction Secured</div>
@@ -2045,6 +2136,7 @@
           <p class="section-hint" style="margin-bottom:0;">Every piece of the timeline aligned. Your deduction dismantled the staged evidence and exposed the true sequence of events.</p>
           <ul class="timeline-list">${timelineHtml}</ul>
         </div>
+        ${judgeHtml}
         <button id="btn-replay" class="secondary-btn">Replay Case From Scratch</button>
       `;
       document.getElementById('btn-replay').addEventListener('click', confirmResetModal);
@@ -2692,6 +2784,9 @@
         </button>
         <button class="season-tab ${activeArchiveSeason === 3 ? 'active' : ''}" data-season="3">
           ${s3Unlocked ? '' : '🔒 '}Season 3
+        </button>
+        <button class="season-tab ${activeArchiveSeason === 4 ? 'active' : ''}" data-season="4">
+          Season 4 <span class="season-count">(${getSeasonStats(4).solved}/${getSeasonStats(4).total})</span>
         </button>
       </div>
       <p class="modal-text" style="margin-bottom:12px;">

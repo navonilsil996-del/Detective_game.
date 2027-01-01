@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casefile-noir-v19';
+const CACHE_NAME = 'casefile-noir-v21';
 const APP_SHELL = [
   './',
   './index.html',
